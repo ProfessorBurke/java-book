@@ -7,11 +7,11 @@
   </p>
 
   <p>
-    Fortunately, software engineers have developed proven strategies for managing complexity. One foundational approach is <term>functional decomposition</term> (often called <term>top-down design</term>): breaking a large, intimidating problem down into smaller, self-contained sub-tasks. Armed with that architectural roadmap, we can build our software from the bottom up: writing, testing, and verifying the smallest, lowest-level building blocks in isolation before assembling them into a larger system.
+    Fortunately, software engineers have developed proven strategies for managing complexity. One foundational approach is functional decomposition (often called top-down design): breaking a large, intimidating problem down into smaller, self-contained sub-tasks. Armed with that architectural roadmap, we can build our software from the bottom up: writing, testing, and verifying the smallest, lowest-level building blocks in isolation before assembling them into a larger system.
   </p>
 
   <p>
-    In this chapter, you will learn how to organize Java programs into modular, reusable units called <term>methods</term>. We will explore how information passes into methods, how methods calculate and return values, how to streamline complex control flow with Boolean methods, and how to overload methods so they can operate on different data types.
+    In this chapter, you will learn how to organize Java programs into modular, reusable units called methods. We will explore how information passes into methods, how methods calculate and return values, how to streamline complex control flow with Boolean methods, and how to overload methods so they can operate on different data types.
   </p>
 
   <p>
@@ -82,6 +82,6 @@
 	</paragraphs>
 
   <p>
-    Once you master the concepts in this chapter, you will no longer write monolithic programs. You will be able to design modular, readable software composed of well-crafted methods, backed by a solid mental model of how data moves through memory. Let’s get started.
+    Once you master the concepts in this chapter, you will no longer write monolithic programs. You will be able to design modular, readable software composed of well-crafted methods, backed by a foundational understanding of how data moves through memory. Let’s get started.
   </p>
 </section>
