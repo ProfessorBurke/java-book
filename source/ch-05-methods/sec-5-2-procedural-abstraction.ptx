@@ -4,7 +4,7 @@
 
   <introduction>
     <p>
-      As programs grow in size, cramming all your logic into a single, sprawling <c>main</c> method becomes unmanageable. To build complex software without becoming overwhelmed, software engineers rely on two related principles: <term>procedural abstraction</term> and <term>functional decomposition</term>.
+      As programs grow in size, cramming all your logic into a single, sprawling <c>main</c> method becomes unmanageable. To build complex software without becoming overwhelmed, software engineers rely on two related principles: procedural abstraction and functional decomposition.
     </p>
   </introduction>
 
@@ -28,19 +28,19 @@
     </ul>
 
     <p>
-      <term>Procedural abstraction</term> is the practice of separating <em>what</em> a unit of code does from <em>how</em> it accomplishes that task.
+      Procedural abstraction is the practice of separating what a unit of code does from how it accomplishes that task.
     </p>
 
     <p>
-      A method acts like a <term>black box</term>:
+      A method acts like a black box:
     </p>
 
     <ul>
       <li>
-        <p><strong>The Interface (the outside):</strong> What data goes in (parameters), and what result comes out (the return value).</p>
+        <p>The Interface (the outside): What data goes in (parameters), and what result comes out (the return value).</p>
       </li>
       <li>
-        <p><strong>The Implementation (the inside):</strong> The internal statements that carry out the work.</p>
+        <p>The Implementation (the inside): The internal statements that carry out the work.</p>
       </li>
     </ul>
 
@@ -56,7 +56,7 @@
     <title>Functional Decomposition</title>
 
     <p>
-      <term>Functional decomposition</term> (often called <term>top-down design</term>) is the architectural process of taking a complex problem and systematically breaking it into smaller, manageable, self-contained sub-tasks.
+      Functional decomposition (often called top-down design) is the architectural process of taking a complex problem and systematically breaking it into smaller, manageable, self-contained sub-tasks.
     </p>
 
     <p>
@@ -105,7 +105,7 @@
     <title>Modeling Design with Structure Charts</title>
 
     <p>
-      Software engineers often visualize functional decomposition using a <term>structure chart</term><fn>For the formal notation and rules of structure charts, see Edward Yourdon and Larry L. Constantine, <pubtitle>Structured Design: Fundamentals of a Discipline of Computer Program and Systems Design</pubtitle> (Englewood Cliffs, NJ: Prentice-Hall, 1979), app. A.</fn> (sometimes called a <term>hierarchy chart</term>).
+      Software engineers often visualize functional decomposition using a structure chart<fn>For the formal notation and rules of structure charts, see Edward Yourdon and Larry L. Constantine, <pubtitle>Structured Design: Fundamentals of a Discipline of Computer Program and Systems Design</pubtitle> (Englewood Cliffs, NJ: Prentice-Hall, 1979), app. A.</fn> (sometimes called a hierarchy chart).
     </p>
 
     <p>
@@ -120,7 +120,7 @@
         <p>An arrow connecting two boxes indicates a method call (the caller sits above the called method and the arrow is from the caller to the called).</p>
       </li>
       <li>
-        <p>Small annotated arrows alongside the lines show the flow of data: inputs moving toward the helper method (arguments), and output flowing back to the caller (return values). These arrows are called <term>data flows</term> (or couples) and often have an open (for data) or closed (for control) circle on the end.</p>
+        <p>Small annotated arrows alongside the lines show the flow of data: inputs moving toward the helper method (arguments), and output flowing back to the caller (return values). These arrows are called data flows (or couples) and often have an open (for data) or filled (for control) circle on the end.</p>
       </li>
     </ul>
 
@@ -225,7 +225,7 @@
         In top-down development, you write the high-level <c>main</c> method first, filling in calls to your helper methods before you have actually implemented their logic.
       </p>
       <p>
-        To allow your code to compile and run, you create <term>method stubs</term><mdash />minimal placeholder methods that match the required interface but contain no real logic. For example, we might write our <c>isValidAqi</c> method to always return <c>true</c>, and our <c>getGuidance</c> and <c>formatTableRow</c> methods to return dummy strings such as <c>"PENDING"</c> while we implement <c>main</c>.
+        To allow your code to compile and run, you create method stubs<mdash />minimal placeholder methods that match the required interface but contain no real logic. For example, we might write our <c>isValidAqi</c> method to always return <c>true</c>, and our <c>getGuidance</c> and <c>formatTableRow</c> methods to return dummy strings such as <c>"PENDING"</c> while we implement <c>main</c>.
       </p>
       <p>
         Stubs allow you to build, run, and test the overall control flow of <c>main</c> immediately. Once the broad structure is working, you replace each stub one by one with its real implementation.
@@ -262,6 +262,214 @@ System.out.println(isValidAqi(505));  // Expected: false]]>
         Whether you scaffold from the top down using stubs or construct from the bottom up using isolated tests, modular programming transforms software development: you can focus on the implementation of one design component at a time, and you never have to debug an entire application all at once. If a bug occurs, you can isolate and fix the single responsible method without breaking the rest of your system.
       </p>
     </paragraphs>
+
+    <reading-questions xml:id="checkpoint-5-2">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-5-2-concepts-match" label="checkpoint-5-2-concepts-match">
+        <title>Design and Abstraction Concepts</title>
+        <statement>
+          <p>
+            Match each software design term to its description.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise order="3">Procedural abstraction</premise>
+            <response>Separating what a unit of code does from how it accomplishes the task</response>
+          </match>
+          <match>
+            <premise order="1">Interface</premise>
+            <response>The inputs a method accepts and the result it returns</response>
+          </match>
+          <match>
+            <premise order="4">Functional decomposition</premise>
+            <response>Breaking a complex problem into smaller, single-responsibility sub-tasks</response>
+          </match>
+          <match>
+            <premise order="2">Method stub</premise>
+            <response>A minimal placeholder method returning a dummy value during top-down development</response>
+          </match>
+        </cardsort>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-2-structure-chart-circles" label="checkpoint-5-2-structure-chart-circles">
+        <title>Data vs. Control Couples in a Structure Chart</title>
+        <statement>
+          <p>
+            In <xref ref="figure-structure-chart-aqi" />, why does the arrow for <c>isValid (boolean)</c> have a filled circle at its tail, whereas <c>guidance (String)</c> and <c>formattedRow (String)</c> have open circles?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                <c>isValid</c> is a control flag (<c>boolean</c>) used to steer control flow, whereas <c>guidance</c> and <c>formattedRow</c> are data couples.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Structure charts use filled circles for control couples (flags that guide decisions) and open circles for data couples.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                <c>isValid</c> is an input argument passed into <c>isValidAqi</c>, whereas the other two are return values.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Notice the arrow direction: <c>isValid (boolean)</c> points upward from <c>isValidAqi</c> back to <c>main</c>, showing it is a return value.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Filled circles indicate <c>String</c> values, and open circles indicate primitive values.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. <c>aqi (int)</c> is a primitive with an open circle, and <c>guidance (String)</c> also has an open circle.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Filled circles indicate methods that read directly from a file.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. None of the three helper methods know anything about files or console output.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-2-structure-chart-reading" label="checkpoint-5-2-structure-chart-reading">
+        <title>Reading a Structure Chart</title>
+        <statement>
+          <p>
+            According to <xref ref="figure-structure-chart-aqi" />, which helper method receives three arguments (<c>city</c>, <c>aqi</c>, and <c>guidance</c>) from <c>main</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                <c>formatTableRow</c>
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! The downward data couple on the right shows <c>city, aqi, guidance</c> flowing from <c>main</c> to <c>formatTableRow</c>, which returns <c>formattedRow (String)</c>.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                <c>isValidAqi</c>
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. <c>isValidAqi</c> receives only <c>aqi (int)</c> and returns <c>isValid (boolean)</c>.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                <c>getGuidance</c>
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. <c>getGuidance</c> receives only <c>aqi (int)</c> and returns <c>guidance (String)</c>.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                <c>main</c>
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. <c>main</c> is the caller at the top of the chart that delegates tasks to the three helper methods below it.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-2-stubs" label="checkpoint-5-2-stubs">
+        <title>Top-Down Development with Stubs</title>
+        <statement>
+          <p>
+            Why do developers use method stubs during top-down development?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                They allow <c>main</c> to compile and run immediately so you can test the overall control flow before implementing each helper method’s real logic.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Stubs match each helper’s interface with minimal placeholder return values, letting you verify the high-level structure first.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                They permanently replace helper methods so you never have to write their implementations.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Stubs are temporary placeholders that you replace one by one with real implementations.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                They automatically generate a structure chart from your <c>main</c> method.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Structure charts are drawn during design; stubs are minimal code placeholders used during implementation.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                They are required whenever you call built-in Java methods like <c>Math.sqrt()</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Built-in Java library methods are already implemented; stubs are placeholders for your own helper methods.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+    </reading-questions>
   </subsection>
 
 </section>
