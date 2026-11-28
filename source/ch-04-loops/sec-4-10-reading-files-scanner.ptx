@@ -4,11 +4,11 @@
 
   <introduction>
     <p>
-      When you save a photo, adjust user settings, or write a Java program, that data is stored in a file on persistent storage (such as a solid state drive or hard drive). While data stored in RAM disappears the moment a program terminates, files on disk remain preserved. Almost every practical application interacts with files: reading configuration data when launching and saving user progress when quitting.
+      When you save a photo, adjust user settings, or write a Java program, that data is stored in a file on persistent storage (such as a solid state drive or hard drive). While data stored in RAM disappears the moment a program terminates, files on disk remain preserved. Almost every practical application interacts with files, from reading configuration data when launching to saving user progress when quitting.
     </p>
 
     <p>
-      Being able to read from and write to files is a fundamental software engineering skill. It also saves immense testing time: rather than manually typing twenty lines of test input into the console every time you run a loop, you can store your test data in a text file and let your program read it automatically in milliseconds.
+      Being able to read from and write to files is a fundamental programming skill. It also saves immense testing time: rather than manually typing twenty lines of test input into the console every time you run a loop, you can store your test data in a text file and let your program read it automatically in milliseconds.
     </p>
 
     <p>
@@ -150,7 +150,7 @@ public class FileReadDemo {
       </p>
 
       <p>
-        When you omit the <c>throws</c> clause, Eclipse flags <c>new Scanner(dataFile)</c> with a red squiggly underline. Clicking the lightbulb in the margin reveals the Quick Fix: <term>Add throws declaration</term>, which will insert the clause and the import automatically.
+        When you omit the <c>throws</c> clause, Eclipse flags <c>new Scanner(dataFile)</c> with a red squiggly underline. Clicking the lightbulb in the margin reveals the Quick Fix: <c>Add throws declaration</c>, which will insert the clause and the import automatically.
       </p>
 
       <p>
@@ -165,7 +165,7 @@ public class FileReadDemo {
       <title>Who’s Throwing the Exceptions</title>
 
       <p>
-        You might wonder why programming languages use the terms <q>throw</q> and <q>caught.</q> Think of an exception like a hot potato:
+        You might wonder why programming languages use the terms <q>throw</q> and <q>catch.</q> Think of an exception like a hot potato:
       </p>
 
       <ol>
@@ -230,11 +230,11 @@ public class ReadOneCity {
  
     public static void main(String[] args) throws FileNotFoundException {
         
-        File cityFile;       // The file with city data.
-        Scanner fileScanner;  // For reading city data.
-        String name;               // City name.
+        File cityFile;               // The file with city data.
+        Scanner fileScanner;         // For reading city data.
+        String name;                 // City name.
         double latitude, longitude;  // City location.
-        int aqi;                   // City air quality.
+        int aqi;                     // City air quality.
         
         // Reads the city data from the file.
         cityFile = new File("one_aqi_city.txt");
@@ -318,11 +318,11 @@ public class AqiFileReader {
  
     public static void main(String[] args) throws FileNotFoundException {
         
-        File cityFile;       // The file with city data.
-        Scanner fileScanner;  // For reading city data.
-        String name;               // City name.
+        File cityFile;               // The file with city data.
+        Scanner fileScanner;         // For reading city data.
+        String name;                 // City name.
         double latitude, longitude;  // City location.
-        int aqi;                   // City air quality.
+        int aqi;                     // City air quality.
         
         // Reads the city data from the file.
         cityFile = new File("aqi_data.txt");
@@ -395,7 +395,7 @@ public class AqiFileReader {
     </p>
 
     <p>
-      Because of what happens at the very end of the file. If the file has no trailing newline after the final AQI number, calling <c>nextLine()</c> at the bottom of the last record would attempt to read past the end of the file, crashing your program with a <c>NoSuchElementException</c>. By checking <c>if (fileScanner.hasNext())</c> first, we only consume the newline if another real data record actually follows, ensuring the loop terminates cleanly on the final record.
+      Because of what happens at the very end of the file. If the file has no trailing newline after the final AQI number, calling <c>nextLine()</c> at the bottom of the last record would attempt to read past the end of the file, crashing your program with a <c>NoSuchElementException</c>. By checking <c>if (fileScanner.hasNext())</c> first, we only consume the newline if another real data record actually follows, ensuring the loop terminates neatly on the final record.
     </p>
   </subsection>
 
@@ -478,13 +478,13 @@ public class AqiFileReaderAlt {
  
     public static void main(String[] args) throws FileNotFoundException {
         
-        File cityFile;       // The file with city data.
-        Scanner fileScanner;  // For reading city data.
-        String name;               // City name.
-        double latitude, longitude;  // City location.
+        File cityFile;                     // The file with city data.
+        Scanner fileScanner;               // For reading city data.
+        String name;                       // City name.
+        double latitude, longitude;        // City location.
         int aqi;                           // City air quality.
-        int bestAqi = Integer.MAX_VALUE;    // Cleanest air. (MWH)
-        String bestCity = "";               // Cleanest AQI city. (MWH)
+        int bestAqi = Integer.MAX_VALUE;   // Cleanest air. (MWH)
+        String bestCity = "";              // Cleanest AQI city. (MWH)
         int countCities = 0;               // Number of cities. (Stepper)
         int totalAqi = 0;                  // Total AQI for average. (Gatherer)
         
@@ -560,5 +560,213 @@ The average AQI is 75.92.</output>
     <p>
       This is a very common design pattern whenever you need to find an extreme record in a dataset and preserve its identifying details.
     </p>
+
+    <reading-questions xml:id="checkpoint-4-10">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-4-10-working-directory" label="checkpoint-4-10-working-directory">
+        <title>Locating Files in Eclipse</title>
+        <statement>
+          <p>
+            When your Java program executes <c>File dataFile = new File("data.txt");</c> in Eclipse, where does Java look for <c>data.txt</c> by default?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                In the top-level project root folder (the folder containing <c>src</c> and <c>bin</c>).
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Relative paths in Eclipse resolve against the project root directory, not the <c>src</c> folder.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Inside the <c>src</c> folder alongside your <c>.java</c> source files.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Placing <c>data.txt</c> inside <c>src</c> will prevent <c>new File("data.txt")</c> from finding it.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Inside the <c>bin</c> folder alongside your compiled <c>.class</c> files.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. The working directory is the project root folder that contains <c>src</c> and <c>bin</c>.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                In the computer’s <c>Downloads</c> folder.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Relative filenames resolve against the Eclipse project’s working directory, not <c>Downloads</c>.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-4-10-checked-exception" label="checkpoint-4-10-checked-exception">
+        <title>Handling Checked Exceptions</title>
+        <statement>
+          <p>
+            Why does <c>new Scanner(cityFile)</c> require <c>throws FileNotFoundException</c> (or a <c>try-catch</c> block) on <c>main</c>, even if you already checked <c>if (!cityFile.exists())</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                The Java compiler requires every checked exception to be handled through catching or declaration.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! The compiler enforces checked exception rules regardless of runtime <c>if</c> checks.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Because <c>exists()</c> only checks folders, not text files.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. <c>exists()</c> works for files as well as directories, but the compiler still requires acknowledging the checked exception.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Because all exceptions in Java, including <c>ArithmeticException</c>, require a <c>throws</c> clause on <c>main</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Unchecked exceptions like <c>ArithmeticException</c> do not require a <c>throws</c> clause.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Because <c>Scanner</c> cannot close a file unless <c>throws FileNotFoundException</c> is present.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. It is the <c>new Scanner(File)</c> constructor—not <c>close()</c>—that throws <c>FileNotFoundException</c>.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-4-10-newline-bug" label="checkpoint-4-10-newline-bug">
+        <title>Mixing Tokens and Lines</title>
+        <statement>
+          <p>
+            In <xref ref="listing-aqi-file-reader" />, what happens if you omit <c>if (fileScanner.hasNext()) { fileScanner.nextLine(); }</c> right after reading <c>aqi = fileScanner.nextInt();</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                The next <c>nextLine()</c> consumes the leftover newline as an empty string <c>""</c>, misaligning the fields and causing an <c>InputMismatchException</c> when reading the next <c>double</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Token-reading methods like <c>nextInt()</c> leave the trailing newline in the stream, so it must be cleared before calling <c>nextLine()</c> for the next city name.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                The program skips the last city in the file without throwing an error.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Instead of skipping silently, the misaligned <c>nextDouble()</c> tries to parse the next city’s name and crashes.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                The program fails to compile because <c>nextInt()</c> and <c>nextLine()</c> cannot be called on the same <c>Scanner</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Mixing them is legal syntax, but requires clearing the leftover newline.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                <c>fileScanner.close()</c> throws a <c>FileNotFoundException</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. The misalignment happens during the second iteration’s <c>nextDouble()</c> call, throwing <c>InputMismatchException</c>.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-4-10-methods-match" label="checkpoint-4-10-methods-match">
+        <title>File-Reading Classes and Methods</title>
+        <statement>
+          <p>
+            Match each class or method call to its role when reading text files.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise order="3"><c>new File("data.txt")</c></premise>
+            <response>Creates an object representing the file’s path on disk</response>
+          </match>
+          <match>
+            <premise order="1"><c>fileScanner.hasNext()</c></premise>
+            <response>Checks whether another non-whitespace token remains in the file</response>
+          </match>
+          <match>
+            <premise order="4"><c>Integer.parseInt(line)</c></premise>
+            <response>Converts a <c>String</c> read by <c>nextLine()</c> into an <c>int</c></response>
+          </match>
+          <match>
+            <premise order="2"><c>fileScanner.close()</c></premise>
+            <response>Releases the operating system’s lock on the file after reading</response>
+          </match>
+        </cardsort>
+      </exercise>
+    </reading-questions>
   </subsection>
 </section>

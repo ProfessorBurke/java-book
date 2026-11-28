@@ -29,13 +29,13 @@ public class AqiFileReaderAlt {
  
     public static void main(String[] args) throws FileNotFoundException {
         
-        File cityFile;       // The file with city data.
-        Scanner fileScanner;  // For reading city data.
-        String name;               // City name.
-        double latitude, longitude;  // City location.
+        File cityFile;                     // The file with city data.
+        Scanner fileScanner;               // For reading city data.
+        String name;                       // City name.
+        double latitude, longitude;        // City location.
         int aqi;                           // City air quality.
-        int bestAqi = Integer.MAX_VALUE;    // Cleanest air. (MWH)
-        String bestCity = "";               // Cleanest AQI city. (MWH)
+        int bestAqi = Integer.MAX_VALUE;   // Cleanest air. (MWH)
+        String bestCity = "";              // Cleanest AQI city. (MWH)
         int countCities = 0;               // Number of cities. (Stepper)
         int totalAqi = 0;                  // Total AQI for average. (Gatherer)
         
