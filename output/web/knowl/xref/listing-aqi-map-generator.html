@@ -31,15 +31,15 @@ public class AqiMapGenerator {
  
     public static void main(String[] args) throws FileNotFoundException {
            
-        File inputFile;      // The file with city data.
-        File outputFile;     // The HTML map output.
-        Scanner fileScanner;  // For reading city data.
+        File inputFile;              // The file with city data.
+        File outputFile;             // The HTML map output.
+        Scanner fileScanner;         // For reading city data.
         PrintWriter htmlWriter;      // For writing HTML file.
-        String name;                // City name.
+        String name;                 // City name.
         double latitude, longitude;  // City location.
-        int aqi;                    // City air quality.
+        int aqi;                     // City air quality.
         String color, status;        // For writing to HTML.
-        int count = 0;              // Counts the number of records.
+        int count = 0;               // Counts the number of records.
  
         // Creates the input and output files.
         inputFile = new File("aqi_data.txt");

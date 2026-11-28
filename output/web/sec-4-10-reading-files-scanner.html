@@ -562,7 +562,10 @@ eBookConfig.enable_chatcodes =  false;
 <ul id="ptx-toc-group-sec-4-11-writing-files-printwriter" class="structural toc-item-list">
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-4-11-writing-files-printwriter.html#subsec-4-11-1-printwriter-class" class="internal"><span class="codenumber">4.11.1</span> <span class="title">The <code class="code-inline tex2jax_ignore">PrintWriter</code> Class</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-4-11-writing-files-printwriter.html#subsec-4-11-2-necessity-of-close" class="internal"><span class="codenumber">4.11.2</span> <span class="title">The Absolute Necessity of <code class="code-inline tex2jax_ignore">close()</code></span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-4-11-writing-files-printwriter.html#subsec-4-11-3-example-generating-aqi-map" class="internal"><span class="codenumber">4.11.3</span> <span class="title">A Complete Example: Generating the Interactive AQI Map</span></a></div></li>
+<li class="toc-item toc-subsection">
+<div class="toc-title-box"><a href="sec-4-11-writing-files-printwriter.html#subsec-4-11-3-example-generating-aqi-map" class="internal"><span class="codenumber">4.11.3</span> <span class="title">A Complete Example: Generating the Interactive AQI Map</span></a></div>
+<ul id="ptx-toc-group-subsec-4-11-3-example-generating-aqi-map" class="structural toc-item-list"><li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="sec-4-11-writing-files-printwriter.html#checkpoint-4-11" class="internal"><span class="codenumber">4.11.3</span> <span class="title">Checkpoint</span></a></div></li></ul>
+</li>
 </ul>
 </li>
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="sec-4-12-moving-on.html" class="internal"><span class="codenumber">4.12</span> <span class="title">Moving On!</span></a></div></li>
@@ -1340,11 +1343,11 @@ public class AqiFileReader {
  
     public static void main(String[] args) throws FileNotFoundException {
         
-        File cityFile;       // The file with city data.
-        Scanner fileScanner;  // For reading city data.
-        String name;               // City name.
+        File cityFile;               // The file with city data.
+        Scanner fileScanner;         // For reading city data.
+        String name;                 // City name.
         double latitude, longitude;  // City location.
-        int aqi;                   // City air quality.
+        int aqi;                     // City air quality.
         
         // Reads the city data from the file.
         cityFile = new File("aqi_data.txt");
@@ -1598,8 +1601,7 @@ The average AQI is 75.92.
 </div>
 <ul data-component="multiplechoice" class="exercise-interactives" id="rs-checkpoint-4-10-checked-exception" data-multipleanswers="false" data-random="">
 <li data-component="answer" id="rs-checkpoint-4-10-checked-exception_opt_a" data-correct="">
-<div class="para" id="checkpoint-4-10-checked-exception-3-1-1-1">
-<code class="code-inline tex2jax_ignore">FileNotFoundException</code> is a checked exception, so the Java compiler requires every method that calls <code class="code-inline tex2jax_ignore">new Scanner(File)</code> without catching it to declare it.</div>
+<div class="para" id="checkpoint-4-10-checked-exception-3-1-1-1">The Java compiler requires every checked exception to be handled through catching or declaration.</div>
 </li>
 <li data-component="feedback" id="rs-checkpoint-4-10-checked-exception_opt_a">
 <div class="para" id="checkpoint-4-10-checked-exception-3-1-2-1">Correct! The compiler enforces checked exception rules regardless of runtime <code class="code-inline tex2jax_ignore">if</code> checks.</div>

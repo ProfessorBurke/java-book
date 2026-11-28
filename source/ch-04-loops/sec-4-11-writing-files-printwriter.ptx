@@ -128,15 +128,15 @@ public class AqiMapGenerator {
  
     public static void main(String[] args) throws FileNotFoundException {
            
-        File inputFile;      // The file with city data.
-        File outputFile;     // The HTML map output.
-        Scanner fileScanner;  // For reading city data.
+        File inputFile;              // The file with city data.
+        File outputFile;             // The HTML map output.
+        Scanner fileScanner;         // For reading city data.
         PrintWriter htmlWriter;      // For writing HTML file.
-        String name;                // City name.
+        String name;                 // City name.
         double latitude, longitude;  // City location.
-        int aqi;                    // City air quality.
+        int aqi;                     // City air quality.
         String color, status;        // For writing to HTML.
-        int count = 0;              // Counts the number of records.
+        int count = 0;               // Counts the number of records.
  
         // Creates the input and output files.
         inputFile = new File("aqi_data.txt");
@@ -232,7 +232,7 @@ public class AqiMapGenerator {
     </listing>
 
     <p>
-      Run <c>AqiMapGenerator</c> in Eclipse. The console prints:
+      If you run <c>AqiMapGenerator</c> in Eclipse, assuming a file with 13 records of AQI data, the console prints:
     </p>
 
     <console>
@@ -297,5 +297,221 @@ Double-click 'aqi_map.html' in your project folder to view the map.</output>
     <p>
       Now you can see how powerful file processing can be: using only basic loops, variables, and standard Java file I/O, you have built a program that transforms raw text records into a real-world, interactive data visualization dashboard!
     </p>
+
+    <reading-questions xml:id="checkpoint-4-11">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-4-11-overwrite" label="checkpoint-4-11-overwrite">
+        <title>Existing Output Files</title>
+        <statement>
+          <p>
+            What happens when <c>PrintWriter writer = new PrintWriter(new File("summary.txt"));</c> executes if <c>summary.txt</c> already exists in the working directory?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                Java erases the existing contents of <c>summary.txt</c> and overwrites it from scratch.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Creating a <c>PrintWriter</c> directly from a <c>File</c> or filename replaces any existing file with the same name.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Java appends the new text to the end of the existing file.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. <c>new PrintWriter(File)</c> overwrites the file rather than appending to it.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Java throws a <c>FileNotFoundException</c> to protect the existing file.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. <c>PrintWriter</c> only throws <c>FileNotFoundException</c> if the destination cannot be created or opened (for example, if the path points to a folder).
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Java creates a second file named <c>summary_1.txt</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Java never renames output files automatically; it overwrites <c>summary.txt</c>.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-4-11-close" label="checkpoint-4-11-close">
+        <title>Closing a <c>PrintWriter</c></title>
+        <statement>
+          <p>
+            Why does forgetting to call <c>writer.close()</c> often result in an empty, 0-byte output file?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                <c>PrintWriter</c> buffers text in RAM, and <c>close()</c> flushes that buffer to disk and releases the operating system lock.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Without <c>close()</c>, text waiting in the memory buffer is discarded when the program exits.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Java deletes the output file when the program finishes if <c>close()</c> was not called.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. The file exists on disk, but the buffered text in RAM was never flushed into it.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                <c>printf()</c> and <c>println()</c> do not work with <c>PrintWriter</c> until <c>close()</c> is called first.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. You call <c>println()</c> and <c>printf()</c> before <c>close()</c>; calling <c>close()</c> is the final step.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Omitting <c>close()</c> causes a compiler error that prevents the program from running.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. The compiler allows it, which is why forgetting <c>close()</c> produces a silent runtime surprise.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-4-11-html-strings" label="checkpoint-4-11-html-strings">
+        <title>Generating Structured Output Files</title>
+        <statement>
+          <p>
+            In <xref ref="listing-aqi-map-generator" />, how can a Java program generate an interactive HTML and JavaScript map even though the Java compiler does not understand HTML or JavaScript?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                To Java, the HTML and JavaScript lines are just plain <c>String</c> text written to <c>aqi_map.html</c>; the web browser interprets them when you open the file.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! <c>PrintWriter</c> simply writes characters to a text file, making it easy to generate reports, CSVs, or web pages.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Importing <c>java.io.PrintWriter</c> adds an HTML and JavaScript compiler to Java.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. <c>PrintWriter</c> only writes text; it does not parse or compile HTML or JavaScript.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                The <c>Scanner</c> class automatically converts <c>aqi_data.txt</c> into JavaScript before the loop begins.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. <c>Scanner</c> reads raw text and numbers from <c>aqi_data.txt</c>, and your Java code formats the output lines with <c>printf()</c>.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Eclipse runs the generated JavaScript inside the Console view.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Eclipse only writes the <c>.html</c> file; your web browser runs the HTML and JavaScript when you open it.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-4-11-parsons-read-write" label="checkpoint-4-11-parsons-read-write" language="java">
+        <title>Reading Scores and Writing an Average Table</title>
+        <statement>
+          <p>
+            Arrange the code blocks to read each student’s name and two integer scores (on separate lines) from <c>scores.txt</c>, compute each student’s average, and write a formatted table to <c>averages.txt</c>.
+          </p>
+        </statement>
+        <blocks>
+          <block order="1">
+            <cline>Scanner in = new Scanner(new File("scores.txt"));</cline>
+            <cline>PrintWriter out = new PrintWriter(new File("averages.txt"));</cline>
+            <cline>out.printf("%-15s %8s%n", "Student", "Average");</cline>
+          </block>
+          <block order="2">
+            <cline>while (in.hasNext()) {</cline>
+            <cline>    String name = in.nextLine();</cline>
+            <cline>    int s1 = Integer.parseInt(in.nextLine());</cline>
+            <cline>    int s2 = Integer.parseInt(in.nextLine());</cline>
+          </block>
+          <block order="3">
+            <cline>    double avg = (s1 + s2) / 2.0;</cline>
+          </block>
+          <block order="4">
+            <cline>    out.printf("%-15s %8.2f%n", name, avg);</cline>
+		  </block>
+		  <block order = "5">
+            <cline>}</cline>
+          </block>
+          <block order="6">
+            <cline>in.close();</cline>
+            <cline>out.close();</cline>
+          </block>
+        </blocks>
+      </exercise>
+    </reading-questions>
   </subsection>
 </section>
