@@ -133,19 +133,19 @@ Back in main!</output>
 
     <ol>
       <li>
-        <p>Execution begins at the top of <c>main</c> on line 4, printing <c>"Starting in main..."</c>.</p>
+        <p>Execution begins at the top of <c>main</c> on line 3, printing <c>"Starting in main..."</c>.</p>
       </li>
       <li>
-        <p>On line 5, Java encounters the method call <c>greetUser()</c>. Execution temporarily pauses inside <c>main</c>, and control jumps to line 9 (the header of <c>greetUser</c>).</p>
+        <p>On line 5, Java encounters the method call <c>greetUser()</c>. Execution temporarily pauses inside <c>main</c>, and control jumps to line 8 (the header of <c>greetUser</c>).</p>
       </li>
       <li>
-        <p>Line 10 executes, printing <c>"Hello, user!"</c>.</p>
+        <p>Line 9 executes, printing <c>"Hello, user!"</c>.</p>
       </li>
       <li>
-        <p>Execution hits the closing curly brace of <c>greetUser()</c> on line 11. Because this is a <c>void</c> method, hitting the closing brace causes control to return immediately to the caller.</p>
+        <p>Execution hits the closing curly brace of <c>greetUser()</c> on line 10. Because this is a <c>void</c> method, hitting the closing brace causes control to return immediately to the caller.</p>
       </li>
       <li>
-        <p>Control resumes inside <c>main</c> on line 6<mdash />the very next statement following the method call<mdash />printing <c>"Back in main!"</c>.</p>
+        <p>Control resumes inside <c>main</c> on line 5<mdash />the very next statement following the method call<mdash />printing <c>"Back in main!"</c>.</p>
       </li>
     </ol>
 
@@ -367,7 +367,7 @@ Back in main!</output>
         <title>Local Variables in Separate Methods</title>
         <statement>
           <p>
-            Suppose <c>main</c> declares <c>int count = 10;</c> and calls <c>helper()</c>, which also declares <c>int count = 3;</c> and prints <c>count</c>. Then <c>main</c> prints <c>count</c>. What happens?
+            Suppose <c>main</c> declares <c>int count = 10;</c> and calls <c>helper()</c>, which declares <c>int count = 3;</c> and prints <c>count</c>. Then <c>main</c> prints <c>count</c>. What happens?
           </p>
         </statement>
         <choices randomize="yes">
