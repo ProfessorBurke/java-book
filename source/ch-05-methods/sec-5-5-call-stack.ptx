@@ -4,7 +4,7 @@
 
   <introduction>
     <p>
-      In Chapter 1, we introduced the four primary segments of program memory: the Code Segment, the Static Segment, the Stack, and the Heap. Then in Chapter 3, we saw that when a method runs, the Java Virtual Machine allocates space on the stack for its local variables.
+      In Chapter 1, we introduced the four primary segments of program memory: the Code Segment, the Static Segment, the Stack, and the Heap. Then in Chapters 2 and 3, we saw that when a method runs, the Java Virtual Machine allocates space on the stack for its local variables.
     </p>
 
     <p>
@@ -19,7 +19,7 @@
     <title>The Stack: A Last-In, First-Out (LIFO) Structure</title>
 
     <p>
-      The <term>call stack</term> is a dedicated region of memory structured like a spring-loaded cafeteria tray dispenser or a vertical stack of plates. When you place a plate on top of a stack, it is the first plate available to be removed. You cannot pull a plate from the middle or bottom of the stack without first removing all the plates stacked above it. This organization is known as a <term>Last-In, First-Out (LIFO)</term> data structure: the last item pushed onto the stack is always the first item popped off.
+      The call stack is a dedicated region of memory structured like a spring-loaded cafeteria tray dispenser or a vertical stack of plates. When you place a plate on top of a stack, it is the first plate available to be removed. You cannot pull a plate from the middle or bottom of the stack without first removing all the plates stacked above it. This organization is known as a Last-In, First-Out (LIFO) data structure: the last item pushed onto the stack is always the first item popped off.
     </p>
 
     <p>
@@ -29,17 +29,17 @@
     <ul>
       <li>
         <p>
-          <strong>Push:</strong> When a method is called, the JVM allocates a fresh block of memory called a <term>stack frame</term> (or <term>activation record</term>) and pushes it onto the top of the call stack.
+          Push: When a method is called, the JVM allocates a fresh block of memory called a stack frame (or activation record) and pushes it onto the top of the call stack.
         </p>
       </li>
       <li>
         <p>
-          <strong>Active Execution:</strong> The CPU or JVM only ever executes code within the context of the topmost stack frame. Any frames beneath it represent calling methods that are paused, waiting for the active method to complete.
+          Active Execution: The CPU or JVM only ever executes code within the context of the topmost stack frame. Any frames beneath it represent calling methods that are paused, waiting for the active method to complete.
         </p>
       </li>
       <li>
         <p>
-          <strong>Pop:</strong> When a method reaches its closing curly brace (or a <c>return</c> statement), its work is finished. The JVM immediately pops that method’s stack frame off the stack and deallocates its memory. Execution then resumes in the frame directly beneath it.
+          Pop: When a method reaches its closing curly brace (or a <c>return</c> statement), its work is finished. The JVM immediately pops that method’s stack frame off the stack and deallocates its memory. Execution then resumes in the frame directly beneath it.
         </p>
       </li>
     </ul>
@@ -58,17 +58,17 @@
     <ol>
       <li>
         <p>
-          <strong>Parameter Variables:</strong> Storage for each formal parameter declared in the method header, initialized with copies of the argument values passed by the caller.
+          Parameter Variables: Storage for each formal parameter declared in the method header, initialized with copies of the argument values passed by the caller.
         </p>
       </li>
       <li>
         <p>
-          <strong>Local Variables:</strong> Storage for any variables declared inside the method body.
+          Local Variables: Storage for any variables declared inside the method body.
         </p>
       </li>
       <li>
         <p>
-          <strong>Return Address &amp; Bookkeeping:</strong> The memory address of the exact bytecode instruction in the calling method where execution must resume once this method finishes.
+          Return Address &amp; Bookkeeping: The memory address of the exact bytecode instruction in the calling method where execution must resume once this method finishes.
         </p>
       </li>
     </ol>
@@ -90,8 +90,7 @@
 
     <listing xml:id="listing-call-stack-demo">
       <caption>CallStackDemo.java</caption>
-      <program language="java">
-<![CDATA[public class CallStackDemo {
+      <program language="java" line-numbers="yes"><![CDATA[public class CallStackDemo {
 
     public static void main(String[] args) {
         int currentScore = 85;
@@ -104,8 +103,7 @@
         score = score + bonus;
         System.out.println("Inside applyBonus, score: " + score);
     }
-}]]>
-      </program>
+}]]></program>
     </listing>
 
     <p>
@@ -115,7 +113,7 @@
     <paragraphs>
       <title>Step 1: Program Launch</title>
       <p>
-        When the program begins, the JVM calls <c>main</c>. It pushes a stack frame for <c>main</c> onto the empty call stack. On line 3, <c>main</c> declares the <c>int</c> variable <c>currentScore</c> and initializes it to <c>85</c>.
+        When the program begins, the JVM calls <c>main</c>. It pushes a stack frame for <c>main</c> onto the empty call stack. On line 4, <c>main</c> declares the <c>int</c> variable <c>currentScore</c> and initializes it to <c>85</c>.
       </p>
 
       <figure xml:id="figure-call-stack-step-1">
@@ -135,12 +133,12 @@
     <paragraphs>
       <title>Step 2: Method Invocation</title>
       <p>
-        On line 4, <c>main</c> calls <c>applyBonus(currentScore)</c>. Before jumping to line 8, Java does three things:
+        On line 5, <c>main</c> calls <c>applyBonus(currentScore)</c>. Before jumping to line 9, Java does three things:
       </p>
       <ol>
         <li><p>It evaluates the argument <c>currentScore</c>, obtaining <c>85</c>.</p></li>
         <li><p>It pushes a new stack frame for <c>applyBonus</c> onto the top of the stack.</p></li>
-        <li><p>It copies <c>85</c> into the parameter variable <c>score</c> and records that control must return to line 5 of <c>main</c>.</p></li>
+        <li><p>It copies <c>85</c> into the parameter variable <c>score</c> and records that control must return to line 6 of <c>main</c>.</p></li>
       </ol>
       <p>
         Execution in <c>main</c> is now suspended. The top frame (<c>applyBonus</c>) is active.
@@ -153,7 +151,7 @@
           <shortdescription>Call stack diagram showing applyBonus active on top of suspended main frame, with parameter score initialized to 85.</shortdescription>
           <description>
             <p>
-              Call stack diagram showing two frames. The main frame is suspended at the bottom at line 4 with currentScore equal to 85. Above it, the newly pushed applyBonus frame is active with parameter score initialized to 85, bonus uninitialized, and a return address pointing to line 5 in main.
+              Call stack diagram showing two frames. The main frame is suspended at the bottom at line 5 with currentScore equal to 85. Above it, the newly pushed applyBonus frame is active with parameter score initialized to 85, bonus uninitialized, and a return address pointing to line 6 in main.
             </p>
           </description>
         </image>
@@ -163,7 +161,7 @@
     <paragraphs>
       <title>Step 3: Helper Method Execution</title>
       <p>
-        Execution jumps to line 9. The local variable <c>bonus</c> is declared and initialized to <c>10</c>. On line 10, the statement <c>score = score + bonus;</c> adds 10 to 85, updating <c>score</c> to 95.
+        Execution jumps to line 10. The local variable <c>bonus</c> is declared and initialized to <c>10</c>. On line 11, the statement <c>score = score + bonus;</c> adds 10 to 85, updating <c>score</c> to 95.
       </p>
       <p>
         Notice that this assignment modifies only the <c>score</c> variable located inside <c>applyBonus</c>’s frame. The <c>currentScore</c> variable sitting in <c>main</c>’s frame remains completely untouched.
@@ -183,7 +181,7 @@
       </figure>
 
       <p>
-        Line 11 executes, displaying:
+        Line 12 executes, displaying:
       </p>
 
       <console>
@@ -194,7 +192,7 @@
     <paragraphs>
       <title>Step 4: Method Return and Frame Deallocation</title>
       <p>
-        On line 12, <c>applyBonus</c> reaches its closing curly brace. Its job is done.
+        On line 13, <c>applyBonus</c> reaches its closing curly brace. Its job is done.
       </p>
       <p>
         The JVM pops <c>applyBonus</c>’s frame off the stack. The memory allocated for <c>score</c> and <c>bonus</c> is wiped away and reclaimed. Those variables no longer exist anywhere in the computer's memory.
@@ -204,10 +202,10 @@
         <title>Call Stack: Method Return and Deallocation (Step 4)</title>
         <caption>The <c>applyBonus()</c> stack frame is popped off and destroyed, returning control to <c>main()</c> with <c>currentScore</c> safely intact at <c>85</c>.</caption>
         <image source="figures/figure_5_5.png" width="75%">
-          <shortdescription>Call stack diagram showing applyBonus popped and deallocated, with main resuming execution at line 5.</shortdescription>
+          <shortdescription>Call stack diagram showing applyBonus popped and deallocated, with main resuming execution at line 6.</shortdescription>
           <description>
             <p>
-              Call stack diagram showing the applyBonus frame popped off and deallocated. The main frame resumes active execution at line 5 with currentScore still storing 85.
+              Call stack diagram showing the applyBonus frame popped off and deallocated. The main frame resumes active execution at line 6 with currentScore still storing 85.
             </p>
           </description>
         </image>
@@ -217,10 +215,10 @@
     <paragraphs>
       <title>Step 5: Resuming the Caller</title>
       <p>
-        Control returns to line 5 in <c>main</c> (the return address). The <c>main</c> frame is once again the top, active frame.
+        Control returns to line 6 in <c>main</c> (the return address). The <c>main</c> frame is once again the top, active frame.
       </p>
       <p>
-        Line 5 prints <c>currentScore</c>. Because <c>currentScore</c> resides in <c>main</c>'s stack frame and was never touched by <c>applyBonus</c>, it still contains <c>85</c>:
+        Line 6 prints <c>currentScore</c>. Because <c>currentScore</c> resides in <c>main</c>'s stack frame and was never touched by <c>applyBonus</c>, it still contains <c>85</c>:
       </p>
 
       <console>
@@ -228,7 +226,7 @@
       </console>
 
       <p>
-        Finally, <c>main</c> reaches line 6. Its stack frame is popped off the stack. The call stack is now empty, and the JVM terminates the program.
+        Finally, <c>main</c> reaches line 7. Its stack frame is popped off the stack. The call stack is now empty, and the JVM terminates the program.
       </p>
     </paragraphs>
   </subsection>
@@ -268,7 +266,7 @@
     <title>Pass-by-Value Grounded in Memory</title>
 
     <p>
-      The call stack diagram illustrates why Java’s parameter-passing mechanism is called <term>pass-by-value</term>:
+      The call stack diagram illustrates why Java’s parameter-passing mechanism is called pass-by-value:
     </p>
 
     <p>
@@ -317,6 +315,223 @@
     <p>
       To avoid runaway stacks, remember that every method call is an obligation to return. Navigation and repeated actions should almost always be driven by a loop in a controlling method like <c>main</c>, with helper methods called to perform a single task and immediately return.
     </p>
+
+    <reading-questions xml:id="checkpoint-5-5">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-5-5-stack-match" label="checkpoint-5-5-stack-match">
+        <title>Call Stack Terminology</title>
+        <statement>
+          <p>
+            Match each call-stack term to its role during method execution.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise order="3">Stack frame</premise>
+            <response>Block of memory holding one method invocation’s parameters, locals, and return address</response>
+          </match>
+          <match>
+            <premise order="1">Push</premise>
+            <response>Adding a new frame to the top of the call stack when a method is called</response>
+          </match>
+          <match>
+            <premise order="4">Pop</premise>
+            <response>Removing the top frame and reclaiming its memory when a method returns</response>
+          </match>
+          <match>
+            <premise order="2">Return address</premise>
+            <response>Records where in the caller execution must resume after the method finishes</response>
+          </match>
+        </cardsort>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-5-pass-by-value" label="checkpoint-5-5-pass-by-value">
+        <title>Tracing Pass-by-Value</title>
+        <statement>
+          <p>
+            What does <c>main</c> print after calling <c>addTen</c>?
+          </p>
+          <program language="java"><![CDATA[public static void main(String[] args) {
+    int num = 5;
+    addTen(num);
+    System.out.println(num);
+}
+
+public static void addTen(int x) {
+    x = x + 10;
+}]]></program>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                <c>5</c>
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Java passes primitive arguments by value, so <c>x = x + 10;</c> only updates the copy inside <c>addTen</c>’s stack frame, leaving <c>num</c> in <c>main</c> unchanged.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                <c>15</c>
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. <c>x</c> becomes <c>15</c> inside <c>addTen</c>’s stack frame, but that frame is popped and discarded when <c>addTen</c> returns.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                <c>10</c>
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. <c>num</c> in <c>main</c> stays <c>5</c> because <c>addTen</c> cannot modify the caller’s primitive variable.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Nothing; it causes a compiler error because <c>x</c> is modified inside <c>addTen</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Modifying a parameter variable inside a method is legal, though it only affects the local copy in that method’s frame.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-5-scope-vs-lifetime" label="checkpoint-5-5-scope-vs-lifetime">
+        <title>Scope vs. Lifetime on the Call Stack</title>
+        <statement>
+          <p>
+            While <c>applyBonus</c> is executing in <xref ref="listing-call-stack-demo" />, what is true about <c>main</c>’s local variable <c>currentScore</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                <c>currentScore</c> is alive in memory (its frame is still on the stack), but it is out of scope inside <c>applyBonus</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Lifetime lasts until <c>main</c>’s frame is popped, whereas scope is limited to <c>main</c>’s block.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                <c>currentScore</c> is both in scope and alive inside <c>applyBonus</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Code inside <c>applyBonus</c> cannot refer to <c>currentScore</c> by name; the compiler rejects it as out of scope.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                <c>currentScore</c> is destroyed as soon as <c>applyBonus</c> is called, then recreated when <c>applyBonus</c> returns.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. <c>main</c>’s stack frame remains paused on the stack beneath <c>applyBonus</c>, keeping <c>currentScore</c> alive the entire time.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                <c>currentScore</c> is in scope inside <c>applyBonus</c>, but its lifetime has ended.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. It is the reverse: <c>currentScore</c> is still alive in <c>main</c>’s suspended frame, just out of scope in <c>applyBonus</c>.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-5-stack-overflow" label="checkpoint-5-5-stack-overflow">
+        <title>What Causes a <c>StackOverflowError</c></title>
+        <statement>
+          <p>
+            Why does a chain of methods that keep calling one another without returning (such as <c>porch()</c> → <c>hallway()</c> → <c>kitchen()</c> → <c>porch()</c>) eventually throw a <c>StackOverflowError</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                No method ever finishes and pops its frame, so new stack frames keep piling up until the fixed call-stack memory is exhausted.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Because every call pushes a frame and none are popped, the finite stack memory eventually runs out.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Java forbids a method from being called more than once in the same program.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. A method can be called thousands of times safely as long as each call returns and pops its stack frame.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Each method call overwrites <c>main</c>’s stack frame at the bottom of the stack.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. New frames are pushed on top of existing frames rather than overwriting them.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                The JVM automatically clears the call stack after 10 nested calls.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. The JVM never discards active frames; it keeps pushing until stack memory is full and then throws <c>StackOverflowError</c>.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+    </reading-questions>
   </subsection>
 
 </section>
