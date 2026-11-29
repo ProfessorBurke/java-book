@@ -77,6 +77,13 @@ while (seconds < 5) {
         <p><strong>Return to Step 2 (the test),</strong> and continue following these steps until the test is <c>false</c>.</p>
       </li>
     </ol>
+	
+	<remark xml:id="py-for-loops">
+      <title>Python <c>for</c> Loops vs. Java <c>for</c> Loops</title>
+      <p>
+        If you're coming from Python, Java's <c>for</c> loop will look very different! In Python, a <c>for</c> loop always steps through the items of a sequence or iterable, such as <c>for i in range(5):</c>. In Java, the standard <c>for</c> loop does not use a <c>range</c> function<mdash />instead, you write the starting value, continuation test, and update expression explicitly inside the parentheses, separated by semicolons: <c>for (int i = 0; i &lt; 5; i++)</c>. (Java does have a separate enhanced <c>for</c> loop for stepping through collections, which we will cover in Chapter 7.)
+      </p>
+    </remark>
   </subsection>
 
   <!-- ============================================================ -->

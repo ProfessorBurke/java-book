@@ -19,7 +19,7 @@
     <title>Defining a Method with Formal Parameters</title>
 
     <p>
-      Let’s specialize the <c>greetUser()</c> method by adding two formal parameters. A <term>formal parameter</term> (often simply <q>parameter</q>) is a variable declared in the method header that allows the calling method to pass in a value when the method is invoked. As previously written, our <c>greetUser()</c> method printed the same message every time it was invoked. By adding two parameters, we can greet the user by name with a customized message:
+      Let’s specialize the <c>greetUser()</c> method by adding two formal parameters. A formal parameter (often simply <q>parameter</q>) is a variable declared in the method header that allows the calling method to pass in a value when the method is invoked. As previously written, our <c>greetUser()</c> method printed the same message every time it was invoked. By adding two parameters, we can greet the user by name with a customized message:
     </p>
 
     <program language="java">
@@ -119,7 +119,7 @@ public static void printCoordinates(int x, y)     // Syntax error!]]>
     <title>Invoking a Method with Argument Expressions</title>
 
     <p>
-      When we invoke a method from <c>main</c> or from another calling method, we must pass in <term>argument expressions</term> that match each of the parameters declared in the method header. These values specialize how the method functions and give the parameter variables their initial values.
+      When we invoke a method from <c>main</c> or from another calling method, we must pass in argument expressions that match each of the parameters declared in the method header. These values specialize how the method functions and give the parameter variables their initial values.
     </p>
 
     <p>
@@ -139,7 +139,7 @@ public static void printCoordinates(int x, y)     // Syntax error!]]>
     </p>
 
     <p>
-      You will recall from Chapter 2 that an <term>expression</term> is a piece of code that represents or calculates a single value. The simplest expression is a literal value (such as <c>5</c>, <c>"Maya"</c>, <c>true</c>, or <c>3.14159</c>). A variable is an expression that evaluates to the value last stored in that variable. We can also build more complicated expressions with a combination of variables, literals, method calls, and operators. These are all valid calls to <c>greetUser</c> illustrating examples of expressions passed as arguments:
+      You will recall from Chapter 2 that an expression is a piece of code that represents or calculates a single value. The simplest expression is a literal value (such as <c>5</c>, <c>"Maya"</c>, <c>true</c>, or <c>3.14159</c>). A variable is an expression that evaluates to the value last stored in that variable. We can also build more complicated expressions with a combination of variables, literals, method calls, and operators. These are all valid calls to <c>greetUser</c> illustrating examples of expressions passed as arguments:
     </p>
 
     <program language="java">
@@ -149,7 +149,7 @@ greetUser(stdin.nextLine(), hasVisited);]]>
     </program>
 
     <p>
-      In the first example, we pass two <c>String</c> variables concatenated together as the first argument, matched to the parameter variable <c>name</c>. In the second example, we pass simply a <c>String</c> variable, and in the third, we pass the result of a value-returning <c>Scanner</c> method <c>nextLine()</c>. For the second argument, in the first example we pass the literal boolean <c>true</c>, in the second we pass the result of the relational expression <c>numVisits &gt; 0</c>, and in the third we pass a boolean variable.
+      In the first example, we pass two <c>String</c> variables (and a literal empty string) concatenated together as the first argument, matched to the parameter variable <c>name</c>. In the second example, we pass simply a <c>String</c> variable, and in the third, we pass the result of a value-returning <c>Scanner</c> method <c>nextLine()</c>. For the second argument, in the first example we pass the literal boolean <c>true</c>, in the second we pass the result of the relational expression <c>numVisits &gt; 0</c>, and in the third we pass a boolean variable.
     </p>
 
     <p>
@@ -166,7 +166,7 @@ greetUser(stdin.nextLine(), hasVisited);]]>
     </ol>
 
     <p>
-      When we say an argument must match the parameter, this does not always require an identical type. As we saw in Section 2.5 when examining arithmetic expressions and assignment statements, Java automatically performs <term>widening primitive conversions</term><mdash />safely converting a smaller numeric type into a larger, compatible type following the widening order:
+      When we say an argument must match the parameter, this does not always require an identical type. As we saw in Section 2.5 when examining arithmetic expressions and assignment statements, Java automatically performs widening primitive conversions<mdash />safely converting a smaller numeric type into a larger, compatible type following the widening order:
     </p>
 
     <p>
@@ -196,9 +196,217 @@ greetUser(stdin.nextLine(), hasVisited);]]>
     <note>
       <title>Terminology: Parameters vs. Arguments</title>
       <p>
-        You might hear experienced programmers use the words <q>parameter</q> and <q>argument</q> interchangeably. Technically, the variables declared in the method header are <term>formal parameters</term>, and the expressions passed in the method call are either <term>actual parameters</term> or <term>arguments</term>. In the interest of correctness and clarity, we use the terms <term>parameter</term> or <term>parameter variable</term> for the variables declared within the method header and <term>argument</term> for the expressions passed to the method call.
+        You might hear experienced programmers use the words <q>parameter</q> and <q>argument</q> interchangeably. Technically, the variables declared in the method header are formal parameters, and the expressions passed in the method call are either actual parameters or arguments. In the interest of correctness and clarity, we use the terms parameter or parameter variable for the variables declared within the method header and argument for the expressions passed to the method call.
       </p>
     </note>
+
+    <reading-questions xml:id="checkpoint-5-4">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-5-4-terminology-syntax" label="checkpoint-5-4-terminology-syntax">
+        <title>Parameters, Arguments, and Header Syntax</title>
+        <statement>
+          <p>
+            Match each concept or header snippet to its description.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise order="3">Formal parameter</premise>
+            <response>Variable declared inside the parentheses of a method header</response>
+          </match>
+          <match>
+            <premise order="1">Argument</premise>
+            <response>Expression passed inside the parentheses of a method call</response>
+          </match>
+          <match>
+            <premise order="4"><c>public static void f(int x, y)</c></premise>
+            <response>Syntax error because each parameter must declare its own type</response>
+          </match>
+          <match>
+            <premise order="2"><c>public static void f(int x);</c></premise>
+            <response>Syntax error because a semicolon does not belong after the header</response>
+          </match>
+        </cardsort>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-4-valid-call" label="checkpoint-5-4-valid-call">
+        <title>Matching Arguments to Parameters</title>
+        <statement>
+          <p>
+            Given the method header <c>public static void printReceipt(double subtotal, double taxRate, boolean isMember)</c>, which method call compiles without errors?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                <c>printReceipt(20, 0.06, true);</c>
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! The argument count and order match, and Java automatically widens the <c>int</c> argument <c>20</c> to <c>double</c> (<c>20.0</c>).
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                <c>printReceipt(true, 20.0, 0.06);</c>
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Arguments must match the declared order of parameters (<c>double</c>, <c>double</c>, <c>boolean</c>).
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                <c>printReceipt(20.0, 0.06);</c>
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. This call provides only two arguments for a method that declares three parameters.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                <c>printReceipt(20.0, 0.06, "yes");</c>
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. The third parameter expects a <c>boolean</c>, not a <c>String</c>.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-4-narrowing-error" label="checkpoint-5-4-narrowing-error">
+        <title>Type Conversion in Method Calls</title>
+        <statement>
+          <p>
+            Given <c>public static void displayAqi(int aqi, String cityName)</c>, what happens if you write <c>displayAqi(42.5, "Boston");</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                It causes a compile-time type mismatch error because Java will not automatically narrow a <c>double</c> to an <c>int</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Java performs automatic widening (such as <c>int</c> to <c>double</c>), but never automatic narrowing.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Java automatically truncates <c>42.5</c> to <c>42</c> and runs the method.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Truncating a <c>double</c> to an <c>int</c> requires an explicit cast <c>(int)</c>.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Java widens the parameter <c>aqi</c> to <c>double</c> for that call.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Parameter types are fixed in the method header; arguments are converted to match parameters, not the other way around.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                It compiles, but then throws an <c>InputMismatchException</c> at runtime.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Argument-to-parameter type mismatches are caught by the Java compiler before the program runs.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-4-evaluation-copy" label="checkpoint-5-4-evaluation-copy">
+        <title>How Arguments Initialize Parameters</title>
+        <statement>
+          <p>
+            Suppose <c>String name = "Maya";</c> and <c>int numVisits = 2;</c>, and <c>main</c> executes <c>greetUser(name, numVisits &gt; 0);</c>. What happens before control enters the body of <c>greetUser</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                Java evaluates the argument expressions from left to right (<c>"Maya"</c> and <c>true</c>) and copies those values into <c>greetUser</c>’s parameter variables.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! That is why parameters arrive in the method already initialized without needing assignment statements inside the method body.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                <c>greetUser</c> starts executing first and evaluates <c>numVisits &gt; 0</c> only if it reaches an <c>if</c> statement.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. All argument expressions are evaluated before control transfers into the called method.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                It causes a compiler error because <c>numVisits &gt; 0</c> is an expression rather than a variable.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Any expression that evaluates to a compatible type—including literals, comparisons, and method calls—can be passed as an argument.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Java requires <c>greetUser</c> to declare a local variable named <c>numVisits</c> so it can evaluate the second argument.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. <c>numVisits</c> is evaluated in the caller (<c>main</c>), and only the resulting <c>boolean</c> value (<c>true</c>) is copied into <c>isReturningUser</c>.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+    </reading-questions>
   </subsection>
 
 </section>

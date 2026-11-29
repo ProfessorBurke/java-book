@@ -593,14 +593,20 @@ eBookConfig.enable_chatcodes =  false;
 <ul id="ptx-toc-group-sec-5-3-anatomy-static-method" class="structural toc-item-list">
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-3-anatomy-static-method.html#subsec-5-3-1-defining-method" class="internal"><span class="codenumber">5.3.1</span> <span class="title">Defining a Method</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-3-anatomy-static-method.html#subsec-5-3-2-invoking-method" class="internal"><span class="codenumber">5.3.2</span> <span class="title">Invoking a Method</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-3-anatomy-static-method.html#subsec-5-3-3-local-variables-method-body" class="internal"><span class="codenumber">5.3.3</span> <span class="title">Local Variables in a Method Body</span></a></div></li>
+<li class="toc-item toc-subsection">
+<div class="toc-title-box"><a href="sec-5-3-anatomy-static-method.html#subsec-5-3-3-local-variables-method-body" class="internal"><span class="codenumber">5.3.3</span> <span class="title">Local Variables in a Method Body</span></a></div>
+<ul id="ptx-toc-group-subsec-5-3-3-local-variables-method-body" class="structural toc-item-list"><li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="sec-5-3-anatomy-static-method.html#checkpoint-5-3" class="internal"><span class="codenumber">5.3.3</span> <span class="title">Checkpoint</span></a></div></li></ul>
+</li>
 </ul>
 </li>
 <li class="toc-item toc-section">
 <div class="toc-title-box"><a href="sec-5-4-parameters-arguments.html" class="internal"><span class="codenumber">5.4</span> <span class="title">Passing Information: Parameters and Arguments</span></a></div>
 <ul id="ptx-toc-group-sec-5-4-parameters-arguments" class="structural toc-item-list">
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-4-parameters-arguments.html#subsec-5-4-1-formal-parameters" class="internal"><span class="codenumber">5.4.1</span> <span class="title">Defining a Method with Formal Parameters</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-4-parameters-arguments.html#subsec-5-4-2-argument-expressions" class="internal"><span class="codenumber">5.4.2</span> <span class="title">Invoking a Method with Argument Expressions</span></a></div></li>
+<li class="toc-item toc-subsection">
+<div class="toc-title-box"><a href="sec-5-4-parameters-arguments.html#subsec-5-4-2-argument-expressions" class="internal"><span class="codenumber">5.4.2</span> <span class="title">Invoking a Method with Argument Expressions</span></a></div>
+<ul id="ptx-toc-group-subsec-5-4-2-argument-expressions" class="structural toc-item-list"><li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="sec-5-4-parameters-arguments.html#checkpoint-5-4" class="internal"><span class="codenumber">5.4.2</span> <span class="title">Checkpoint</span></a></div></li></ul>
+</li>
 </ul>
 </li>
 <li class="toc-item toc-section">
@@ -1167,7 +1173,14 @@ while (seconds &lt; 5) {
 <div class="autopermalink" aria-hidden="true" data-description="Item 5"><a tabindex="-1" href="#subsec-4-4-1-for-syntax-control-flow-11-5" title="Copy heading and permalink for Item 5" aria-label="Copy heading and permalink for Item 5">🔗</a></div>
 </li>
 </ol>
-<div class="autopermalink" aria-hidden="true" data-description="Subsection 4.4.1: for Loop Syntax and Control Flow"><a tabindex="-1" href="#subsec-4-4-1-for-syntax-control-flow" title="Copy heading and permalink for Subsection 4.4.1: for Loop Syntax and Control Flow" aria-label="Copy heading and permalink for Subsection 4.4.1: for Loop Syntax and Control Flow">🔗</a></div>
+<details id="py-for-loops" class="remark remark-like born-hidden-knowl"><summary class="knowl__link"><h3 class="heading">
+<span class="type">Python Note</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">4.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Python <code class="code-inline tex2jax_ignore">for</code> Loops vs. Java <code class="code-inline tex2jax_ignore">for</code> Loops.</span>
+</h3></summary>
+<article class="remark remark-like knowl__content">
+<div class="para" id="py-for-loops-2">If you’re coming from Python, Java’s <code class="code-inline tex2jax_ignore">for</code> loop will look very different! In Python, a <code class="code-inline tex2jax_ignore">for</code> loop always steps through the items of a sequence or iterable, such as <code class="code-inline tex2jax_ignore">for i in range(5):</code>. In Java, the standard <code class="code-inline tex2jax_ignore">for</code> loop does not use a <code class="code-inline tex2jax_ignore">range</code> function—instead, you write the starting value, continuation test, and update expression explicitly inside the parentheses, separated by semicolons: <code class="code-inline tex2jax_ignore">for (int i = 0; i &lt; 5; i++)</code>. (Java does have a separate enhanced <code class="code-inline tex2jax_ignore">for</code> loop for stepping through collections, which we will cover in Chapter 7.)<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#py-for-loops-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Python Note 4.1: Python for Loops vs. Java for Loops"><a tabindex="-1" href="#py-for-loops" title="Copy heading and permalink for Python Note 4.1: Python for Loops vs. Java for Loops" aria-label="Copy heading and permalink for Python Note 4.1: Python for Loops vs. Java for Loops">🔗</a></div>
+</article></details><div class="autopermalink" aria-hidden="true" data-description="Subsection 4.4.1: for Loop Syntax and Control Flow"><a tabindex="-1" href="#subsec-4-4-1-for-syntax-control-flow" title="Copy heading and permalink for Subsection 4.4.1: for Loop Syntax and Control Flow" aria-label="Copy heading and permalink for Subsection 4.4.1: for Loop Syntax and Control Flow">🔗</a></div>
 </section>
 <section class="subsection" id="subsec-4-4-2-converting-while-for">
 <h2 class="heading hide-type">
