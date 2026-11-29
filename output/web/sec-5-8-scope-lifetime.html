@@ -680,7 +680,10 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="sec-5-9-method-overloading.html#subsubsec-5-9-2-2-method-delegation" class="internal"><span class="codenumber">5.9.2.2</span> <span class="title">Method Delegation</span></a></div></li>
 </ul>
 </li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-9-method-overloading.html#subsec-5-9-3-resolving-overloaded-calls" class="internal"><span class="codenumber">5.9.3</span> <span class="title">How Java Resolves Overloaded Method Calls</span></a></div></li>
+<li class="toc-item toc-subsection">
+<div class="toc-title-box"><a href="sec-5-9-method-overloading.html#subsec-5-9-3-resolving-overloaded-calls" class="internal"><span class="codenumber">5.9.3</span> <span class="title">How Java Resolves Overloaded Method Calls</span></a></div>
+<ul id="ptx-toc-group-subsec-5-9-3-resolving-overloaded-calls" class="structural toc-item-list"><li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="sec-5-9-method-overloading.html#checkpoint-5-9" class="internal"><span class="codenumber">5.9.3</span> <span class="title">Checkpoint</span></a></div></li></ul>
+</li>
 </ul>
 </li>
 <li class="toc-item toc-section">
@@ -1208,7 +1211,7 @@ eBookConfig.enable_chatcodes =  false;
 </div>
 <ul class="disc" id="subsec-5-8-3-lifetime-temporal-boundary-4">
 <li id="subsec-5-8-3-lifetime-temporal-boundary-4-1">
-<div class="para" id="subsec-5-8-3-lifetime-temporal-boundary-4-1-1">A local variable’s lifetime begins when a method executes. Its memory is allocated on the call stack when method execution begins.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-8-3-lifetime-temporal-boundary-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-5-8-3-lifetime-temporal-boundary-4-1-1">A local variable’s lifetime begins when a method executes. Its memory is allocated on the call stack when method execution begins. (But note that Java may reuse the same slot inside a frame for variables in separate inner blocks, and debuggers wait until a variable is assigned to display it.)<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-8-3-lifetime-temporal-boundary-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec-5-8-3-lifetime-temporal-boundary-4-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>

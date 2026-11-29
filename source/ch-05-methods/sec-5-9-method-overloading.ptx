@@ -4,7 +4,7 @@
 
   <introduction>
     <p>
-      Sometimes we want a method to perform the same conceptual task on different kinds of data, or we want to provide a simplified version of a method that automatically applies sensible default settings. Java’s solution to this design need is to allow us to write multiple versions of the same method within a class, called <term>method overloading</term>.
+      Sometimes we want a method to perform the same conceptual task on different kinds of data, or we want to provide a simplified version of a method that automatically applies sensible default settings. Java’s solution to this design need is to allow us to write multiple versions of the same method within a class, called method overloading.
     </p>
   </introduction>
 
@@ -15,7 +15,7 @@
     <title>Method Signature</title>
 
     <p>
-      Java uses the <term>method signature</term> to match a method call to the code that will execute.
+      Java uses the method signature to match a method call to the code that will execute.
     </p>
 
     <p>
@@ -93,6 +93,13 @@ private int badExample(String s, int r)          // Same signature! Only modifie
     <p>
       If we write the <c>badExample</c> method signatures using the Java compiler shorthand, they all boil down to the exact same signature: <c>badExample(String, int)</c>.
     </p>
+	
+	<remark xml:id="py-method-overloading">
+      <title>Python Default Arguments vs. Java Method Overloading</title>
+      <p>
+        If you're coming from Python, you might be used to writing a single function that accepts different inputs or uses default parameter values (such as <c>def greet_user(name, is_returning=False):</c>), or using features like keyword arguments in more advanced Python code. In Python, defining two functions with the same name in the same class or module does not overload them<mdash />the second definition simply overwrites the first! Java takes the opposite approach: it does not support default parameter values or keyword arguments in method headers, so programmers achieve the same flexibility by writing overloaded methods with distinct parameter lists and delegating from simpler versions to more detailed ones.
+      </p>
+    </remark>
   </subsection>
 
   <!-- ============================================================ -->
@@ -170,7 +177,7 @@ private int badExample(String s, int r)          // Same signature! Only modifie
       </p>
 
       <p>
-        Note that if you have two methods with the same name in different classes, the method is not overloaded. By definition, method overloading is a relationship between methods declared in the <em>same</em> class. If two separate classes each contain a <c>getMonthDays</c> method, they are not overloaded; each class simply defines its own independent method within its own class boundary.
+        Note that if you have two methods with the same name in different classes, the method is not overloaded. By definition, method overloading is a relationship between methods declared in the same class. If two separate classes each contain a <c>getMonthDays</c> method, they are not overloaded; each class simply defines its own independent method within its own class boundary.
       </p>
 
       <p>
@@ -328,6 +335,214 @@ process((double) 5, 10); // or process(5.0, 10);]]>
         By explicitly casting one of the arguments, you provide an exact match for one signature and eliminate the ambiguity.
       </p>
     </paragraphs>
+
+    <reading-questions xml:id="checkpoint-5-9">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-5-9-signature-match" label="checkpoint-5-9-signature-match">
+        <title>Valid vs. Invalid Method Overloads</title>
+        <statement>
+          <p>
+            A class already defines <c>public static int calc(String s, int r)</c>. Match each candidate header in the same class to whether it creates a valid overload.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise order="3"><c>public static int calc(int r, String s)</c></premise>
+            <response>Valid overload: parameter order differs</response>
+          </match>
+          <match>
+            <premise order="1"><c>public static int calc(String s)</c></premise>
+            <response>Valid overload: parameter count differs</response>
+          </match>
+          <match>
+            <premise order="4"><c>public static double calc(String s, int r)</c></premise>
+            <response>Invalid: only the return type differs</response>
+          </match>
+          <match>
+            <premise order="2"><c>private int calc(String st, int ra)</c></premise>
+            <response>Invalid: only modifiers and parameter names differ</response>
+          </match>
+        </cardsort>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-9-delegation" label="checkpoint-5-9-delegation">
+        <title>Method Delegation in Overloads</title>
+        <statement>
+          <p>
+            Why is having <c>greetUser(String name)</c> call <c>greetUser(name, false);</c> preferred over copying the <c>if-else</c> print statements into both methods?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                It avoids duplicating logic, so future updates to the greeting only need to be edited in one method.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Delegating from the simpler overload to the more detailed one keeps the shared logic in a single place.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Java requires every overloaded method to call another version of itself before the class can compile.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Overloaded methods do not have to call each other; delegation is a design practice to avoid duplicate code.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Copying the print statements into both methods causes a compile-time signature conflict in the class.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. The signatures <c>greetUser(String)</c> and <c>greetUser(String, boolean)</c> differ regardless of their bodies; the problem with copying is maintenance.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Method delegation allows both methods to share the same local variable names inside one stack frame.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Calling <c>greetUser(name, false)</c> still pushes a new stack frame for the two-parameter method.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-9-widening-resolution" label="checkpoint-5-9-widening-resolution">
+        <title>Overload Resolution with Widening</title>
+        <statement>
+          <p>
+            Suppose a class defines only <c>public static void display(double value)</c> (with no <c>display(int)</c> method). What happens when <c>main</c> calls <c>display(42);</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                The compiler widens <c>42</c> to <c>42.0</c> and binds the call to <c>display(double)</c> at compile time.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! When no exact match exists, the compiler checks for a compatible match using widening primitive conversions.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                The compiler rejects the call because <c>42</c> is an <c>int</c> and does not match <c>double</c> exactly.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Java automatically widens <c>int</c> to <c>double</c> when no exact <c>int</c> overload is present.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                The program compiles and throws an <c>InputMismatchException</c> when <c>display(42)</c> runs.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Overload resolution happens at compile time, and widening <c>int</c> to <c>double</c> succeeds without any runtime error.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                The compiler treats <c>42</c> as ambiguous because an <c>int</c> could widen to <c>float</c> or <c>double</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Because only <c>display(double)</c> exists in the class, there is only one matching candidate.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-9-ambiguous-call" label="checkpoint-5-9-ambiguous-call">
+        <title>Ambiguous Method Invocations</title>
+        <statement>
+          <p>
+            Given <c>process(int a, double b)</c> and <c>process(double a, int b)</c> in the same class, why does <c>process(5, 10);</c> fail to compile?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                Both methods match with exactly one widening conversion, so the compiler refuses to guess which to call.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Neither signature is more specific than the other, so you must cast or write a <c>double</c> literal like <c>10.0</c> to break the tie.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Java does not allow two overloaded methods in the same class to take two numeric parameters.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Both <c>process</c> definitions are valid overloads because their parameter type orders differ; only the call <c>process(5, 10)</c> is ambiguous.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                An <c>int</c> argument cannot be widened to a <c>double</c> when a method has more than one parameter.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Widening works for multi-parameter methods too; the error occurs because both overloads require one widening conversion.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                The compiler requires at least one parameter in every overloaded method to be a <c>String</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Overloaded methods can use any combination of primitive or object parameter types.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+    </reading-questions>
   </subsection>
 
 </section>
