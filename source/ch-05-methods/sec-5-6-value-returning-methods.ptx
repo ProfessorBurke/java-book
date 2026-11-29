@@ -20,8 +20,7 @@
 
     <listing xml:id="listing-aq-summary-method">
       <caption>AqSummaryMethod.java</caption>
-      <program language="java">
-<![CDATA[import java.util.Scanner;
+      <program language="java" line-numbers="yes"><![CDATA[import java.util.Scanner;
 
 /**
  * Displays one of three air quality messages given a valid AQI in the range of 0-500,
@@ -66,12 +65,11 @@ public class AqSummaryMethod {
         }
         return recommendation;
     } // getRecommendation
-} // class]]>
-      </program>
+} // class]]></program>
     </listing>
 
     <p>
-      The <c>getRecommendation</c> method is defined on lines 32<ndash />44. There are two important differences from the methods that we’ve written so far:
+      The <c>getRecommendation</c> method is defined on lines 32<ndash />45. There are two important differences from the methods that we’ve written so far:
     </p>
 
     <ol>
@@ -82,7 +80,7 @@ public class AqSummaryMethod {
       </li>
       <li>
         <p>
-          Within the method (on line 44), we have a <term>return statement</term>: the keyword <c>return</c> followed by an expression of type <c>String</c>. The expression we put after <c>return</c> must match the type of the method as declared in the method header (or be assignment-compatible through a widening conversion, such as returning an <c>int</c> value from a method declared with a <c>double</c> return type).
+          Within the method (on line 44), we have a return statement: the keyword <c>return</c> followed by an expression of type <c>String</c>. The expression we put after <c>return</c> must match the type of the method as declared in the method header (or be assignment-compatible through a widening conversion, such as returning an <c>int</c> value from a method declared with a <c>double</c> return type).
         </p>
       </li>
     </ol>
@@ -246,7 +244,7 @@ System.out.println("The total is " + total + "."); // ERROR! Unreachable code]]>
     </p>
 
     <p>
-      Combining method calls directly within larger expressions is called <term>expression composition</term>. We can compose method calls in three primary ways:
+      Combining method calls directly within larger expressions is called expression composition. We can compose method calls in three primary ways:
     </p>
 
     <paragraphs>
@@ -355,6 +353,214 @@ getRecommendation(aqi);]]>
     <p>
       Whenever you call a method that has a return type other than <c>void</c>, ask yourself: <q>Where is this result going?</q> If you are not storing it in a variable, including it in a calculation, or passing it directly into another method, calling the method is almost certainly a bug.
     </p>
+
+    <reading-questions xml:id="checkpoint-5-6">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-5-6-return-statement" label="checkpoint-5-6-return-statement">
+        <title>Writing a Valid <c>return</c> Statement</title>
+        <statement>
+          <p>
+            You are writing <c>public static double calculateAverage(int total, int count)</c>. Which <c>return</c> statement both compiles and avoids integer-division truncation?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                <c>return (double) total / count;</c>
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Casting <c>total</c> to <c>double</c> performs floating-point division and returns a <c>double</c> matching the method header.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                <c>return String.format("%.2f", (double) total / count);</c>
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. <c>String.format(...)</c> evaluates to a <c>String</c>, which does not match the declared <c>double</c> return type.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                <c>System.out.println((double) total / count);</c> (with no <c>return</c> statement)
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. A method with a non-<c>void</c> return type must execute a <c>return</c> statement with a matching expression.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                <c>return;</c>
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. A bare <c>return;</c> without a value is only allowed in <c>void</c> methods.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-6-uninitialized-return" label="checkpoint-5-6-uninitialized-return">
+        <title>Conditional Assignment Before <c>return</c></title>
+        <statement>
+          <p>
+            Why does the <c>getGrade(double average)</c> example (which uses <c>if</c> and <c>else if</c> branches ending with <c>else if (average &lt; 60)</c> and no trailing <c>else</c>) trigger a compiler error on <c>return result;</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                Without a trailing <c>else</c> (or initial value), the compiler cannot guarantee that <c>result</c> is assigned on every path.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Adding a final <c>else</c> ensures every path assigns <c>result</c>, and fixing the boundary operators (<c>&gt;=</c>) resolves the underlying logic bug.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Because Java does not allow <c>return</c> statements after an <c>if-else if</c> chain.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Placing a single <c>return</c> statement at the end of a method after an <c>if-else if-else</c> chain is the recommended pattern.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Because <c>char</c> variables cannot be returned from a <c>static</c> method.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. A method can return any primitive or object type, including <c>char</c>.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Because <c>result</c> was declared as a local variable instead of a parameter.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Returning a local variable is standard; the compiler just requires that it be initialized on every possible execution path.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-6-composition-match" label="checkpoint-5-6-composition-match">
+        <title>Using Value-Returning Method Calls</title>
+        <statement>
+          <p>
+            Match each call to a value-returning method with how its return value is used.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise order="3"><c>double total = calculateSubtotal(q, p) + calculateShipping(w);</c></premise>
+            <response>Composes two method results inside an arithmetic expression</response>
+          </match>
+          <match>
+            <premise order="1"><c>System.out.println(getRecommendation(aqi));</c></premise>
+            <response>Passes a method’s return value directly as an argument to another method</response>
+          </match>
+          <match>
+            <premise order="4"><c>int len = getRecommendation(aqi).length();</c></premise>
+            <response>Chains a <c>String</c> method onto the returned <c>String</c> object</response>
+          </match>
+          <match>
+            <premise order="2"><c>getRecommendation(aqi);</c></premise>
+            <response>Compiles, but immediately discards the returned value</response>
+          </match>
+        </cardsort>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-6-ignored-return" label="checkpoint-5-6-ignored-return">
+        <title>The Ignored Return Value</title>
+        <statement>
+          <p>
+            What happens when a program executes <c>getRecommendation(aqi);</c> on a line by itself without assigning, printing, or combining the result?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                The program compiles and runs <c>getRecommendation</c>, then immediately discards the returned <c>String</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Java allows standalone method calls, so ignoring a return value is a silent logic bug rather than a compiler error.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                The compiler flags an error because every non-<c>void</c> method call must be assigned to a variable.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. The Java compiler allows ignoring return values without any error.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Java automatically prints the returned <c>String</c> to the console.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Returning a value hands it back to the caller; nothing is printed unless the caller passes it to <c>System.out.print</c>/<c>println</c>.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                The JVM throws a runtime exception because no variable received the return value.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. No exception is thrown—the returned value is simply discarded when the frame pops.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+    </reading-questions>
   </subsection>
 
 </section>

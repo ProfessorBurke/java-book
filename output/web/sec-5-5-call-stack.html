@@ -637,7 +637,10 @@ eBookConfig.enable_chatcodes =  false;
 </ul>
 </li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-6-value-returning-methods.html#subsec-5-6-3-using-value-returning-methods" class="internal"><span class="codenumber">5.6.3</span> <span class="title">Effectively Using Value-Returning Methods</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-6-value-returning-methods.html#subsec-5-6-4-ignored-return-value" class="internal"><span class="codenumber">5.6.4</span> <span class="title">Common Pitfall: The Ignored Return Value</span></a></div></li>
+<li class="toc-item toc-subsection">
+<div class="toc-title-box"><a href="sec-5-6-value-returning-methods.html#subsec-5-6-4-ignored-return-value" class="internal"><span class="codenumber">5.6.4</span> <span class="title">Common Pitfall: The Ignored Return Value</span></a></div>
+<ul id="ptx-toc-group-subsec-5-6-4-ignored-return-value" class="structural toc-item-list"><li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="sec-5-6-value-returning-methods.html#checkpoint-5-6" class="internal"><span class="codenumber">5.6.4</span> <span class="title">Checkpoint</span></a></div></li></ul>
+</li>
 </ul>
 </li>
 <li class="toc-item toc-section">
@@ -1115,7 +1118,7 @@ eBookConfig.enable_chatcodes =  false;
 <span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.5</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Memory in Action: The Call Stack</span>
 </h1>
 <section class="introduction" id="sec-5-5-call-stack-2">
-<div class="para" id="sec-5-5-call-stack-2-1">In Chapter 1, we introduced the four primary segments of program memory: the Code Segment, the Static Segment, the Stack, and the Heap. Then in Chapter 3, we saw that when a method runs, the Java Virtual Machine allocates space on the stack for its local variables.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-5-5-call-stack-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-5-5-call-stack-2-1">In Chapter 1, we introduced the four primary segments of program memory: the Code Segment, the Static Segment, the Stack, and the Heap. Then in Chapters 2 and 3, we saw that when a method runs, the Java Virtual Machine allocates space on the stack for its local variables.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-5-5-call-stack-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="sec-5-5-call-stack-2-2">Now that our programs are decomposed into multiple methods that call one another, we need to examine how the JVM orchestrates method execution behind the scenes. Understanding how memory is allocated and released as methods are invoked will give you a concrete mental model of program flow, demystify the rules of variable scope, and show you exactly why Java’s pass-by-value mechanism works the way it does.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-5-5-call-stack-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div></section>
