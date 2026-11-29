@@ -759,7 +759,10 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="sec-5-13-putting-it-together.html#subsubsec-5-13-3-2-method-testing-plan" class="internal"><span class="codenumber">5.13.3.2</span> <span class="title">Writing a Method’s Testing Plan</span></a></div></li>
 </ul>
 </li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-13-putting-it-together.html#subsec-5-13-4-implementing-dice-game" class="internal"><span class="codenumber">5.13.4</span> <span class="title">Implementing the Solution</span></a></div></li>
+<li class="toc-item toc-subsection">
+<div class="toc-title-box"><a href="sec-5-13-putting-it-together.html#subsec-5-13-4-implementing-dice-game" class="internal"><span class="codenumber">5.13.4</span> <span class="title">Implementing the Solution</span></a></div>
+<ul id="ptx-toc-group-subsec-5-13-4-implementing-dice-game" class="structural toc-item-list"><li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="sec-5-13-putting-it-together.html#checkpoint-5-13" class="internal"><span class="codenumber">5.13.4</span> <span class="title">Checkpoint</span></a></div></li></ul>
+</li>
 </ul>
 </li>
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="sec-5-14-moving-on.html" class="internal"><span class="codenumber">5.14</span> <span class="title">Moving On!</span></a></div></li>
@@ -1198,7 +1201,7 @@ public class ShippingCalculator {
 <div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec-5-12-1-step-over-vs-into-6-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
 <li id="subsec-5-12-1-step-over-vs-into-6-2">
-<div class="para" id="subsec-5-12-1-step-over-vs-into-6-2-1">Step Into (<kbd class="kbdkey">F5</kbd>): Dive Inside the Method. If <code class="code-inline tex2jax_ignore">calculateShipping</code> is returning the wrong value, skipping over the method does not help you diagnose why. Instead of pressing <kbd class="kbdkey">F6</kbd>, press <kbd class="kbdkey">F5</kbd> (or click the <code class="code-inline tex2jax_ignore">Step Into</code> button—an arrow pointing down toward a dot). Execution immediately jumps to line 17: the first line inside the body of <code class="code-inline tex2jax_ignore">calculateShipping()</code>!<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-12-1-step-over-vs-into-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-5-12-1-step-over-vs-into-6-2-1">Step Into (<kbd class="kbdkey">F5</kbd>): Dive Inside the Method. If <code class="code-inline tex2jax_ignore">calculateShipping</code> is returning the wrong value, skipping over the method does not help you diagnose why. Instead of pressing <kbd class="kbdkey">F6</kbd>, press <kbd class="kbdkey">F5</kbd> (or click the <code class="code-inline tex2jax_ignore">Step Into</code> button—an arrow pointing down between two dashes). Execution immediately jumps to line 17: the first line inside the body of <code class="code-inline tex2jax_ignore">calculateShipping()</code>!<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-12-1-step-over-vs-into-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec-5-12-1-step-over-vs-into-6-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
@@ -1222,7 +1225,7 @@ public class ShippingCalculator {
 <pre class="code-block tex2jax_ignore clipboardable">ShippingCalculator.calculateShipping(double, int, boolean) line: 17
 ShippingCalculator.main(String[]) line: 12
 </pre>
-<div class="para" id="subsec-5-12-2-stack-frames-debug-view-3-1-5">This list of method calls is called the call stack. It records the trail of breadcrumbs your program followed to get here. The method at the top is the one currently running; the methods below it are suspended, waiting patiently for the methods above them to return.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-12-2-stack-frames-debug-view-3-1-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-5-12-2-stack-frames-debug-view-3-1-5">This list of method calls is the call stack. It records the trail of breadcrumbs your program followed to get here. The method at the top is the one currently running; the methods below it are suspended, waiting patiently for the methods above them to return.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-12-2-stack-frames-debug-view-3-1-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#subsec-5-12-2-stack-frames-debug-view-3-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
 </li>
@@ -1246,7 +1249,7 @@ ShippingCalculator.main(String[]) line: 12
 </div>
 <div class="para" id="subsec-5-12-3-stepping-out-step-return-3">However, imagine you stepped into a long helper method with 40 lines of code or a complex loop. You have verified that the inputs are correct, you see that the logic works, and you do not want to press <kbd class="kbdkey">F6</kbd> forty more times just to reach the end of the method.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-12-3-stepping-out-step-return-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="subsec-5-12-3-stepping-out-step-return-4">This is where <code class="code-inline tex2jax_ignore">Step Return</code> (<kbd class="kbdkey">F7</kbd>) comes in (sometimes referred to as “Step Out” in general software engineering terminology). Look for the toolbar button with an arrow pointing up and to the right, away from a dot, or press keyboard shortcut <kbd class="kbdkey">F7</kbd>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-12-3-stepping-out-step-return-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-5-12-3-stepping-out-step-return-4">This is where <code class="code-inline tex2jax_ignore">Step Return</code> (<kbd class="kbdkey">F7</kbd>) comes in (sometimes referred to as “Step Out” in general software engineering terminology). Look for the toolbar button with an arrow pointing up and to the right, emerging from two dashes, or press keyboard shortcut <kbd class="kbdkey">F7</kbd>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-12-3-stepping-out-step-return-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="subsec-5-12-3-stepping-out-step-return-5">When you press <kbd class="kbdkey">F7</kbd>:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-12-3-stepping-out-step-return-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1310,19 +1313,19 @@ ShippingCalculator.main(String[]) line: 12
 <tr>
 <td class="l m b0 r0 l0 t0 lines"><code class="code-inline tex2jax_ignore">Step Over</code></td>
 <td class="l m b0 r0 l0 t0 lines"><kbd class="kbdkey">F6</kbd></td>
-<td class="l m b0 r0 l0 t0 lines">Arrow bending over dot</td>
+<td class="l m b0 r0 l0 t0 lines">Arrow bending over dash</td>
 <td class="l m b0 r0 l0 t0 lines">Executes the method call as a single step without pausing inside it; suspends at the next statement in the current method.</td>
 </tr>
 <tr>
 <td class="l m b0 r0 l0 t0 lines"><code class="code-inline tex2jax_ignore">Step Into</code></td>
 <td class="l m b0 r0 l0 t0 lines"><kbd class="kbdkey">F5</kbd></td>
-<td class="l m b0 r0 l0 t0 lines">Arrow pointing down to dot</td>
+<td class="l m b0 r0 l0 t0 lines">Arrow pointing down between two dashes</td>
 <td class="l m b0 r0 l0 t0 lines">Follows execution down into the called method; suspends at the first executable statement in the callee body.</td>
 </tr>
 <tr>
 <td class="l m b0 r0 l0 t0 lines"><code class="code-inline tex2jax_ignore">Step Return</code></td>
 <td class="l m b0 r0 l0 t0 lines"><kbd class="kbdkey">F7</kbd></td>
-<td class="l m b0 r0 l0 t0 lines">Arrow pointing up/out</td>
+<td class="l m b0 r0 l0 t0 lines">Arrow pointing up/out from dashes</td>
 <td class="l m b0 r0 l0 t0 lines">Runs all remaining code in the current method and suspends immediately after returning to the calling method.</td>
 </tr>
 <tr>

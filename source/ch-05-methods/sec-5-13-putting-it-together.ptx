@@ -59,19 +59,19 @@
 
       <ul>
         <li>
-          <p><strong>Single Responsibility:</strong> Each subtask focuses on one specific job that can be described in a simple sentence.</p>
+          <p>Single Responsibility: Each subtask focuses on one specific job that can be described in a simple sentence.</p>
         </li>
         <li>
-          <p><strong>Reusability:</strong> The subtask eliminates duplicated code by packaging operations that occur multiple times (such as taking a turn for either the player or the computer).</p>
+          <p>Reusability: The subtask eliminates duplicated code by packaging operations that occur multiple times (such as taking a turn for either the player or the computer).</p>
         </li>
         <li>
-          <p><strong>Information Hiding:</strong> The subtask hides low-level details or complex formulas so the higher-level program remains easy to read.</p>
+          <p>Information Hiding: The subtask hides low-level details or complex formulas so the higher-level program remains easy to read.</p>
         </li>
         <li>
-          <p><strong>Well-Defined Contract:</strong> We can clearly define the subtask's interface: its inputs (parameters), its output (return value), and its pre- and postconditions.</p>
+          <p>Well-Defined Contract: We can clearly define the subtask's interface: its inputs (parameters), its output (return value), and its pre- and postconditions.</p>
         </li>
         <li>
-          <p><strong>No Reinventing the Wheel:</strong> The task is not already handled directly by an existing Java library method (such as <c>System.out.println</c> or <c>Math.max</c>).</p>
+          <p>No Reinventing the Wheel: The task is not already handled directly by an existing Java library method (such as <c>System.out.println</c> or <c>Math.max</c>).</p>
         </li>
       </ul>
 
@@ -86,7 +86,7 @@
           <shortdescription>Structure chart showing main calling rollDie, isGameOver, and displayOutcome with arguments and return values.</shortdescription>
           <description>
             <p>
-              A hierarchical structure chart for DiceGame. The main method sits at the top as the caller. Three downward invocation arrows connect to subordinate helper methods: rollDie on the left, isGameOver in the center, and displayOutcome on the right. Data flow arrows annotate the connections: numSides (int) flows down to rollDie and dieRoll (int) flows up; total and threshold flow down to isGameOver and gameOver (boolean) flows up; and playerScore, computerScore, and threshold flow down to displayOutcome.
+              A hierarchical structure chart for DiceGame. The main method sits at the top as the caller. Three downward invocation arrows connect to subordinate helper methods: rollDie on the left, isGameOver in the center, and displayOutcome on the right. Data flow arrows with open circles annotate the connections: numSides (int) flows down to rollDie and dieRoll (int) flows up; total and threshold flow down to isGameOver; and playerScore, computerScore, and threshold flow down to displayOutcome. A control couple arrow with a filled circle shows gameOver (boolean) flowing up from isGameOver to main.
             </p>
           </description>
         </image>
@@ -161,13 +161,13 @@ Announce the winner or loser (displayOutcome)
 
       <ul>
         <li>
-          <p><strong>Intent-Revealing Code:</strong> The method call <c>rollDie(numSides)</c> immediately communicates what is happening in plain English, allowing <c>main</c> to stay focused on high-level turn progression rather than math mechanics.</p>
+          <p>Intent-Revealing Code: The method call <c>rollDie(numSides)</c> immediately communicates what is happening in plain English, allowing <c>main</c> to stay focused on high-level turn progression rather than math mechanics.</p>
         </li>
         <li>
-          <p><strong>Isolated Verification:</strong> We can equip <c>rollDie</c> with its own precondition assertion (<c>assert numSides &gt; 0</c>) and postcondition assertion (<c>assert 1 &lt;= dieRoll &amp;&amp; dieRoll &lt;= numSides</c>) to guarantee that the random number generation is strictly bounded before the rest of the game uses it.</p>
+          <p>Isolated Verification: We can equip <c>rollDie</c> with its own precondition assertion (<c>assert numSides &gt; 0</c>) and postcondition assertion (<c>assert 1 &lt;= dieRoll &amp;&amp; dieRoll &lt;= numSides</c>) to guarantee that the random number generation is strictly bounded before the rest of the game uses it.</p>
         </li>
         <li>
-          <p><strong>Flexibility for Future Change:</strong> If we later decide to simulate rolling physical dice using a seeded <c>java.util.Random</c> generator or an external hardware sensor, we only have to modify the body of <c>rollDie</c>. The calling method, <c>main</c>, remains completely unchanged.</p>
+          <p>Flexibility for Future Change: If we later decide to simulate rolling physical dice using a seeded <c>java.util.Random</c> generator or an external hardware sensor, we only have to modify the body of <c>rollDie</c>. The calling method, <c>main</c>, remains completely unchanged.</p>
         </li>
       </ul>
     </subsubsection>
@@ -185,8 +185,7 @@ Announce the winner or loser (displayOutcome)
 
       <program language="java">
 <![CDATA[System.out.println("Your score          ---> " + playerTotal + ".");
-System.out.println("The computer's score ---> " + computerTotal + ".
-");]]>
+System.out.println("The computer's score ---> " + computerTotal + ".\n");]]>
       </program>
 
       <p>
@@ -227,7 +226,7 @@ System.out.println("The computer's score ---> " + computerTotal + ".
       </p>
 
       <p>
-        What is the contract between <c>rollDie</c> and its calling method? As a precondition, we specify <c>numSides &gt;= 1</c>. How did we determine that? First, from a domain perspective, a die represents a physical object<mdash />a die with zero or negative sides does not exist in reality. (We might argue that a die with one side, which would always roll a one, also doesn’t exist! We decided to allow it because the method can return a meaningful result with that input.) From an algorithmic perspective, our scaling formula <c>(int)(Math.random() * numSides) + 1</c> mathematically assumes a positive scaling factor. Passing a negative number breaks the uniform distribution due to integer truncation.
+        What is the contract between <c>rollDie</c> and its calling method? As a precondition, we specify <c>numSides &gt;= 1</c>. How did we determine that? First, from a domain perspective, a die represents a physical object<mdash />a die with zero or negative sides does not exist in reality. (We might argue that a die with one side, which would always roll a one, also doesn’t exist! We decided to allow it because the method can return a meaningful result with that input.) From an algorithmic perspective, our scaling formula (int)(Math.random() * numSides) + 1 assumes a positive number of sides: passing 0 always returns 1, and passing a negative number produces non-positive values (for example, -6 yields results from -4 to 1).
       </p>
 
       <p>
@@ -331,8 +330,7 @@ System.out.println("The computer's score ---> " + computerTotal + ".
 
       <listing xml:id="listing-test-roll-die">
         <caption>A unit test for rollDie with numSides = 6</caption>
-        <program language="java">
-<![CDATA[/**
+        <program language="java" line-numbers="yes"><![CDATA[/**
  * Unit test driver for DiceGame.rollDie(6).
  * Verifies that a 6-sided die never generates out-of-bounds values
  * and that all six faces are reachable over 1,000 rolls.
@@ -340,8 +338,7 @@ System.out.println("The computer's score ---> " + computerTotal + ".
 public class TestRollDie {
 
     public static void main(String[] args) {
-        System.out.println("Running unit test for rollDie(6)...
-");
+        System.out.println("Running unit test for rollDie(6)...\n");
 
         final int SIDES = 6;
         final int ROLLS = 1000;
@@ -408,8 +405,7 @@ public class TestRollDie {
             }
         }
     }
-}]]>
-        </program>
+}]]></program>
       </listing>
 
       <p>
@@ -429,7 +425,7 @@ public class TestRollDie {
     </p>
 
     <p>
-      A <term>method stub</term> consists of a complete method header followed by a minimal body: an empty block for a <c>void</c> method, or a single statement returning a dummy value for a value-returning method. For example, a stub for <c>rollDie</c> can be written as:
+      A method stub consists of a complete method header followed by a minimal body: an empty block for a <c>void</c> method, or a single statement returning a dummy value for a value-returning method. For example, a stub for <c>rollDie</c> can be written as:
     </p>
 
     <program language="java">
@@ -473,8 +469,7 @@ public class DiceGame {
 
         // Print the instructions.
         System.out.println("Try to reach " + THRESHOLD + " without going over.");
-        System.out.println("Good luck!
-");
+        System.out.println("Good luck!\n");
 
         // Play rounds until the game is over.
         while (!gameOver) {
@@ -495,8 +490,7 @@ public class DiceGame {
 
             // Show the current scores for both players.
             System.out.println("Your score          ---> " + playerTotal + ".");
-            System.out.println("The computer's score ---> " + computerTotal + ".
-");
+            System.out.println("The computer's score ---> " + computerTotal + ".\n");
 
         } // while
 
@@ -573,6 +567,160 @@ public class DiceGame {
 }]]>
       </program>
     </listing>
+
+    <reading-questions xml:id="checkpoint-5-13">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-5-13-decomposition-match" label="checkpoint-5-13-decomposition-match">
+        <title>Evaluating Functional Decomposition</title>
+        <statement>
+          <p>
+            Match each decomposition criterion to how it appears in <c>DiceGame</c>.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise order="3">Single responsibility</premise>
+            <response>Separating <c>isGameOver</c> from <c>displayOutcome</c> so each does one job</response>
+          </match>
+          <match>
+            <premise order="1">Reusability</premise>
+            <response>Writing one <c>rollDie</c> method called for both the player and the computer</response>
+          </match>
+          <match>
+            <premise order="4">Information hiding</premise>
+            <response>Moving the <c>Math.random()</c> scaling formula out of <c>main</c> into <c>rollDie</c></response>
+          </match>
+          <match>
+            <premise order="2">No reinventing the wheel</premise>
+            <response>Leaving simple <c>System.out.println</c> score lines in <c>main</c> without wrapper methods</response>
+          </match>
+        </cardsort>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-13-testing-random" label="checkpoint-5-13-testing-random">
+        <title>Unit Testing a Random Method</title>
+        <statement>
+          <p>
+            Because <c>rollDie(6)</c> returns a pseudo-random integer, how does <xref ref="listing-test-roll-die" /> verify its postcondition?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                It calls <c>rollDie(6)</c> 1,000 times, checking that every roll stays within <c>1–6</c> and all six faces appear at least once.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Repeatedly sampling verifies both that no out-of-range values occur and that every face in the range is reachable.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                It calls <c>rollDie(6)</c> once and checks that the return value matches the exact number predicted by <c>Math.random()</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. A single call cannot predict which random face will appear or verify that all six faces are reachable.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                It removes the <c>assert</c> statements from <c>rollDie</c> so that negative values can be tested without throwing an error.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Precondition assertions should stay enabled during testing to catch invalid inputs such as <c>0</c> or negative numbers.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                It runs <c>rollDie(6)</c> six times and verifies that it returns <c>1</c>, <c>2</c>, <c>3</c>, <c>4</c>, <c>5</c>, and <c>6</c> in ascending order.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. A random die does not produce faces in fixed ascending order, and six rolls would often miss some faces.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-13-parsons-method" label="checkpoint-5-13-parsons-method" language="java">
+        <title>Writing a Predicate Helper Method</title>
+        <statement>
+          <p>
+            Arrange the blocks to write a static predicate method <c>isValidGuess</c> that asserts <c>max &gt; 0</c> as a precondition and returns <c>true</c> if <c>guess</c> is between <c>1</c> and <c>max</c> inclusive. You won't need all of the blocks.
+          </p>
+        </statement>
+        <blocks>
+          <block order="1">
+            <cline>public static boolean isValidGuess(int guess, int max) {</cline>
+          </block>
+          <block order="2">
+            <cline>    assert max &gt; 0 : "Invalid max: " + max;</cline>
+          </block>
+          <block order="3">
+            <cline>    return guess &gt;= 1 &amp;&amp; guess &lt;= max;</cline>
+          </block>
+          <block order="4">
+            <cline>}</cline>
+          </block>
+          <block correct="no">
+            <cline>public static void isValidGuess(int guess, int max) {</cline>
+          </block>
+          <block correct="no">
+            <cline>    return guess &gt;= 1 || guess &lt;= max;</cline>
+          </block>
+        </blocks>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-13-parsons-calls" label="checkpoint-5-13-parsons-calls" language="java">
+        <title>Calling Helper Methods in a Turn</title>
+        <statement>
+          <p>
+            Arrange the blocks to simulate the player’s turn: roll a die, add the roll to <c>playerTotal</c>, check whether the game is over, and call <c>displayOutcome</c> if it is. You won't need all of the blocks.
+          </p>
+        </statement>
+        <blocks>
+          <block order="1">
+            <cline>int roll = rollDie(SIDES);</cline>
+          </block>
+          <block order="2">
+            <cline>playerTotal += roll;</cline>
+          </block>
+          <block order="3">
+            <cline>gameOver = isGameOver(playerTotal, THRESHOLD);</cline>
+          </block>
+          <block order="4">
+            <cline>if (gameOver) {</cline>
+          </block>
+          <block order="5">
+            <cline>    displayOutcome(playerTotal, computerTotal, THRESHOLD);</cline>
+          </block>
+          <block order="6">
+            <cline>}</cline>
+          </block>
+          <block correct="no">
+            <cline>rollDie(SIDES);</cline>
+          </block>
+          <block correct="no">
+            <cline>isGameOver(playerTotal, THRESHOLD);</cline>
+          </block>
+        </blocks>
+      </exercise>
+    </reading-questions>
   </subsection>
 
 </section>
