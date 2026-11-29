@@ -8,7 +8,7 @@
     </p>
 
     <p>
-      To understand why this happens<mdash />and why this separation is one of the greatest safeguards in software engineering<mdash />we must examine two related but fundamentally different concepts: <term>variable scope</term> and <term>variable lifetime</term>.
+      To understand why this happens<mdash />and why this separation is one of the greatest safeguards in software engineering<mdash />we must examine two related but fundamentally different concepts: variable scope and variable lifetime.
     </p>
   </introduction>
 
@@ -19,7 +19,7 @@
     <title>Scope: The Spatial Boundary</title>
 
     <p>
-      A variable’s <term>scope</term> is the region of source code text where the variable’s identifier (its name) is recognized by the compiler and can legally be accessed.
+      A variable’s scope is the region of source code text where the variable’s identifier (its name) is recognized by the compiler and can legally be accessed.
     </p>
 
     <p>
@@ -27,7 +27,7 @@
     </p>
 
     <p>
-      In Java, all parameters and local variables possess <term>block scope</term>:
+      In Java, all parameters and local variables possess block scope:
     </p>
 
     <ul>
@@ -60,10 +60,10 @@
 
     <ol>
       <li>
-        <p><strong>Inner blocks can see outward:</strong> Code inside an inner block has full access to any variables declared in surrounding, enclosing outer blocks.</p>
+        <p>Inner blocks can see outward: Code inside an inner block has full access to any variables declared in surrounding, enclosing outer blocks.</p>
       </li>
       <li>
-        <p><strong>Outer blocks cannot see inward:</strong> Code in an outer block cannot see or access variables declared inside nested inner blocks.</p>
+        <p>Outer blocks cannot see inward: Code in an outer block cannot see or access variables declared inside nested inner blocks.</p>
       </li>
     </ol>
 
@@ -115,7 +115,7 @@
 
     <ul>
       <li>
-        <p>A local variable’s lifetime begins when a method executes. Its memory is allocated on the call stack when method execution begins.</p>
+        <p>A local variable’s lifetime begins when a method executes. Its memory is allocated on the call stack when method execution begins. (But note that Java may reuse the same slot inside a frame for variables in separate inner blocks, and debuggers wait until a variable is assigned to display it.)</p>
       </li>
       <li>
         <p>A local variable’s lifetime ends when its enclosing method finishes and its stack frame is popped from the call stack.</p>
@@ -163,7 +163,7 @@
     <title>Disjoint Scopes vs. Shadowing</title>
 
     <p>
-      Because scope is defined by blocks, two separate methods represent <term>disjoint</term> (non-overlapping) scopes. This means that different methods can use the exact same variable names without any conflict whatsoever:
+      Because scope is defined by blocks, two separate methods represent disjoint (non-overlapping) scopes. This means that different methods can use the exact same variable names without any conflict whatsoever:
     </p>
 
     <program language="java">
@@ -188,7 +188,7 @@ public static void printSummary() {
     </p>
 
     <p>
-      In some programming languages (notably C and C++), you are permitted to declare a variable in an inner block with the same name as a variable in an outer block. When this happens, the inner variable <term>shadows</term> (masks) the outer variable, temporarily hiding the outer one from view.
+      In some programming languages (notably C and C++), you are permitted to declare a variable in an inner block with the same name as a variable in an outer block. When this happens, the inner variable shadows (masks) the outer variable, temporarily hiding the outer one from view.
     </p>
 
     <p>
@@ -231,22 +231,22 @@ public static void printSummary() {
     <ol>
       <li>
         <p>
-          <strong>Accidental Side Effects:</strong> If twenty different methods can all modify a shared variable named <c>index</c> or <c>total</c>, a bug in method A can corrupt data in method B without warning. Tracking down which method caused the corruption becomes an exhausting debugging nightmare.
+          Accidental Side Effects: If twenty different methods can all modify a shared variable named <c>index</c> or <c>total</c>, a bug in method A can corrupt data in method B without warning. Tracking down which method caused the corruption becomes an exhausting debugging nightmare.
         </p>
       </li>
       <li>
         <p>
-          <strong>Cognitive Overload:</strong> When reading or modifying a helper method, you should not need to keep track of fifty variables declared in <c>main</c>. Scope boundaries act as a mental firewall: you only need to understand the variables declared inside the method you are currently reading.
+          Cognitive Overload: When reading or modifying a helper method, you should not need to keep track of fifty variables declared in <c>main</c>. Scope boundaries act as a mental firewall: you only need to understand the variables declared inside the method you are currently reading.
         </p>
       </li>
       <li>
         <p>
-          <strong>True Modularity and Reuse:</strong> Because <c>isValidAqi(int aqi)</c> relies strictly on its parameter, you can copy that method out of this program and paste it into a web application, an Android app, or an automated weather sensor script. It will run anywhere without requiring <c>main</c> to have specific variables set up.
+          True Modularity and Reuse: Because <c>isValidAqi(int aqi)</c> relies strictly on its parameter, you can copy that method out of this program and paste it into a web application, an Android app, or an automated weather sensor script. It will run anywhere without requiring <c>main</c> to have specific variables set up.
         </p>
       </li>
       <li>
         <p>
-          <strong>Preventing Name Collisions:</strong> In a large program with dozens of methods, you would quickly run out of meaningful identifiers if every variable had to be unique. Local scope prevents <q>namespace pollution,</q> allowing you to freely use short, natural names (such as <c>i</c> for a loop counter, <c>line</c> for an input string, or <c>total</c> for an accumulator) across many different methods without any risk of conflict.
+          Preventing Name Collisions: In a large program with dozens of methods, you would quickly run out of meaningful identifiers if every variable had to be unique. Local scope prevents <q>namespace pollution,</q> allowing you to freely use short, natural names (such as <c>i</c> for a loop counter, <c>line</c> for an input string, or <c>total</c> for an accumulator) across many different methods without any risk of conflict.
         </p>
       </li>
     </ol>
@@ -254,6 +254,214 @@ public static void printSummary() {
     <p>
       By restricting variables strictly to the block where they are needed, Java protects your code from unintended interference and makes your methods truly independent, reusable components.
     </p>
+
+    <reading-questions xml:id="checkpoint-5-8">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-5-8-concepts-match" label="checkpoint-5-8-concepts-match">
+        <title>Scope and Lifetime Terminology</title>
+        <statement>
+          <p>
+            Match each concept to its definition.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise order="3">Scope</premise>
+            <response>Spatial region of source code where a variable name is recognized by the compiler</response>
+          </match>
+          <match>
+            <premise order="1">Lifetime</premise>
+            <response>Span of runtime between when a stack frame allocates memory and when it is popped</response>
+          </match>
+          <match>
+            <premise order="4">Disjoint scopes</premise>
+            <response>Non-overlapping regions in separate methods that can reuse the same variable names</response>
+          </match>
+          <match>
+            <premise order="2">Block scope</premise>
+            <response>Rule that a local variable exists from its declaration to the closing brace of its block</response>
+          </match>
+        </cardsort>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-8-nested-block" label="checkpoint-5-8-nested-block">
+        <title>Block Scope in Nested Statements</title>
+        <statement>
+          <p>
+            In <xref ref="listing-limits-block-scope" />, <c>int bonus = 5;</c> is declared inside an <c>if (rawScore &gt;= 90)</c> block. What happens when a statement after the <c>if</c> block’s closing brace tries to print <c>bonus</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                The compiler rejects the program because <c>bonus</c> went out of scope at the closing brace of the <c>if</c> block.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Outer blocks cannot see inward, so <c>bonus</c> is no longer recognized once the <c>if</c> block ends.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                The program compiles and prints <c>0</c> because Java resets local block variables to zero when the block ends.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Local variables do not retain default values outside their block; referencing <c>bonus</c> outside its block is a compile-time error.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                The program compiles and prints <c>5</c> whenever <c>rawScore</c> is at least <c>90</c>, or throws an error otherwise.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Because scope is checked at compile time, the program cannot run at all when <c>bonus</c> is referenced outside the <c>if</c> block.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                The compiler automatically moves <c>bonus</c> to the enclosing method block so the print statement can read it.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Java never moves variable declarations automatically; you must declare <c>bonus</c> in the outer block yourself if you need it there.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-8-shadowing" label="checkpoint-5-8-shadowing">
+        <title>Reusing Variable Names Within a Method</title>
+        <statement>
+          <p>
+            Suppose a method declares <c>int count = 0;</c> and then declares <c>int count = 5;</c> inside an <c>if (limit &gt; 10)</c> block within that same method. What does Java do?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                It reports a compile-time error because Java forbids redeclaring a local variable name in a nested block.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Unlike C and C++, Java prohibits local variable shadowing to prevent accidental logic bugs.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                It compiles and lets the inner <c>count</c> temporarily hide the outer <c>count</c> until the <c>if</c> block finishes.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. C and C++ allow that kind of local shadowing, but Java rejects it at compile time.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                It compiles and overwrites the outer <c>count</c> with <c>5</c> without creating a second variable in memory.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Writing <c>count = 5;</c> would overwrite the outer variable, but writing <c>int count = 5;</c> attempts a duplicate declaration and fails to compile.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                It throws a runtime exception as soon as execution enters the <c>if</c> block and encounters the duplicate name.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Duplicate local variable names are caught by the compiler before the program can run.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-8-alive-out-of-scope" label="checkpoint-5-8-alive-out-of-scope">
+        <title>Alive vs. In Scope Across Method Calls</title>
+        <statement>
+          <p>
+            While <c>main</c> is paused waiting for <c>getRecommendation(aqi)</c> to finish, what is the state of <c>main</c>’s local variable <c>aqi</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                It is still alive in memory inside <c>main</c>’s stack frame, but it is out of scope inside <c>getRecommendation</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! <c>main</c>’s frame stays on the call stack until <c>main</c> finishes, yet its local variables remain invisible to the helper method.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                It is both alive in memory and in scope inside <c>getRecommendation</c> so the helper can modify it directly.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Separate methods have disjoint scopes, so <c>getRecommendation</c> cannot see or modify <c>main</c>’s local variables.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                It is temporarily popped from the call stack until <c>getRecommendation</c> returns and restores <c>main</c>’s frame.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. <c>main</c>’s frame stays on the stack beneath <c>getRecommendation</c>’s frame the entire time.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Its memory is deallocated when <c>getRecommendation</c> starts, leaving only the copied parameter in the helper frame.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. A variable’s lifetime lasts until its own method finishes and its stack frame is popped.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+    </reading-questions>
   </subsection>
 
 </section>

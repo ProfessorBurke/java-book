@@ -663,7 +663,10 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-8-scope-lifetime.html#subsec-5-8-2-nested-blocks" class="internal"><span class="codenumber">5.8.2</span> <span class="title">Block Scope and Nested Blocks</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-8-scope-lifetime.html#subsec-5-8-3-lifetime-temporal-boundary" class="internal"><span class="codenumber">5.8.3</span> <span class="title">Lifetime: The Temporal Boundary</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-8-scope-lifetime.html#subsec-5-8-4-disjoint-scopes-shadowing" class="internal"><span class="codenumber">5.8.4</span> <span class="title">Disjoint Scopes vs. Shadowing</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-8-scope-lifetime.html#subsec-5-8-5-architectural-value-scope-isolation" class="internal"><span class="codenumber">5.8.5</span> <span class="title">The Architectural Value of Scope Isolation</span></a></div></li>
+<li class="toc-item toc-subsection">
+<div class="toc-title-box"><a href="sec-5-8-scope-lifetime.html#subsec-5-8-5-architectural-value-scope-isolation" class="internal"><span class="codenumber">5.8.5</span> <span class="title">The Architectural Value of Scope Isolation</span></a></div>
+<ul id="ptx-toc-group-subsec-5-8-5-architectural-value-scope-isolation" class="structural toc-item-list"><li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="sec-5-8-scope-lifetime.html#checkpoint-5-8" class="internal"><span class="codenumber">5.8.5</span> <span class="title">Checkpoint</span></a></div></li></ul>
+</li>
 </ul>
 </li>
 <li class="toc-item toc-section">
@@ -1129,7 +1132,7 @@ eBookConfig.enable_chatcodes =  false;
 <h2 class="heading hide-type">
 <span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.7.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Where Predicate Methods Are Used</span>
 </h2>
-<div class="para" id="subsec-5-7-1-where-predicate-methods-used-2">You’ve already used some predicate methods in your programming, for example, from Listing 4.10:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-7-1-where-predicate-methods-used-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-5-7-1-where-predicate-methods-used-2">You’ve already used some predicate methods in your programming, for example, from <a href="sec-4-10-reading-files-scanner.html#listing-aqi-file-reader" class="xref" data-knowl="./knowl/xref/listing-aqi-file-reader.html" data-reveal-label="Reveal" data-close-label="Close" title="Listing 4.20: AqiFileReader.java">Listing 4.20</a>:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-7-1-where-predicate-methods-used-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-java">if (!cityFile.exists()) {
     System.out.println("The file was not found.");
@@ -1176,17 +1179,17 @@ eBookConfig.enable_chatcodes =  false;
 </div>
 <ul class="disc" id="subsec-5-7-2-writing-predicate-methods-12">
 <li id="subsec-5-7-2-writing-predicate-methods-12-1">
-<div class="para" id="subsec-5-7-2-writing-predicate-methods-12-1-1">Definitely write a method if a condition is too complicated: If a condition requires multiple compound checks (such as a complex password validation), encapsulating it in a method keeps your control structures clean.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-7-2-writing-predicate-methods-12-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-5-7-2-writing-predicate-methods-12-1-1">Definitely write a method if a condition is too complicated to write in a single logical expression. If a condition requires multiple compound checks (such as a complex password validation), encapsulating it in a method allows you to write a simple, readable control structure that invokes the method as the condition.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-7-2-writing-predicate-methods-12-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec-5-7-2-writing-predicate-methods-12-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
 <li id="subsec-5-7-2-writing-predicate-methods-12-2">
-<div class="para" id="subsec-5-7-2-writing-predicate-methods-12-2-1">Definitely write a method if it is used from multiple places: If you are validating input to prevent code injection attacks or malformed data, write that validation once in a predicate method and call it everywhere input is received.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-7-2-writing-predicate-methods-12-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-5-7-2-writing-predicate-methods-12-2-1">Definitely write a method if it is used from multiple places. If you are validating input to prevent code injection attacks or malformed data, write that validation once in a predicate method and call it everywhere input is received.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-7-2-writing-predicate-methods-12-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec-5-7-2-writing-predicate-methods-12-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
 <li id="subsec-5-7-2-writing-predicate-methods-12-3">
-<div class="para" id="subsec-5-7-2-writing-predicate-methods-12-3-1">Consider writing a method if it improves code clarity: If you believe <code class="code-inline tex2jax_ignore">if (isValidAqi(aqi))</code> is easier to read and maintain than <code class="code-inline tex2jax_ignore">if (0 &lt;= reading &amp;&amp; reading &lt;= 500)</code>, write the method. A well-named method documents the purpose of the condition and makes code self-documenting.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-7-2-writing-predicate-methods-12-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-5-7-2-writing-predicate-methods-12-3-1">Consider writing a method if it improves code clarity. If you believe <code class="code-inline tex2jax_ignore">if (isValidAqi(aqi))</code> is easier to read and maintain than <code class="code-inline tex2jax_ignore">if (0 &lt;= reading &amp;&amp; reading &lt;= 500)</code>, write the method. A well-named method documents the purpose of the condition and makes code self-documenting.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-7-2-writing-predicate-methods-12-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec-5-7-2-writing-predicate-methods-12-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
@@ -1350,7 +1353,7 @@ if (password.contains(" ")) {
 <div class="para" id="checkpoint-5-7-validation-loop-3-4-1-1"><code class="code-inline tex2jax_ignore">while (isValidAqi(aqi) != false)</code></div>
 </li>
 <li data-component="feedback" id="rs-checkpoint-5-7-validation-loop_opt_d">
-<div class="para" id="checkpoint-5-7-validation-loop-3-4-2-1">Not quite. <code class="code-inline tex2jax_ignore">isValidAqi(aqi) != false</code> is equivalent to <code class="code-inline tex2jax_ignore">isValidAqi(aqi)</code>, so it repeats on valid input instead of invalid input.</div>
+<div class="para" id="checkpoint-5-7-validation-loop-3-4-2-1">Not quite. <code class="code-inline tex2jax_ignore">isValidAqi(aqi) != false</code> is equivalent to <code class="code-inline tex2jax_ignore">isValidAqi(aqi)</code>, so it repeats on valid input instead of invalid input. (You should also avoid comparing the return value of a predicate method to true or false with == or !=.)</div>
 </li>
 </ul>
 </div></div>
