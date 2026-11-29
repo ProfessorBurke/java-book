@@ -8,7 +8,7 @@
     </p>
 
     <p>
-      A method that evaluates to a <c>boolean</c> result is called a <term>predicate method</term>. We’ve dedicated a section of this textbook to predicate methods because Boolean logic and control structures are new to most learners, so predicate methods are also new and sometimes unintuitive. There are also a few pitfalls and Java idioms you’ll want to know!
+      A method that evaluates to a <c>boolean</c> result is called a predicate method. We’ve dedicated a section of this textbook to predicate methods because Boolean logic and control structures are new to most learners, so predicate methods are also new and sometimes unintuitive. There are also a few pitfalls and Java idioms you’ll want to know!
     </p>
   </introduction>
 
@@ -19,7 +19,7 @@
     <title>Where Predicate Methods Are Used</title>
 
     <p>
-      You’ve already used some predicate methods in your programming, for example, from Listing 4.10:
+      You’ve already used some predicate methods in your programming, for example, from <xref ref="listing-aqi-file-reader" />:
     </p>
 
     <program language="java">
@@ -91,17 +91,17 @@
     <ul>
       <li>
         <p>
-          <strong>Definitely write a method if a condition is too complicated:</strong> If a condition requires multiple compound checks (such as a complex password validation), encapsulating it in a method keeps your control structures clean.
+          Definitely write a method if a condition is too complicated to write in a single logical expression. If a condition requires multiple compound checks (such as a complex password validation), encapsulating it in a method allows you to write a simple, readable control structure that invokes the method as the condition.
         </p>
       </li>
       <li>
         <p>
-          <strong>Definitely write a method if it is used from multiple places:</strong> If you are validating input to prevent code injection attacks or malformed data, write that validation once in a predicate method and call it everywhere input is received.
+          Definitely write a method if it is used from multiple places. If you are validating input to prevent code injection attacks or malformed data, write that validation once in a predicate method and call it everywhere input is received.
         </p>
       </li>
       <li>
         <p>
-          <strong>Consider writing a method if it improves code clarity:</strong> If you believe <c>if (isValidAqi(aqi))</c> is easier to read and maintain than <c>if (0 &lt;= reading &amp;&amp; reading &lt;= 500)</c>, write the method. A well-named method documents the purpose of the condition and makes code self-documenting.
+          Consider writing a method if it improves code clarity. If you believe <c>if (isValidAqi(aqi))</c> is easier to read and maintain than <c>if (0 &lt;= reading &amp;&amp; reading &lt;= 500)</c>, write the method. A well-named method documents the purpose of the condition and makes code self-documenting.
         </p>
       </li>
     </ul>
@@ -222,7 +222,7 @@ return valid;]]>
     </p>
 
     <p>
-      In Chapter 4 (Table 4.1), we introduced Sajaniemi’s variable roles. Here, <c>isValid</c> serves as a <term>one-way flag</term>: it begins in an initial default state (<c>true</c>) and can only ever flip in one direction (<c>false</c>). Once tripped by a failed validation rule, a one-way flag must remain in its tripped state for the remainder of the method.
+      In Chapter 4 (Table 4.1), we introduced Sajaniemi’s variable roles. Here, <c>isValid</c> serves as a one-way flag: it begins in an initial default state (<c>true</c>) and can only ever flip in one direction (<c>false</c>). Once tripped by a failed validation rule, a one-way flag must remain in its tripped state for the remainder of the method.
     </p>
 
     <p>
@@ -247,6 +247,214 @@ if (password.contains(" ")) {
     <p>
       Suppose we have a password candidate that’s less than eight characters but contains no spaces (e.g., <c>"abcd"</c>). The first condition would evaluate to <c>true</c>, and <c>isValid</c> would be set to <c>false</c>. The password is not a valid candidate. The next condition would be <c>false</c>, however, and so the <c>else</c> block would execute and set the flag right back to <c>true</c>! The flag would end up reflecting only the outcome of the very last test, completely ignoring earlier rule failures.
     </p>
+
+    <reading-questions xml:id="checkpoint-5-7">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-5-7-validation-loop" label="checkpoint-5-7-validation-loop">
+        <title>Using a Predicate Method in a Validation Loop</title>
+        <statement>
+          <p>
+            Suppose <c>isValidAqi(int aqi)</c> returns <c>true</c> when <c>aqi</c> is between <c>0</c> and <c>500</c> inclusive, and <c>false</c> otherwise. Which <c>while</c> loop header repeats as long as the user’s input <c>aqi</c> is invalid?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                <c>while (!isValidAqi(aqi))</c>
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Because <c>isValidAqi</c> returns <c>true</c> for valid input, negating it with <c>!</c> makes the loop repeat only when the input is invalid.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                <c>while (isValidAqi(aqi))</c>
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. This header repeats while the input is valid and exits immediately if the user enters an invalid number.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                <c>while (isValidAqi(!aqi))</c>
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. The <c>!</c> operator applies to the <c>boolean</c> return value of the method call, not to the <c>int</c> argument <c>aqi</c>.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                <c>while (isValidAqi(aqi) != false)</c>
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. <c>isValidAqi(aqi) != false</c> is equivalent to <c>isValidAqi(aqi)</c>, so it repeats on valid input instead of invalid input. (You should also avoid comparing the return value of a predicate method to true or false with == or !=.)
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-7-naming-match" label="checkpoint-5-7-naming-match">
+        <title>Predicate Method Naming Conventions</title>
+        <statement>
+          <p>
+            Match each predicate method name to what its verb prefix communicates.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise order="3"><c>isValidAqi(aqi)</c></premise>
+            <response>Tests a state or property of the data</response>
+          </match>
+          <match>
+            <premise order="1"><c>hasNext()</c></premise>
+            <response>Tests possession or availability of another item</response>
+          </match>
+          <match>
+            <premise order="4"><c>canRead()</c></premise>
+            <response>Tests capability or permission to perform an action</response>
+          </match>
+          <match>
+            <premise order="2"><c>contains(" ")</c></premise>
+            <response>Tests inclusion of a target element or substring</response>
+          </match>
+        </cardsort>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-7-one-way-flag" label="checkpoint-5-7-one-way-flag">
+        <title>One-Way Flags vs. <c>if-else</c> Chains</title>
+        <statement>
+          <p>
+            In the flawed version of <c>isValidPassword</c> that uses separate <c>if-else</c> statements for the length check and the space check, what does <c>isValidPassword("abcd")</c> return, and why?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                It returns <c>true</c>, because the second <c>else</c> block resets <c>isValid</c> back to <c>true</c> even though <c>"abcd"</c> failed the length check.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! A one-way flag must start at <c>true</c> and only flip to <c>false</c> when a rule fails, without any <c>else</c> branch resetting it.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                It returns <c>false</c>, because the first <c>if</c> block sets <c>isValid</c> to <c>false</c> and the second <c>if</c> block leaves it unchanged.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Because <c>"abcd"</c> has no spaces, the second condition is <c>false</c>, so its <c>else</c> branch executes and overwrites <c>isValid</c>.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                It returns <c>false</c>, because <c>"abcd"</c> is shorter than eight characters and therefore fails both the length check and the space check.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. <c>"abcd"</c> fails the length check, but it passes the space check (<c>contains(" ")</c> is <c>false</c>).
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                It returns <c>true</c>, because Java ignores the first <c>if</c> statement whenever a second <c>if</c> statement follows it in the same method.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Both <c>if-else</c> statements execute in order; the problem is that the second <c>else</c> branch overwrites the flag.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-7-redundant-true" label="checkpoint-5-7-redundant-true">
+        <title>Writing Idiomatic Boolean Conditions</title>
+        <statement>
+          <p>
+            Why is <c>if (isValidAqi(aqi))</c> preferred over <c>if (isValidAqi(aqi) == true)</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                Comparing a <c>boolean</c> to <c>true</c> is redundant and encourages a habit of accidentally writing <c>=</c> instead of <c>==</c> on boolean variables.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! A predicate method call is already a complete boolean expression, so comparing it to <c>true</c> adds clutter and invites assignment bugs.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                The Java compiler rejects <c>== true</c> whenever the left side of the comparison is a method call returning <c>boolean</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. <c>isValidAqi(aqi) == true</c> compiles, but it is redundant and bad practice.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Writing <c>== true</c> causes Java to invoke <c>isValidAqi(aqi)</c> twice on every check, which slows down validation loops.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. The method is only called once; the issue is readability and avoiding accidental <c>=</c> vs. <c>==</c> mistakes.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Java treats <c>isValidAqi(aqi) == true</c> as a <c>String</c> comparison rather than a <c>boolean</c> comparison.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Both sides are <c>boolean</c> values, so it is a <c>boolean</c> comparison, just an unnecessary one.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+    </reading-questions>
   </subsection>
 
 </section>

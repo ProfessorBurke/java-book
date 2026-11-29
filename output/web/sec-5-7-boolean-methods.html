@@ -650,7 +650,10 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-7-boolean-methods.html#subsec-5-7-2-writing-predicate-methods" class="internal"><span class="codenumber">5.7.2</span> <span class="title">Writing Predicate Methods</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-7-boolean-methods.html#subsec-5-7-3-naming-predicate-methods" class="internal"><span class="codenumber">5.7.3</span> <span class="title">Naming Predicate Methods</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-7-boolean-methods.html#subsec-5-7-4-input-validation-loops" class="internal"><span class="codenumber">5.7.4</span> <span class="title">Predicate Methods and Input Validation Loops</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-7-boolean-methods.html#subsec-5-7-5-flags-predicate-methods" class="internal"><span class="codenumber">5.7.5</span> <span class="title">Flags in Predicate Methods</span></a></div></li>
+<li class="toc-item toc-subsection">
+<div class="toc-title-box"><a href="sec-5-7-boolean-methods.html#subsec-5-7-5-flags-predicate-methods" class="internal"><span class="codenumber">5.7.5</span> <span class="title">Flags in Predicate Methods</span></a></div>
+<ul id="ptx-toc-group-subsec-5-7-5-flags-predicate-methods" class="structural toc-item-list"><li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="sec-5-7-boolean-methods.html#checkpoint-5-7" class="internal"><span class="codenumber">5.7.5</span> <span class="title">Checkpoint</span></a></div></li></ul>
+</li>
 </ul>
 </li>
 <li class="toc-item toc-section">
@@ -1120,7 +1123,7 @@ eBookConfig.enable_chatcodes =  false;
 <section class="introduction" id="sec-5-7-boolean-methods-2">
 <div class="para" id="sec-5-7-boolean-methods-2-1">Just as value-returning methods can calculate numbers or format text, they can also answer yes-or-no questions about our data by returning a <code class="code-inline tex2jax_ignore">boolean</code> value of <code class="code-inline tex2jax_ignore">true</code> or <code class="code-inline tex2jax_ignore">false</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-5-7-boolean-methods-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="sec-5-7-boolean-methods-2-2">A method that evaluates to a <code class="code-inline tex2jax_ignore">boolean</code> result is called a <dfn class="terminology">predicate method</dfn>. We’ve dedicated a section of this textbook to predicate methods because Boolean logic and control structures are new to most learners, so predicate methods are also new and sometimes unintuitive. There are also a few pitfalls and Java idioms you’ll want to know!<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-5-7-boolean-methods-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-5-7-boolean-methods-2-2">A method that evaluates to a <code class="code-inline tex2jax_ignore">boolean</code> result is called a predicate method. We’ve dedicated a section of this textbook to predicate methods because Boolean logic and control structures are new to most learners, so predicate methods are also new and sometimes unintuitive. There are also a few pitfalls and Java idioms you’ll want to know!<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-5-7-boolean-methods-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div></section>
 <section class="subsection" id="subsec-5-7-1-where-predicate-methods-used">
 <h2 class="heading hide-type">
@@ -1293,7 +1296,7 @@ return valid;
 </code></pre></div>
 <div class="para" id="subsec-5-7-5-flags-predicate-methods-8">In this method, the flag is called <code class="code-inline tex2jax_ignore">isValid</code> and is initially set to <code class="code-inline tex2jax_ignore">true</code>. The code then checks the conditions that would invalidate the proposed password and flips the flag to <code class="code-inline tex2jax_ignore">false</code> if any of those conditions are met.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-7-5-flags-predicate-methods-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="subsec-5-7-5-flags-predicate-methods-9">In Chapter 4 (Table 4.1), we introduced Sajaniemi’s variable roles. Here, <code class="code-inline tex2jax_ignore">isValid</code> serves as a <dfn class="terminology">one-way flag</dfn>: it begins in an initial default state (<code class="code-inline tex2jax_ignore">true</code>) and can only ever flip in one direction (<code class="code-inline tex2jax_ignore">false</code>). Once tripped by a failed validation rule, a one-way flag must remain in its tripped state for the remainder of the method.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-7-5-flags-predicate-methods-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-5-7-5-flags-predicate-methods-9">In Chapter 4 (Table 4.1), we introduced Sajaniemi’s variable roles. Here, <code class="code-inline tex2jax_ignore">isValid</code> serves as a one-way flag: it begins in an initial default state (<code class="code-inline tex2jax_ignore">true</code>) and can only ever flip in one direction (<code class="code-inline tex2jax_ignore">false</code>). Once tripped by a failed validation rule, a one-way flag must remain in its tripped state for the remainder of the method.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-7-5-flags-predicate-methods-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="subsec-5-7-5-flags-predicate-methods-10">Importantly, we do not use <code class="code-inline tex2jax_ignore">if-else</code> statements! The flag begins in a default state and is only flipped to the opposite state if one of the criteria warrants it. Imagine if this code were written with <code class="code-inline tex2jax_ignore">if-else</code> conditions:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-7-5-flags-predicate-methods-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1312,7 +1315,139 @@ if (password.contains(" ")) {
 </code></pre></div>
 <div class="para" id="subsec-5-7-5-flags-predicate-methods-12">Suppose we have a password candidate that’s less than eight characters but contains no spaces (e.g., <code class="code-inline tex2jax_ignore">"abcd"</code>). The first condition would evaluate to <code class="code-inline tex2jax_ignore">true</code>, and <code class="code-inline tex2jax_ignore">isValid</code> would be set to <code class="code-inline tex2jax_ignore">false</code>. The password is not a valid candidate. The next condition would be <code class="code-inline tex2jax_ignore">false</code>, however, and so the <code class="code-inline tex2jax_ignore">else</code> block would execute and set the flag right back to <code class="code-inline tex2jax_ignore">true</code>! The flag would end up reflecting only the outcome of the very last test, completely ignoring earlier rule failures.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-7-5-flags-predicate-methods-12" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Subsection 5.7.5: Flags in Predicate Methods"><a tabindex="-1" href="#subsec-5-7-5-flags-predicate-methods" title="Copy heading and permalink for Subsection 5.7.5: Flags in Predicate Methods" aria-label="Copy heading and permalink for Subsection 5.7.5: Flags in Predicate Methods">🔗</a></div>
+<section class="reading-questions" id="checkpoint-5-7">
+<h3 class="heading hide-type">
+<span class="type">Reading Questions</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Checkpoint</span>
+</h3>
+<article class="exercise exercise-like" id="checkpoint-5-7-validation-loop"><h4 class="heading">
+<span class="codenumber">1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Using a Predicate Method in a Validation Loop.</span>
+</h4>
+<div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
+<div class="exercise-statement">
+<div class="para" id="checkpoint-5-7-validation-loop-2-1">Suppose <code class="code-inline tex2jax_ignore">isValidAqi(int aqi)</code> returns <code class="code-inline tex2jax_ignore">true</code> when <code class="code-inline tex2jax_ignore">aqi</code> is between <code class="code-inline tex2jax_ignore">0</code> and <code class="code-inline tex2jax_ignore">500</code> inclusive, and <code class="code-inline tex2jax_ignore">false</code> otherwise. Which <code class="code-inline tex2jax_ignore">while</code> loop header repeats as long as the user’s input <code class="code-inline tex2jax_ignore">aqi</code> is invalid?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-5-7-validation-loop-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<ul data-component="multiplechoice" class="exercise-interactives" id="rs-checkpoint-5-7-validation-loop" data-multipleanswers="false" data-random="">
+<li data-component="answer" id="rs-checkpoint-5-7-validation-loop_opt_a" data-correct="">
+<div class="para" id="checkpoint-5-7-validation-loop-3-1-1-1"><code class="code-inline tex2jax_ignore">while (!isValidAqi(aqi))</code></div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-5-7-validation-loop_opt_a">
+<div class="para" id="checkpoint-5-7-validation-loop-3-1-2-1">Correct! Because <code class="code-inline tex2jax_ignore">isValidAqi</code> returns <code class="code-inline tex2jax_ignore">true</code> for valid input, negating it with <code class="code-inline tex2jax_ignore">!</code> makes the loop repeat only when the input is invalid.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-5-7-validation-loop_opt_b">
+<div class="para" id="checkpoint-5-7-validation-loop-3-2-1-1"><code class="code-inline tex2jax_ignore">while (isValidAqi(aqi))</code></div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-5-7-validation-loop_opt_b">
+<div class="para" id="checkpoint-5-7-validation-loop-3-2-2-1">Not quite. This header repeats while the input is valid and exits immediately if the user enters an invalid number.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-5-7-validation-loop_opt_c">
+<div class="para" id="checkpoint-5-7-validation-loop-3-3-1-1"><code class="code-inline tex2jax_ignore">while (isValidAqi(!aqi))</code></div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-5-7-validation-loop_opt_c">
+<div class="para" id="checkpoint-5-7-validation-loop-3-3-2-1">Not quite. The <code class="code-inline tex2jax_ignore">!</code> operator applies to the <code class="code-inline tex2jax_ignore">boolean</code> return value of the method call, not to the <code class="code-inline tex2jax_ignore">int</code> argument <code class="code-inline tex2jax_ignore">aqi</code>.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-5-7-validation-loop_opt_d">
+<div class="para" id="checkpoint-5-7-validation-loop-3-4-1-1"><code class="code-inline tex2jax_ignore">while (isValidAqi(aqi) != false)</code></div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-5-7-validation-loop_opt_d">
+<div class="para" id="checkpoint-5-7-validation-loop-3-4-2-1">Not quite. <code class="code-inline tex2jax_ignore">isValidAqi(aqi) != false</code> is equivalent to <code class="code-inline tex2jax_ignore">isValidAqi(aqi)</code>, so it repeats on valid input instead of invalid input.</div>
+</li>
+</ul>
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 5.7.5.1: Using a Predicate Method in a Validation Loop"><a tabindex="-1" href="#checkpoint-5-7-validation-loop" title="Copy heading and permalink for Reading Question 5.7.5.1: Using a Predicate Method in a Validation Loop" aria-label="Copy heading and permalink for Reading Question 5.7.5.1: Using a Predicate Method in a Validation Loop">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="checkpoint-5-7-naming-match"><h4 class="heading">
+<span class="codenumber">2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Predicate Method Naming Conventions.</span>
+</h4>
+<div class="ptx-runestone-container"><div class="runestone cardsort_section"><ul data-component="dragndrop" data-question_label="" style="visibility: hidden;" id="rs-checkpoint-5-7-naming-match">
+<span data-subcomponent="question">
+<div class="para" id="checkpoint-5-7-naming-match-2-1">Match each predicate method name to what its verb prefix communicates.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-5-7-naming-match-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></span><li data-subcomponent="draggable" id="rs-checkpoint-5-7-naming-match_drag1" data-category="1"><code class="code-inline tex2jax_ignore">isValidAqi(aqi)</code></li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-5-7-naming-match_drag1" data-category="1">Tests a state or property of the data</li>
+<li data-subcomponent="draggable" id="rs-checkpoint-5-7-naming-match_drag2" data-category="2"><code class="code-inline tex2jax_ignore">hasNext()</code></li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-5-7-naming-match_drag2" data-category="2">Tests possession or availability of another item</li>
+<li data-subcomponent="draggable" id="rs-checkpoint-5-7-naming-match_drag3" data-category="3"><code class="code-inline tex2jax_ignore">canRead()</code></li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-5-7-naming-match_drag3" data-category="3">Tests capability or permission to perform an action</li>
+<li data-subcomponent="draggable" id="rs-checkpoint-5-7-naming-match_drag4" data-category="4"><code class="code-inline tex2jax_ignore">contains(" ")</code></li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-5-7-naming-match_drag4" data-category="4">Tests inclusion of a target element or substring</li>
+</ul></div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 5.7.5.2: Predicate Method Naming Conventions"><a tabindex="-1" href="#checkpoint-5-7-naming-match" title="Copy heading and permalink for Reading Question 5.7.5.2: Predicate Method Naming Conventions" aria-label="Copy heading and permalink for Reading Question 5.7.5.2: Predicate Method Naming Conventions">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="checkpoint-5-7-one-way-flag"><h4 class="heading">
+<span class="codenumber">3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">One-Way Flags vs. <code class="code-inline tex2jax_ignore">if-else</code> Chains.</span>
+</h4>
+<div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
+<div class="exercise-statement">
+<div class="para" id="checkpoint-5-7-one-way-flag-2-1">In the flawed version of <code class="code-inline tex2jax_ignore">isValidPassword</code> that uses separate <code class="code-inline tex2jax_ignore">if-else</code> statements for the length check and the space check, what does <code class="code-inline tex2jax_ignore">isValidPassword("abcd")</code> return, and why?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-5-7-one-way-flag-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<ul data-component="multiplechoice" class="exercise-interactives" id="rs-checkpoint-5-7-one-way-flag" data-multipleanswers="false" data-random="">
+<li data-component="answer" id="rs-checkpoint-5-7-one-way-flag_opt_a" data-correct="">
+<div class="para" id="checkpoint-5-7-one-way-flag-3-1-1-1">It returns <code class="code-inline tex2jax_ignore">true</code>, because the second <code class="code-inline tex2jax_ignore">else</code> block resets <code class="code-inline tex2jax_ignore">isValid</code> back to <code class="code-inline tex2jax_ignore">true</code> even though <code class="code-inline tex2jax_ignore">"abcd"</code> failed the length check.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-5-7-one-way-flag_opt_a">
+<div class="para" id="checkpoint-5-7-one-way-flag-3-1-2-1">Correct! A one-way flag must start at <code class="code-inline tex2jax_ignore">true</code> and only flip to <code class="code-inline tex2jax_ignore">false</code> when a rule fails, without any <code class="code-inline tex2jax_ignore">else</code> branch resetting it.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-5-7-one-way-flag_opt_b">
+<div class="para" id="checkpoint-5-7-one-way-flag-3-2-1-1">It returns <code class="code-inline tex2jax_ignore">false</code>, because the first <code class="code-inline tex2jax_ignore">if</code> block sets <code class="code-inline tex2jax_ignore">isValid</code> to <code class="code-inline tex2jax_ignore">false</code> and the second <code class="code-inline tex2jax_ignore">if</code> block leaves it unchanged.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-5-7-one-way-flag_opt_b">
+<div class="para" id="checkpoint-5-7-one-way-flag-3-2-2-1">Not quite. Because <code class="code-inline tex2jax_ignore">"abcd"</code> has no spaces, the second condition is <code class="code-inline tex2jax_ignore">false</code>, so its <code class="code-inline tex2jax_ignore">else</code> branch executes and overwrites <code class="code-inline tex2jax_ignore">isValid</code>.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-5-7-one-way-flag_opt_c">
+<div class="para" id="checkpoint-5-7-one-way-flag-3-3-1-1">It returns <code class="code-inline tex2jax_ignore">false</code>, because <code class="code-inline tex2jax_ignore">"abcd"</code> is shorter than eight characters and therefore fails both the length check and the space check.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-5-7-one-way-flag_opt_c">
+<div class="para" id="checkpoint-5-7-one-way-flag-3-3-2-1">Not quite. <code class="code-inline tex2jax_ignore">"abcd"</code> fails the length check, but it passes the space check (<code class="code-inline tex2jax_ignore">contains(" ")</code> is <code class="code-inline tex2jax_ignore">false</code>).</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-5-7-one-way-flag_opt_d">
+<div class="para" id="checkpoint-5-7-one-way-flag-3-4-1-1">It returns <code class="code-inline tex2jax_ignore">true</code>, because Java ignores the first <code class="code-inline tex2jax_ignore">if</code> statement whenever a second <code class="code-inline tex2jax_ignore">if</code> statement follows it in the same method.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-5-7-one-way-flag_opt_d">
+<div class="para" id="checkpoint-5-7-one-way-flag-3-4-2-1">Not quite. Both <code class="code-inline tex2jax_ignore">if-else</code> statements execute in order; the problem is that the second <code class="code-inline tex2jax_ignore">else</code> branch overwrites the flag.</div>
+</li>
+</ul>
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 5.7.5.3: One-Way Flags vs. if-else Chains"><a tabindex="-1" href="#checkpoint-5-7-one-way-flag" title="Copy heading and permalink for Reading Question 5.7.5.3: One-Way Flags vs. if-else Chains" aria-label="Copy heading and permalink for Reading Question 5.7.5.3: One-Way Flags vs. if-else Chains">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="checkpoint-5-7-redundant-true"><h4 class="heading">
+<span class="codenumber">4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Writing Idiomatic Boolean Conditions.</span>
+</h4>
+<div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
+<div class="exercise-statement">
+<div class="para" id="checkpoint-5-7-redundant-true-2-1">Why is <code class="code-inline tex2jax_ignore">if (isValidAqi(aqi))</code> preferred over <code class="code-inline tex2jax_ignore">if (isValidAqi(aqi) == true)</code>?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-5-7-redundant-true-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<ul data-component="multiplechoice" class="exercise-interactives" id="rs-checkpoint-5-7-redundant-true" data-multipleanswers="false" data-random="">
+<li data-component="answer" id="rs-checkpoint-5-7-redundant-true_opt_a" data-correct="">
+<div class="para" id="checkpoint-5-7-redundant-true-3-1-1-1">Comparing a <code class="code-inline tex2jax_ignore">boolean</code> to <code class="code-inline tex2jax_ignore">true</code> is redundant and encourages a habit of accidentally writing <code class="code-inline tex2jax_ignore">=</code> instead of <code class="code-inline tex2jax_ignore">==</code> on boolean variables.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-5-7-redundant-true_opt_a">
+<div class="para" id="checkpoint-5-7-redundant-true-3-1-2-1">Correct! A predicate method call is already a complete boolean expression, so comparing it to <code class="code-inline tex2jax_ignore">true</code> adds clutter and invites assignment bugs.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-5-7-redundant-true_opt_b">
+<div class="para" id="checkpoint-5-7-redundant-true-3-2-1-1">The Java compiler rejects <code class="code-inline tex2jax_ignore">== true</code> whenever the left side of the comparison is a method call returning <code class="code-inline tex2jax_ignore">boolean</code>.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-5-7-redundant-true_opt_b">
+<div class="para" id="checkpoint-5-7-redundant-true-3-2-2-1">Not quite. <code class="code-inline tex2jax_ignore">isValidAqi(aqi) == true</code> compiles, but it is redundant and bad practice.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-5-7-redundant-true_opt_c">
+<div class="para" id="checkpoint-5-7-redundant-true-3-3-1-1">Writing <code class="code-inline tex2jax_ignore">== true</code> causes Java to invoke <code class="code-inline tex2jax_ignore">isValidAqi(aqi)</code> twice on every check, which slows down validation loops.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-5-7-redundant-true_opt_c">
+<div class="para" id="checkpoint-5-7-redundant-true-3-3-2-1">Not quite. The method is only called once; the issue is readability and avoiding accidental <code class="code-inline tex2jax_ignore">=</code> vs. <code class="code-inline tex2jax_ignore">==</code> mistakes.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-5-7-redundant-true_opt_d">
+<div class="para" id="checkpoint-5-7-redundant-true-3-4-1-1">Java treats <code class="code-inline tex2jax_ignore">isValidAqi(aqi) == true</code> as a <code class="code-inline tex2jax_ignore">String</code> comparison rather than a <code class="code-inline tex2jax_ignore">boolean</code> comparison.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-5-7-redundant-true_opt_d">
+<div class="para" id="checkpoint-5-7-redundant-true-3-4-2-1">Not quite. Both sides are <code class="code-inline tex2jax_ignore">boolean</code> values, so it is a <code class="code-inline tex2jax_ignore">boolean</code> comparison, just an unnecessary one.</div>
+</li>
+</ul>
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 5.7.5.4: Writing Idiomatic Boolean Conditions"><a tabindex="-1" href="#checkpoint-5-7-redundant-true" title="Copy heading and permalink for Reading Question 5.7.5.4: Writing Idiomatic Boolean Conditions" aria-label="Copy heading and permalink for Reading Question 5.7.5.4: Writing Idiomatic Boolean Conditions">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Reading Questions 5.7.5: Checkpoint"><a tabindex="-1" href="#checkpoint-5-7" title="Copy heading and permalink for Reading Questions 5.7.5: Checkpoint" aria-label="Copy heading and permalink for Reading Questions 5.7.5: Checkpoint">🔗</a></div>
+</section><div class="autopermalink" aria-hidden="true" data-description="Subsection 5.7.5: Flags in Predicate Methods"><a tabindex="-1" href="#subsec-5-7-5-flags-predicate-methods" title="Copy heading and permalink for Subsection 5.7.5: Flags in Predicate Methods" aria-label="Copy heading and permalink for Subsection 5.7.5: Flags in Predicate Methods">🔗</a></div>
 </section><div class="autopermalink" aria-hidden="true" data-description="Section 5.7: Boolean (Predicate) Methods"><a tabindex="-1" href="#sec-5-7-boolean-methods" title="Copy heading and permalink for Section 5.7: Boolean (Predicate) Methods" aria-label="Copy heading and permalink for Section 5.7: Boolean (Predicate) Methods">🔗</a></div>
 </section>
 </div>

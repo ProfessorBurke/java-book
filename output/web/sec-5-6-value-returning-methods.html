@@ -650,7 +650,10 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-7-boolean-methods.html#subsec-5-7-2-writing-predicate-methods" class="internal"><span class="codenumber">5.7.2</span> <span class="title">Writing Predicate Methods</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-7-boolean-methods.html#subsec-5-7-3-naming-predicate-methods" class="internal"><span class="codenumber">5.7.3</span> <span class="title">Naming Predicate Methods</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-7-boolean-methods.html#subsec-5-7-4-input-validation-loops" class="internal"><span class="codenumber">5.7.4</span> <span class="title">Predicate Methods and Input Validation Loops</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-7-boolean-methods.html#subsec-5-7-5-flags-predicate-methods" class="internal"><span class="codenumber">5.7.5</span> <span class="title">Flags in Predicate Methods</span></a></div></li>
+<li class="toc-item toc-subsection">
+<div class="toc-title-box"><a href="sec-5-7-boolean-methods.html#subsec-5-7-5-flags-predicate-methods" class="internal"><span class="codenumber">5.7.5</span> <span class="title">Flags in Predicate Methods</span></a></div>
+<ul id="ptx-toc-group-subsec-5-7-5-flags-predicate-methods" class="structural toc-item-list"><li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="sec-5-7-boolean-methods.html#checkpoint-5-7" class="internal"><span class="codenumber">5.7.5</span> <span class="title">Checkpoint</span></a></div></li></ul>
+</li>
 </ul>
 </li>
 <li class="toc-item toc-section">
@@ -1380,7 +1383,7 @@ getRecommendation(aqi);
 </h4>
 <div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
 <div class="exercise-statement">
-<div class="para" id="checkpoint-5-6-return-statement-2-1">You are writing <code class="code-inline tex2jax_ignore">public static double calculateAverage(int total, int count)</code>. Which <code class="code-inline tex2jax_ignore">return</code> statement both compiles cleanly and avoids integer-division truncation?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-5-6-return-statement-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="checkpoint-5-6-return-statement-2-1">You are writing <code class="code-inline tex2jax_ignore">public static double calculateAverage(int total, int count)</code>. Which <code class="code-inline tex2jax_ignore">return</code> statement both compiles and avoids integer-division truncation?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-5-6-return-statement-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div>
 <ul data-component="multiplechoice" class="exercise-interactives" id="rs-checkpoint-5-6-return-statement" data-multipleanswers="false" data-random="">
@@ -1423,7 +1426,7 @@ getRecommendation(aqi);
 </div>
 <ul data-component="multiplechoice" class="exercise-interactives" id="rs-checkpoint-5-6-uninitialized-return" data-multipleanswers="false" data-random="">
 <li data-component="answer" id="rs-checkpoint-5-6-uninitialized-return_opt_a" data-correct="">
-<div class="para" id="checkpoint-5-6-uninitialized-return-3-1-1-1">Without a trailing <code class="code-inline tex2jax_ignore">else</code> (or initial value), the compiler cannot guarantee that <code class="code-inline tex2jax_ignore">result</code> is assigned on every path—and in that example, exact boundary scores like <code class="code-inline tex2jax_ignore">90</code> are actually missed.</div>
+<div class="para" id="checkpoint-5-6-uninitialized-return-3-1-1-1">Without a trailing <code class="code-inline tex2jax_ignore">else</code> (or initial value), the compiler cannot guarantee that <code class="code-inline tex2jax_ignore">result</code> is assigned on every path.</div>
 </li>
 <li data-component="feedback" id="rs-checkpoint-5-6-uninitialized-return_opt_a">
 <div class="para" id="checkpoint-5-6-uninitialized-return-3-1-2-1">Correct! Adding a final <code class="code-inline tex2jax_ignore">else</code> ensures every path assigns <code class="code-inline tex2jax_ignore">result</code>, and fixing the boundary operators (<code class="code-inline tex2jax_ignore">&gt;=</code>) resolves the underlying logic bug.</div>
@@ -1463,7 +1466,7 @@ getRecommendation(aqi);
 <li data-subcomponent="draggable" id="rs-checkpoint-5-6-composition-match_drag3" data-category="3"><code class="code-inline tex2jax_ignore">int len = getRecommendation(aqi).length();</code></li>
 <li data-subcomponent="dropzone" for="rs-checkpoint-5-6-composition-match_drag3" data-category="3">Chains a <code class="code-inline tex2jax_ignore">String</code> method onto the returned <code class="code-inline tex2jax_ignore">String</code> object</li>
 <li data-subcomponent="draggable" id="rs-checkpoint-5-6-composition-match_drag4" data-category="4"><code class="code-inline tex2jax_ignore">getRecommendation(aqi);</code></li>
-<li data-subcomponent="dropzone" for="rs-checkpoint-5-6-composition-match_drag4" data-category="4">Compiles cleanly, but immediately discards the returned value</li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-5-6-composition-match_drag4" data-category="4">Compiles, but immediately discards the returned value</li>
 </ul></div></div>
 <div class="autopermalink" aria-hidden="true" data-description="Reading Question 5.6.4.3: Using Value-Returning Method Calls"><a tabindex="-1" href="#checkpoint-5-6-composition-match" title="Copy heading and permalink for Reading Question 5.6.4.3: Using Value-Returning Method Calls" aria-label="Copy heading and permalink for Reading Question 5.6.4.3: Using Value-Returning Method Calls">🔗</a></div>
 </article>
@@ -1477,7 +1480,7 @@ getRecommendation(aqi);
 </div>
 <ul data-component="multiplechoice" class="exercise-interactives" id="rs-checkpoint-5-6-ignored-return" data-multipleanswers="false" data-random="">
 <li data-component="answer" id="rs-checkpoint-5-6-ignored-return_opt_a" data-correct="">
-<div class="para" id="checkpoint-5-6-ignored-return-3-1-1-1">The program compiles and runs <code class="code-inline tex2jax_ignore">getRecommendation</code>, then immediately discards the returned <code class="code-inline tex2jax_ignore">String</code> without changing <code class="code-inline tex2jax_ignore">aqi</code> or printing anything.</div>
+<div class="para" id="checkpoint-5-6-ignored-return-3-1-1-1">The program compiles and runs <code class="code-inline tex2jax_ignore">getRecommendation</code>, then immediately discards the returned <code class="code-inline tex2jax_ignore">String</code>.</div>
 </li>
 <li data-component="feedback" id="rs-checkpoint-5-6-ignored-return_opt_a">
 <div class="para" id="checkpoint-5-6-ignored-return-3-1-2-1">Correct! Java allows standalone method calls, so ignoring a return value is a silent logic bug rather than a compiler error.</div>
