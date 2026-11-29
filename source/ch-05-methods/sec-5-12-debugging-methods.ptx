@@ -4,7 +4,7 @@
 
   <introduction>
     <p>
-      In <xref ref="sec-2-9-case-study-drone" />, you were introduced to the power of the Eclipse debugger: setting breakpoints to freeze time, inspecting the <guilabel>Variables</guilabel> view to monitor state, and using <term>Step Over</term> (<kbd>F6</kbd>) to walk through sequential calculations line by line.
+      In <xref ref="sec-2-9-case-study-drone" />, you were introduced to the power of the Eclipse debugger: setting breakpoints to freeze time, inspecting the <c>Variables</c> view to monitor state, and using <c>Step Over</c> (<kbd>F6</kbd>) to walk through sequential calculations line by line.
     </p>
 
     <p>
@@ -12,7 +12,7 @@
     </p>
 
     <p>
-      When a method produces an unexpected return value or triggers a semantic bug, relying solely on <term>Step Over</term> is no longer enough<mdash />it treats the entire method call as a black box and jumps straight past it. To find and fix bugs inside modular programs, you need to navigate into and out of methods at will.
+      When a method produces an unexpected return value or triggers a semantic bug, relying solely on <c>Step Over</c> is no longer enough<mdash />it treats the entire method call as a black box and jumps straight past it. To find and fix bugs inside modular programs, you need to navigate into and out of methods at will.
     </p>
   </introduction>
 
@@ -28,8 +28,7 @@
 
     <listing xml:id="listing-shipping-calculator">
       <caption>ShippingCalculator.java</caption>
-      <program language="java">
-<![CDATA[/**
+      <program language="java" line-numbers="yes"><![CDATA[/**
  * Demonstrates method invocation and debugger stepping controls.
  */
 public class ShippingCalculator {
@@ -67,12 +66,11 @@ public class ShippingCalculator {
         }
         return 0.0;
     }
-}]]>
-      </program>
+}]]></program>
     </listing>
 
     <p>
-      Suppose you place a breakpoint on line 12 (<c>double totalCost = calculateShipping(...);</c>) and launch the program using the <guibutton>Debug</guibutton> button (the green bug icon). The program freezes on line 12 before calling the method.
+      Suppose you place a breakpoint on line 12 (<c>double totalCost = calculateShipping(...);</c>) and launch the program using the <c>Debug</c> button (the green bug icon). The program freezes on line 12 before calling the method.
     </p>
 
     <p>
@@ -82,12 +80,12 @@ public class ShippingCalculator {
     <ul>
       <li>
         <p>
-          <strong>Step Over (<kbd>F6</kbd>): Treat the Method as a Unit.</strong> If you press <kbd>F6</kbd>, the Java Virtual Machine executes the entire <c>calculateShipping()</c> method (and all helper methods it calls) behind the scenes at full computer speed. The debugger pauses next on line 13, and the variable <c>totalCost</c> appears in your <guilabel>Variables</guilabel> view. If you already trust <c>calculateShipping()</c> and simply want to see what happens next in <c>main</c>, <term>Step Over</term> is the fastest choice.
+          Step Over (<kbd>F6</kbd>): Treat the Method as a Unit. If you press <kbd>F6</kbd>, the Java Virtual Machine executes the entire <c>calculateShipping()</c> method (and all helper methods it calls) behind the scenes at full computer speed. The debugger pauses next on line 13, and the variable <c>totalCost</c> appears in your <c>Variables</c> view. If you already trust <c>calculateShipping()</c> and simply want to see what happens next in <c>main</c>, <c>Step Over</c> is the fastest choice.
         </p>
       </li>
       <li>
         <p>
-          <strong>Step Into (<kbd>F5</kbd>): Dive Inside the Method.</strong> If <c>calculateShipping</c> is returning the wrong value, skipping over the method does not help you diagnose why. Instead of pressing <kbd>F6</kbd>, press <kbd>F5</kbd> (or click the <guilabel>Step Into</guilabel> button<mdash />an arrow pointing down toward a dot). Execution immediately jumps to line 17: the first line inside the body of <c>calculateShipping()</c>!
+          Step Into (<kbd>F5</kbd>): Dive Inside the Method. If <c>calculateShipping</c> is returning the wrong value, skipping over the method does not help you diagnose why. Instead of pressing <kbd>F6</kbd>, press <kbd>F5</kbd> (or click the <c>Step Into</c> button<mdash />an arrow pointing down between two dashes). Execution immediately jumps to line 17: the first line inside the body of <c>calculateShipping()</c>!
         </p>
       </li>
     </ul>
@@ -106,7 +104,7 @@ public class ShippingCalculator {
     <ol>
       <li>
         <p>
-          <strong>The Call Stack Grows in the Debug View:</strong> Look at the <guilabel>Debug</guilabel> pane in the top-left corner. Previously, it showed only one entry under the main thread:
+          The Call Stack Grows in the Debug View: Look at the <c>Debug</c> pane in the top-left corner. Previously, it showed only one entry under the main thread:
         </p>
         <pre>ShippingCalculator.main(String[]) line: 12</pre>
         <p>
@@ -117,21 +115,21 @@ ShippingCalculator.calculateShipping(double, int, boolean) line: 17
 ShippingCalculator.main(String[]) line: 12
         </pre>
         <p>
-          This list of method calls is called the <term>call stack</term>. It records the trail of breadcrumbs your program followed to get here. The method at the top is the one currently running; the methods below it are suspended, waiting patiently for the methods above them to return.
+          This list of method calls is the call stack. It records the trail of breadcrumbs your program followed to get here. The method at the top is the one currently running; the methods below it are suspended, waiting patiently for the methods above them to return.
         </p>
       </li>
       <li>
         <p>
-          <strong>The Variables View Switches Scope:</strong> Look at the <guilabel>Variables</guilabel> pane in the top-right corner. The variables from <c>main</c> (<c>weightLbs</c>, <c>distanceMiles</c>, <c>isExpedited</c>) have vanished! In their place, you now see the parameter variables for <c>calculateShipping</c>: <c>weight = 12.5</c>, <c>distance = 350</c>, and <c>expedited = true</c>.
+          The Variables View Switches Scope: Look at the <c>Variables</c> pane in the top-right corner. The variables from <c>main</c> (<c>weightLbs</c>, <c>distanceMiles</c>, <c>isExpedited</c>) have vanished! In their place, you now see the parameter variables for <c>calculateShipping</c>: <c>weight = 12.5</c>, <c>distance = 350</c>, and <c>expedited = true</c>.
         </p>
         <p>
-          This confirms Java's strict rule of <term>local scope</term>: a method can only see its own parameters and local variables.
+          This confirms Java's strict rule of local scope: a method can only see its own parameters and local variables.
         </p>
       </li>
     </ol>
 
     <p>
-      While paused inside <c>calculateShipping</c>, you can click directly on the lower <c>main</c> frame in the <guilabel>Debug</guilabel> pane. Eclipse will temporarily switch the <guilabel>Variables</guilabel> view to display the variables of <c>main</c>. Click back on the top frame (<c>calculateShipping</c>) to return your view to the active line.
+      While paused inside <c>calculateShipping</c>, you can click directly on the lower <c>main</c> frame in the <c>Debug</c> pane. Eclipse will temporarily switch the <c>Variables</c> view to display the variables of <c>main</c>. Click back on the top frame (<c>calculateShipping</c>) to return your view to the active line.
     </p>
   </subsection>
 
@@ -142,7 +140,7 @@ ShippingCalculator.main(String[]) line: 12
     <title>Stepping Out: Using Step Return</title>
 
     <p>
-      Once you are inside a method, you can use <term>Step Over</term> (<kbd>F6</kbd>) to move statement-by-statement through its calculations. For example, stepping over line 17 calls <c>calculateBaseFee()</c>, computes <c>20.625</c>, and stores it in <c>baseFee</c>.
+      Once you are inside a method, you can use <c>Step Over</c> (<kbd>F6</kbd>) to move statement-by-statement through its calculations. For example, stepping over line 17 calls <c>calculateBaseFee()</c>, computes <c>20.625</c>, and stores it in <c>baseFee</c>.
     </p>
 
     <p>
@@ -150,7 +148,7 @@ ShippingCalculator.main(String[]) line: 12
     </p>
 
     <p>
-      This is where <term>Step Return</term> (<kbd>F7</kbd>) comes in (sometimes referred to as <q>Step Out</q> in general software engineering terminology). Look for the toolbar button with an arrow pointing up and to the right, away from a dot, or press keyboard shortcut <kbd>F7</kbd>.
+      This is where <c>Step Return</c> (<kbd>F7</kbd>) comes in (sometimes referred to as <q>Step Out</q> in general software engineering terminology). Look for the toolbar button with an arrow pointing up and to the right, emerging from two dashes, or press keyboard shortcut <kbd>F7</kbd>.
     </p>
 
     <p>
@@ -190,7 +188,7 @@ ShippingCalculator.main(String[]) line: 12
     <pre>System.out.println("Result: " + Math.sqrt(value));</pre>
 
     <p>
-      You intend to press <kbd>F6</kbd>, but your finger slips and presses <kbd>F5</kbd> (<term>Step Into</term>). Suddenly, Eclipse opens a strange, unfamiliar file such as <c>PrintStream.class</c> or <c>Math.class</c>, showing hundreds of lines of complex internal Java library code that you didn't write!
+      You intend to press <kbd>F6</kbd>, but your finger slips and presses <kbd>F5</kbd> (<c>Step Into</c>). Suddenly, Eclipse opens a strange, unfamiliar file such as <c>PrintStream.class</c> or <c>Math.class</c>, showing hundreds of lines of complex internal Java library code that you didn't write!
     </p>
 
     <p>
@@ -198,11 +196,11 @@ ShippingCalculator.main(String[]) line: 12
     </p>
 
     <p>
-      To escape, immediately press <term>Step Return</term> (<kbd>F7</kbd>). Eclipse will execute the rest of the Java library method and instantly pop you right back out to your own code in <c>main</c>.
+      To escape, immediately press <c>Step Return</c> (<kbd>F7</kbd>). Eclipse will execute the rest of the Java library method and instantly pop you right back out to your own code in <c>main</c>.
     </p>
 
     <p>
-      You can configure Eclipse to prevent this trap permanently. Go to <menuchoice><guimenu>Window</guimenu><guimenuitem>Preferences</guimenuitem></menuchoice> (or <menuchoice><guimenu>Eclipse</guimenu><guimenuitem>Preferences</guimenuitem></menuchoice> on macOS), navigate to <menuchoice><guimenu>Java</guimenu><guisubmenu>Debug</guisubmenu><guimenuitem>Step Filtering</guimenuitem></menuchoice>, and check <guilabel>Use Step Filters</guilabel>. Select all default Java libraries (<c>java.*</c>, <c>javax.*</c>, <c>sun.*</c>). When step filtering is active, pressing <kbd>F5</kbd> on a line with <c>System.out.println()</c> or <c>Math.sqrt()</c> will automatically skip the library internals and only step into your custom methods. You can toggle step filtering on and off using the keyboard shortcut <kbd>Shift+F5</kbd>.
+      You can configure Eclipse to prevent this trap permanently. Go to <c>Window</c> &#x2192; <c>Preferences</c> (or <c>Eclipse</c> &#x2192; <c>Preferences</c> on macOS), navigate to <c>Java</c> &#x2192; <c>Debug</c> &#x2192; <c>Step Filtering</c>, and check <c>Use Step Filters</c>. Select all default Java libraries (<c>java.*</c>, <c>javax.*</c>, <c>sun.*</c>). When step filtering is active, pressing <kbd>F5</kbd> on a line with <c>System.out.println()</c> or <c>Math.sqrt()</c> will automatically skip the library internals and only step into your custom methods. You can toggle step filtering on and off using the keyboard shortcut <kbd>Shift+F5</kbd>.
     </p>
   </subsection>
 
@@ -230,37 +228,245 @@ ShippingCalculator.main(String[]) line: 12
           <cell>Behavior When Paused on a Method Call</cell>
         </row>
         <row top="small">
-          <cell><term>Step Over</term></cell>
+          <cell><c>Step Over</c></cell>
           <cell><kbd>F6</kbd></cell>
-          <cell>Arrow bending over dot</cell>
+          <cell>Arrow bending over dash</cell>
           <cell>Executes the method call as a single step without pausing inside it; suspends at the next statement in the current method.</cell>
         </row>
         <row top="small">
-          <cell><term>Step Into</term></cell>
+          <cell><c>Step Into</c></cell>
           <cell><kbd>F5</kbd></cell>
-          <cell>Arrow pointing down to dot</cell>
+          <cell>Arrow pointing down between two dashes</cell>
           <cell>Follows execution down into the called method; suspends at the first executable statement in the callee body.</cell>
         </row>
         <row top="small">
-          <cell><term>Step Return</term></cell>
+          <cell><c>Step Return</c></cell>
           <cell><kbd>F7</kbd></cell>
-          <cell>Arrow pointing up/out</cell>
+          <cell>Arrow pointing up/out from dashes</cell>
           <cell>Runs all remaining code in the current method and suspends immediately after returning to the calling method.</cell>
         </row>
         <row top="small">
-          <cell><term>Resume</term></cell>
+          <cell><c>Resume</c></cell>
           <cell><kbd>F8</kbd></cell>
           <cell>Green play triangle</cell>
           <cell>Resumes full-speed execution until the next breakpoint is encountered or the program terminates.</cell>
         </row>
         <row top="small">
-          <cell><term>Terminate</term></cell>
+          <cell><c>Terminate</c></cell>
           <cell><kbd>Ctrl+F2</kbd></cell>
           <cell>Red square</cell>
           <cell>Halts the program immediately and ends the debugging session.</cell>
         </row>
       </tabular>
     </table>
+
+    <reading-questions xml:id="checkpoint-5-12">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-5-12-controls-match" label="checkpoint-5-12-controls-match">
+        <title>Eclipse Debugger Stepping Controls</title>
+        <statement>
+          <p>
+            Match each Eclipse debugger command to its behavior when paused on a method call.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise order="3"><c>Step Over</c> (<kbd>F6</kbd>)</premise>
+            <response>Runs the called method as one unit and pauses on the next line of the current method</response>
+          </match>
+          <match>
+            <premise order="1"><c>Step Into</c> (<kbd>F5</kbd>)</premise>
+            <response>Enters the called method and pauses on its first executable line</response>
+          </match>
+          <match>
+            <premise order="4"><c>Step Return</c> (<kbd>F7</kbd>)</premise>
+            <response>Finishes the current method and pauses back in the caller</response>
+          </match>
+          <match>
+            <premise order="2"><c>Resume</c> (<kbd>F8</kbd>)</premise>
+            <response>Runs at full speed until the next breakpoint or program end</response>
+          </match>
+        </cardsort>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-12-variables-scope" label="checkpoint-5-12-variables-scope">
+        <title>Inspecting Frames in the <c>Variables</c> View</title>
+        <statement>
+          <p>
+            When you press <kbd>F5</kbd> (<c>Step Into</c>) on line 12 of <xref ref="listing-shipping-calculator" />, why do <c>weightLbs</c>, <c>distanceMiles</c>, and <c>isExpedited</c> disappear from the <c>Variables</c> view?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                The <c>Variables</c> view displays only the active stack frame’s parameters and locals, and <c>main</c>’s variables are out of scope inside <c>calculateShipping</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! You can click the lower <c>main</c> frame in the <c>Debug</c> pane at any time to inspect <c>main</c>’s variables while paused.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Pressing <kbd>F5</kbd> pops <c>main</c>’s stack frame off the call stack, destroying <c>main</c>’s local variables until <c>calculateShipping</c> finishes.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. <c>main</c>’s stack frame stays suspended on the call stack beneath <c>calculateShipping</c>, keeping its variables alive in memory.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Eclipse hides variables of type <c>double</c> and <c>boolean</c> whenever a helper method starts running in the <c>Debug</c> view.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Eclipse displays all primitive and object variables that belong to whichever stack frame is currently selected.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Because <c>calculateShipping</c> receives copies of the arguments, Java deletes the original variables in <c>main</c> to save stack memory.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. <c>main</c>’s original variables remain intact in <c>main</c>’s suspended frame until <c>main</c> itself finishes.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-12-accidental-step-into" label="checkpoint-5-12-accidental-step-into">
+        <title>Escaping Java Library Source Files</title>
+        <statement>
+          <p>
+            While debugging, you accidentally press <kbd>F5</kbd> (<c>Step Into</c>) on <c>System.out.println("Result: " + Math.sqrt(value));</c> and Eclipse opens <c>PrintStream.class</c> or <c>Math.class</c>. What is the quickest way back to your own code?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                Press <kbd>F7</kbd> (<c>Step Return</c>) to finish executing the library method and return immediately to your calling method.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! <c>Step Return</c> runs the rest of the library method and pops you straight back out to your own code.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Press <kbd>F6</kbd> (<c>Step Over</c>) repeatedly until every line in the Java standard library file has finished executing.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Stepping line by line through library internals is tedious; <kbd>F7</kbd> (<c>Step Return</c>) exits the method in one keystroke.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Click <c>Terminate</c> (<kbd>Ctrl+F2</kbd>) and remove the breakpoint because the debugger cannot recover from stepping into library code.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Nothing is broken—pressing <kbd>F7</kbd> (<c>Step Return</c>) lets you continue the same debugging session without restarting.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Delete the <c>Math.sqrt</c> call from your program because Eclipse cannot debug lines that invoke standard Java methods.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. You can debug lines with library calls normally using <kbd>F6</kbd> (<c>Step Over</c>) or by enabling <c>Use Step Filters</c>.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-12-step-filters" label="checkpoint-5-12-step-filters">
+        <title>Using Step Filters in Eclipse</title>
+        <statement>
+          <p>
+            What does enabling <c>Use Step Filters</c> (with <c>java.*</c>, <c>javax.*</c>, and <c>sun.*</c> selected) accomplish when you press <kbd>F5</kbd> (<c>Step Into</c>) on <c>System.out.println(calculateBaseFee(weight));</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                It skips internal Java library methods such as <c>println</c> and steps directly into your own <c>calculateBaseFee</c> method.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Step filtering bypasses standard library packages so <kbd>F5</kbd> enters only your custom methods.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                It disables all breakpoints inside your own helper methods so execution skips straight back to <c>main</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Step filters ignore specified library packages (<c>java.*</c>, etc.) without disabling your breakpoints or skipping your own methods.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                It forces <c>Step Into</c> (<kbd>F5</kbd>) to behave identically to <c>Step Over</c> (<kbd>F6</kbd>) on every line in your class.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. <kbd>F5</kbd> still steps into your own methods like <c>calculateBaseFee</c>; it only skips filtered library packages.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                It hides all local variables in the <c>Variables</c> view unless they are declared inside a <c>java.*</c> library class.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Step filtering controls which methods <c>Step Into</c> enters, not which variables appear in the <c>Variables</c> view.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+    </reading-questions>
   </subsection>
 
 </section>

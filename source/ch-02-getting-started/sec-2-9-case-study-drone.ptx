@@ -461,7 +461,7 @@ public class DroneSearch {
     </ul>
 
     <p>
-      Let’s watch the calculation statements execute! To execute your program line by line, look at the small toolbar at the top of the Debug view (or in Eclipse’s main toolbar) for the Step Over button (an arrow bending over two dots). (You can mouse over the buttons to view a tool tip with their names, if you’re not sure.) You can also simply press the keyboard shortcut <kbd>F6</kbd>.
+      Let’s watch the calculation statements execute! To execute your program line by line, look at the small toolbar at the top of the Debug view (or in Eclipse’s main toolbar) for the Step Over button (an arrow bending over a dash). (You can mouse over the buttons to view a tool tip with their names, if you’re not sure.) You can also simply press the keyboard shortcut <kbd>F6</kbd>.
     </p>
 
     <p>
