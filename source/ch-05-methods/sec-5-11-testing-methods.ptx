@@ -4,7 +4,7 @@
 
   <introduction>
     <p>
-      Up to this point in your programming journey, most of your testing has been <term>system-level testing</term> (also called whole-program or end-to-end testing). You ran your program from start to finish, manually typed inputs into the console or modified input files, and visually checked whether the final output matched your expectations. While running the entire program is essential, relying on it as your only testing strategy quickly breaks down as software grows. If a program with seven different helper methods produces the wrong answer, a system-level test only tells you that something went wrong<mdash />it does not tell you which method failed, what line caused the bug, or why.
+      Up to this point in your programming journey, most of your testing has been system-level testing (also called whole-program or end-to-end testing). You ran your program from start to finish, manually typed inputs into the console or modified input files, and visually checked whether the final output matched your expectations. While running the entire program is essential, relying on it as your only testing strategy quickly breaks down as software grows. If a program with seven different helper methods produces the wrong answer, a system-level test only tells you that something went wrong<mdash />it does not tell you which method failed, what line caused the bug, or why.
     </p>
 
     <p>
@@ -13,13 +13,13 @@
 
     <ul>
       <li>
-        <p><strong>Unit Testing:</strong> Testing the smallest individual, isolated pieces of code to verify that each one fulfills its specific contract independently. In this chapter, our units are individual methods.</p>
+        <p>Unit Testing: Testing the smallest individual, isolated pieces of code to verify that each one fulfills its specific contract independently. In this chapter, our units are individual methods.</p>
       </li>
       <li>
-        <p><strong>Integration Testing:</strong> Testing how multiple methods, classes, or components interact to ensure that they work together correctly.</p>
+        <p>Integration Testing: Testing how multiple methods, classes, or components interact to ensure that they work together correctly.</p>
       </li>
       <li>
-        <p><strong>System Testing:</strong> Testing the complete, assembled application against its requirements to ensure that the application works as a whole.</p>
+        <p>System Testing: Testing the complete, assembled application against its requirements to ensure that the application works as a whole.</p>
       </li>
     </ul>
 
@@ -70,7 +70,7 @@
       </p>
 
       <p>
-        It is therefore a <term>precondition</term> of <c>getRecommendation</c> that the <c>aqi</c> value passed in is between 0 and 500, inclusive. If the precondition is met, then the method contract guarantees the <term>postcondition</term> will be met. Here, we can write a postcondition that <c>getRecommendation</c> returns one of three specific messages for each of the ranges (0<ndash />50, 51<ndash />150, 151<ndash />500). This will facilitate testing the method.
+        It is therefore a precondition of <c>getRecommendation</c> that the <c>aqi</c> value passed in is between 0 and 500, inclusive. If the precondition is met, then the method contract guarantees the postcondition will be met. Here, we can write a postcondition that <c>getRecommendation</c> returns one of three specific messages for each of the ranges (0<ndash />50, 51<ndash />150, 151<ndash />500). This will facilitate testing the method.
       </p>
 
       <p>
@@ -137,16 +137,16 @@
 
       <ul>
         <li>
-          <p><strong>Verify properties that are simpler to check than to compute:</strong> Take advantage of asymmetric problems where confirming the answer requires much less effort than calculating it. For example, sorting an array requires a complex algorithm, but verifying that the final elements are in ascending order requires only a single, simple loop.</p>
+          <p>Verify properties that are simpler to check than to compute: Take advantage of asymmetric problems where confirming the answer requires much less effort than calculating it. For example, sorting an array requires a complex algorithm, but verifying that the final elements are in ascending order requires only a single, simple loop.</p>
         </li>
         <li>
-          <p><strong>Check basic sanity and boundary invariants:</strong> Confirm that return values comply with fundamental physical or mathematical realities. Check that returned objects are not <c>null</c>, text is not empty, account balances are non-negative, or probabilities remain strictly between <m>0.0</m> and <m>1.0</m>.</p>
+          <p>Check basic sanity and boundary invariants: Confirm that return values comply with fundamental physical or mathematical realities. Check that returned objects are not <c>null</c>, text is not empty, account balances are non-negative, or probabilities remain strictly between <m>0.0</m> and <m>1.0</m>.</p>
         </li>
         <li>
-          <p><strong>Avoid duplicating the algorithm:</strong> Do not write an assertion that simply re-implements the method's internal calculation or branching logic. If testing the postcondition requires writing the same <c>if-else</c> chain as the method body, omit the in-method assertion and verify the method using external unit tests instead.</p>
+          <p>Avoid duplicating the algorithm: Do not write an assertion that simply re-implements the method's internal calculation or branching logic. If testing the postcondition requires writing the same <c>if-else</c> chain as the method body, omit the in-method assertion and verify the method using external unit tests instead.</p>
         </li>
         <li>
-          <p><strong>Ensure assertions have no side effects:</strong> Never write an assertion that alters a variable's value or changes program state (such as <c>assert count++ &gt; 0</c>). Because assertions can be disabled at runtime, code inside an <c>assert</c> expression must be strictly read-only so the program behaves identically whether assertions are enabled or turned off.</p>
+          <p>Ensure assertions have no side effects: Never write an assertion that alters a variable's value or changes program state (such as <c>assert count++ &gt; 0</c>). Because assertions can be disabled at runtime, code inside an <c>assert</c> expression must be strictly read-only so the program behaves identically whether assertions are enabled or turned off.</p>
         </li>
       </ul>
 
@@ -177,11 +177,11 @@
       <title>Designing the Unit Test Plan</title>
 
       <p>
-        Just as we did when designing test plans in Chapters 3 and 4, we group inputs into distinct categories that produce the same outcome (known in software engineering as <term>equivalence classes</term>), making sure to test both typical values and the boundary conditions at the edges of each range.
+        Just as we did when designing test plans in Chapters 3 and 4, we group inputs into distinct categories that produce the same outcome (known in software engineering as equivalence classes), making sure to test both typical values and the boundary conditions at the edges of each range.
       </p>
 
       <p>
-        For our <c>getRecommendation(int aqi)</c> method, the precondition is <m>0 \le 	ext{aqi} \le 500</m>. The postcondition defines three distinct output categories, yielding six critical boundary values (0, 50, 51, 150, 151, and 500) alongside interior nominal values, as outlined in <xref ref="table-test-plan-get-recommendation" />.
+        For our <c>getRecommendation(int aqi)</c> method, the precondition is <m>0 \le \text{aqi} \le 500</m>. The postcondition defines three distinct output categories, yielding six critical boundary values (0, 50, 51, 150, 151, and 500) alongside interior nominal values, as outlined in <xref ref="table-test-plan-get-recommendation" />.
       </p>
 
       <table xml:id="table-test-plan-get-recommendation">
@@ -260,11 +260,11 @@
       <title>Implementing a Self-Checking Test Driver</title>
 
       <p>
-        A <term>test driver</term> is a dedicated program written specifically to execute another method and verify its results.
+        A test driver is a dedicated program written specifically to execute another method and verify its results.
       </p>
 
       <p>
-        Beginning programmers often write test drivers that simply print results to the screen, forcing the programmer to visually scan lines of text to spot errors. A much more professional approach is to write a <term>self-checking test driver</term>: code that compares the actual returned value against the expected value automatically, reporting a summary of passes and failures.
+        Beginning programmers often write test drivers that simply print results to the screen, forcing the programmer to visually scan lines of text to spot errors. A much more professional approach is to write a self-checking test driver: code that compares the actual returned value against the expected value automatically, reporting a summary of passes and failures.
       </p>
 
       <p>
@@ -277,8 +277,7 @@
 <![CDATA[public class TestAqiRecommendation {
 
     public static void main(String[] args) {
-        System.out.println("Running unit tests for getRecommendation...
-");
+        System.out.println("Running unit tests for getRecommendation...\n");
 
         int failures = 0;
 
@@ -322,8 +321,8 @@
             return 0;
         } else {
             System.out.println("FAIL: AQI " + aqi);
-            System.out.println("   Expected: "" + expected + """);
-            System.out.println("   Actual:   "" + actual + """);
+            System.out.println("   Expected: \"" + expected + "\"");
+            System.out.println("   Actual:   \"" + actual + "\"");
             return 1;
         }
     } // runTest
@@ -337,13 +336,13 @@
 
       <ul>
         <li>
-          <p><strong>Automation:</strong> We do not have to type inputs into the console or guess whether the output is correct. We run the class, and it immediately reports <c>ALL TESTS PASSED</c> or flags the exact input that failed.</p>
+          <p>Automation: We do not have to type inputs into the console or guess whether the output is correct. We run the class, and it immediately reports <c>ALL TESTS PASSED</c> or flags the exact input that failed.</p>
         </li>
         <li>
-          <p><strong>Regression Testing:</strong> If we later refactor <c>getRecommendation</c><mdash />for instance, to optimize its string operations or clean up its branching<mdash />we can re-run this test driver to guarantee that our changes did not inadvertently break existing behavior.</p>
+          <p>Regression Testing: If we later refactor <c>getRecommendation</c><mdash />for instance, to optimize its string operations or simplify its branching<mdash />we can re-run this test driver to guarantee that our changes did not inadvertently break existing behavior.</p>
         </li>
         <li>
-          <p><strong>Decomposition Applied to Testing:</strong> The test driver itself is decomposed, using a helper method (<c>runTest</c>) that handles the invocation, comparison, and reporting.</p>
+          <p>Decomposition Applied to Testing: The test driver itself is decomposed, using a helper method (<c>runTest</c>) that handles the invocation, comparison, and reporting.</p>
         </li>
       </ul>
     </subsubsection>
@@ -399,6 +398,214 @@
         Combining all three levels of testing gives you high confidence in your code: unit testing checks that each method satisfies its contract, integration testing catches defects at the boundaries between components, and system testing ensures that the completed program behaves as expected.
       </p>
     </subsubsection>
+
+    <reading-questions xml:id="checkpoint-5-11">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-5-11-pyramid-match" label="checkpoint-5-11-pyramid-match">
+        <title>Levels of Software Testing</title>
+        <statement>
+          <p>
+            Match each testing term to its role.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise order="3">Unit testing</premise>
+            <response>Verifies a single isolated method against its contract</response>
+          </match>
+          <match>
+            <premise order="1">Integration testing</premise>
+            <response>Verifies that connected methods pass compatible data across their interfaces</response>
+          </match>
+          <match>
+            <premise order="4">System testing</premise>
+            <response>Evaluates the complete assembled program against user requirements</response>
+          </match>
+          <match>
+            <premise order="2">Self-checking test driver</premise>
+            <response>Automatically compares actual return values against expected results and reports failures</response>
+          </match>
+        </cardsort>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-11-postcondition-assert" label="checkpoint-5-11-postcondition-assert">
+        <title>Writing Postcondition Assertions</title>
+        <statement>
+          <p>
+            Why is <c>assert recommendation != null &amp;&amp; !recommendation.isEmpty();</c> preferred inside <c>getRecommendation</c> over duplicating the <c>if-else if</c> category logic inside an assertion?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                Duplicating the method’s logic inside an assertion risks repeating the same bug, whereas external unit tests check exact outputs.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Postcondition assertions should check simple sanity properties, leaving detailed output verification to unit tests.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Java forbids writing <c>if-else</c> conditions or calling <c>equals()</c> inside any <c>assert</c> statement located near the end of a method.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Boolean expressions calling <c>equals()</c> are valid in assertions, but repeating the method’s own algorithm defeats the check.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Internal <c>assert</c> statements run even when <c>-ea</c> is omitted, which slows down every return from the method.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Java disables assertions by default when <c>-ea</c> is omitted, so they add zero overhead in production.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Checking <c>!recommendation.isEmpty()</c> automatically verifies that every AQI category returns the exact EPA message.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Checking for a non-empty string only catches missing results; unit tests are still needed to verify the exact text.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-11-precondition-integration" label="checkpoint-5-11-precondition-integration">
+        <title>Precondition Assertions During Integration Testing</title>
+        <statement>
+          <p>
+            During integration testing with <c>-ea</c> enabled, how does a precondition <c>assert</c> at the top of <c>getRecommendation(int aqi)</c> help?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                It halts immediately at the method boundary with a clear message if <c>main</c> passes an out-of-range AQI value.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Precondition assertions act as tripwires that pinpoint exactly where a method contract was violated.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                It automatically prompts the user at the console to re-enter a valid AQI value between 0 and 500.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Input validation loops prompt the user; a failed assertion halts the program with an <c>AssertionError</c>.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                It replaces the need for an input validation loop in <c>main</c> when the finished program is released to end users.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Assertions are disabled in production, so <c>main</c> must still validate user input with <c>if</c> or <c>while</c>.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                It converts any invalid AQI value into <c>0</c> before the <c>if-else if</c> ladder inside <c>getRecommendation</c> runs.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Assertions never modify parameter values; they only test conditions and throw an error if <c>false</c>.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-11-regression-testing" label="checkpoint-5-11-regression-testing">
+        <title>Regression Testing After Refactoring</title>
+        <statement>
+          <p>
+            Why do developers keep and re-run a self-checking test driver after refactoring a helper method like <c>getRecommendation</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                To confirm that internal code changes did not break any previously working behavior across all test cases.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Re-running automated unit tests (regression testing) quickly catches unintended side effects after refactoring.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Because Java requires every refactored method to be executed inside a test driver before <c>main</c> can call it.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Java has no such requirement; developers re-run test drivers as a verification discipline.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                To measure how many lines of code were removed from the method body during refactoring.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. A test driver checks whether actual return values match expected results, not line counts.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Because <c>PrintWriter</c> and <c>Scanner</c> cannot read files unless a test driver runs first.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. File I/O classes work independently of any unit test driver.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+    </reading-questions>
   </subsection>
 
 </section>
