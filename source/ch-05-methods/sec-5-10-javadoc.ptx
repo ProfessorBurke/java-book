@@ -8,7 +8,7 @@
     </p>
 
     <p>
-      They don’t write those web pages by hand. Instead, the documentation is extracted directly from special comments written inside the Java source code files using a tool called <term>Javadoc</term>.
+      They don’t write those web pages by hand. Instead, the documentation is extracted directly from special comments written inside the Java source code files using a tool called Javadoc.
     </p>
 
     <p>
@@ -27,15 +27,15 @@
     </p>
 
     <p>
-      A Javadoc comment represents the <term>contract</term> between the author of the method and the programmer who calls it:
+      A Javadoc comment represents the contract between the author of the method and the programmer who calls it:
     </p>
 
     <ul>
       <li>
-        <p>It specifies the <term>preconditions</term> (what inputs the method expects and any restrictions or valid ranges on those inputs).</p>
+        <p>It specifies the preconditions (what inputs the method expects and any restrictions or valid ranges on those inputs).</p>
       </li>
       <li>
-        <p>It specifies the <term>postconditions</term> (what result the method promises to return or what observable action it performs).</p>
+        <p>It specifies the postconditions (what result the method promises to return or what observable action it performs).</p>
       </li>
       <li>
         <p>It deliberately hides internal implementation details (such as whether the method uses a <c>switch</c> statement, an <c>if-else</c> ladder, or a loop).</p>
@@ -97,17 +97,17 @@ public static double calculateCylinderVolume(double radius, double height) {
     <ol>
       <li>
         <p>
-          <strong>The Summary Sentence:</strong> The very first sentence should be a concise, direct description of what the method does. In generated web pages and IDE popups, this first sentence is extracted and used as the quick-summary headline.
+          The Summary Sentence: The very first sentence should be a concise, direct description of what the method does. In generated web pages and IDE popups, this first sentence is extracted and used as the quick-summary headline.
         </p>
       </li>
       <li>
         <p>
-          <strong>The <c>@param</c> Tag:</strong> You must include one <c>@param</c> tag for each parameter declared in the method header. The tag is followed by the parameter variable’s name and a clear description of its purpose, expected units (e.g., meters, dollars, radians, miles per hour), and any valid ranges.
+          The <c>@param</c> Tag: You must include one <c>@param</c> tag for each parameter declared in the method header. The tag is followed by the parameter variable’s name and a clear description of its purpose, expected units (e.g., meters, dollars, radians, miles per hour), and any valid ranges.
         </p>
       </li>
       <li>
         <p>
-          <strong>The <c>@return</c> Tag:</strong> For value-returning methods, you must include a single <c>@return</c> tag describing the value and data type handed back to the caller. (If a method is declared <c>void</c>, the <c>@return</c> tag is omitted).
+          The <c>@return</c> Tag: For value-returning methods, you must include a single <c>@return</c> tag describing the value and data type handed back to the caller. (If a method is declared <c>void</c>, the <c>@return</c> tag is omitted).
         </p>
       </li>
     </ol>
@@ -179,17 +179,17 @@ public static int getMonthDays(String monthName) {
     <ul>
       <li>
         <p>
-          <strong>Instant Documentation Tooltips:</strong> Whenever you hover your mouse over a method call in the code editor, your IDE displays a formatted pop-up window showing the method's summary, parameter requirements, and return value.
+          Instant Documentation Tooltips: Whenever you hover your mouse over a method call in the code editor, your IDE displays a formatted pop-up window showing the method's summary, parameter requirements, and return value.
         </p>
       </li>
       <li>
         <p>
-          <strong>Autocomplete Integration:</strong> When you use autocomplete (pressing <kbd>Ctrl+Space</kbd> in Eclipse), the IDE displays your Javadoc description right beside each suggested method name in the completion menu.
+          Autocomplete Integration: When you use autocomplete (pressing <kbd>Ctrl+Space</kbd> in Eclipse), the IDE displays your Javadoc description right beside each suggested method name in the completion menu.
         </p>
       </li>
       <li>
         <p>
-          <strong>Automatic Template Generation:</strong> If you type <c>/**</c> on the line immediately above a method header and press <kbd>Enter</kbd>, Eclipse will automatically read the method's signature and generate a skeleton Javadoc comment with all the <c>@param</c> and <c>@return</c> tags pre-filled and waiting for your descriptions. (Do this after you’ve written a complete method header, and remember to modify the Javadoc if you change the method header.)
+          Automatic Template Generation: If you type <c>/**</c> on the line immediately above a method header and press <kbd>Enter</kbd>, Eclipse will automatically read the method's signature and generate a skeleton Javadoc comment with all the <c>@param</c> and <c>@return</c> tags pre-filled and waiting for your descriptions. (Do this after you’ve written a complete method header, and remember to modify the Javadoc if you change the method header.)
         </p>
       </li>
     </ul>
@@ -208,25 +208,233 @@ public static int getMonthDays(String monthName) {
     <ol>
       <li>
         <p>
-          <strong>Document the interface, not the implementation:</strong> Describe <em>what</em> the method accomplishes, not the internal code mechanisms. Write <q>Determines whether an AQI reading is within safe limits,</q> not <q>Uses an if-statement with a logical AND operator to check the reading variable.</q> One way of thinking about it is to describe <q>why,</q> not <q>what.</q> If you refactor your method body later, your Javadoc should remain valid.
+          Document the interface, not the implementation: Describe what the method accomplishes, not the internal code mechanisms. Write <q>Determines whether an AQI reading is within safe limits,</q> not <q>Uses an if-statement with a logical AND operator to check the reading variable.</q> One way of thinking about it is to describe <q>why,</q> not <q>what.</q> If you refactor your method body later, your Javadoc should remain valid.
         </p>
       </li>
       <li>
         <p>
-          <strong>Always specify units and boundaries:</strong> If a parameter represents time, state whether it expects seconds or milliseconds. If a parameter represents an angle, state whether it expects degrees or radians. Ambiguous units are a notorious source of real-world software defects.
+          Always specify units and boundaries: If a parameter represents time, state whether it expects seconds or milliseconds. If a parameter represents an angle, state whether it expects degrees or radians. Ambiguous units are a notorious source of real-world software defects.
         </p>
       </li>
       <li>
         <p>
-          <strong>Avoid redundant filler:</strong> Do not write <c>@param aqi the aqi</c>. A comment that merely repeats the variable name adds visual clutter without providing insight. State the purpose clearly: <c>@param aqi the Air Quality Index reading between 0 and 500</c>.
+          Avoid redundant filler: Do not write <c>@param aqi the aqi</c>. A comment that merely repeats the variable name adds visual clutter without providing insight. State the purpose clearly: <c>@param aqi the Air Quality Index reading between 0 and 500</c>.
         </p>
       </li>
       <li>
         <p>
-          <strong>Begin with an active verb phrase:</strong> By convention, Javadoc summary sentences begin with a present-tense active verb phrase: <q>Calculates the monthly payment...,</q> <q>Validates user input...,</q> or <q>Formats a report table row....</q>
+          Begin with an active verb phrase: By convention, Javadoc summary sentences begin with a present-tense active verb phrase: <q>Calculates the monthly payment...,</q> <q>Validates user input...,</q> or <q>Formats a report table row....</q>
         </p>
       </li>
     </ol>
+
+    <reading-questions xml:id="checkpoint-5-10">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-5-10-tags-match" label="checkpoint-5-10-tags-match">
+        <title>Javadoc Delimiters and Tags</title>
+        <statement>
+          <p>
+            Match each Javadoc delimiter or tag to its purpose.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise order="3"><c>/** ... */</c></premise>
+            <response>Delimiters that mark a Javadoc comment for the generator and IDE</response>
+          </match>
+          <match>
+            <premise order="1"><c>@param</c></premise>
+            <response>Documents a parameter’s name, purpose, units, and valid range</response>
+          </match>
+          <match>
+            <premise order="4"><c>@return</c></premise>
+            <response>Describes the value handed back by a non-<c>void</c> method</response>
+          </match>
+          <match>
+            <premise order="2"><c>@throws</c></premise>
+            <response>Explains when a declared checked exception may occur</response>
+          </match>
+        </cardsort>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-10-void-return-tag" label="checkpoint-5-10-void-return-tag">
+        <title>Documenting <c>void</c> Methods</title>
+        <statement>
+          <p>
+            When writing a Javadoc comment for <c>public static void printReport(int count)</c>, which part should be omitted?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                The <c>@return</c> tag, because a <c>void</c> method does not return a value to the caller.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Only value-returning methods include a <c>@return</c> tag; <c>void</c> methods omit it.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                The <c>@param</c> tag, because <c>void</c> methods cannot accept any parameters from the caller.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. A <c>void</c> method can still accept parameters (such as <c>int count</c>), and each parameter needs a <c>@param</c> tag.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                The summary sentence, because IDE tooltips only show summaries for non-<c>void</c> methods.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Every Javadoc comment should begin with a concise summary sentence describing what the method does.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                The opening <c>/**</c> delimiter, because <c>void</c> methods must use <c>//</c> comments instead.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Single-line <c>//</c> comments are ignored by Javadoc; all documented methods use <c>/** ... */</c>.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-10-interface-vs-impl" label="checkpoint-5-10-interface-vs-impl">
+        <title>Documenting the Interface, Not the Implementation</title>
+        <statement>
+          <p>
+            Which Javadoc summary sentence best follows the guideline to document a method’s interface rather than its internal implementation for <c>isValidAqi(int reading)</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                Returns <c>true</c> if the AQI reading is between 0 and 500 inclusive, and <c>false</c> otherwise.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! It states what the method guarantees to the caller without exposing internal code details, so it stays valid even if you refactor the body.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Uses an <c>if</c> statement and the <c>&amp;&amp;</c> operator to test whether <c>reading</c> is within bounds.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Describing the <c>if</c> statement and <c>&amp;&amp;</c> operator exposes internal implementation details rather than the contract.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Takes an integer <c>reading</c> and runs a <c>switch</c> statement inside the method body.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Mentioning a <c>switch</c> statement reveals how the method is implemented instead of what it accomplishes.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Checks <c>reading</c> so that <c>main</c> can later call <c>getGuidance</c> on line 27 of the file.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. A method’s Javadoc should describe its own contract independently of where a specific caller invokes it.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-10-units-filler" label="checkpoint-5-10-units-filler">
+        <title>Writing Useful <c>@param</c> Descriptions</title>
+        <statement>
+          <p>
+            Why is <c>@param delay the delay</c> poor Javadoc compared to <c>@param delay the pause duration in milliseconds (must be &gt;= 0)</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                It repeats the parameter name without stating the expected units or valid range that callers need.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Good <c>@param</c> descriptions avoid filler and explicitly state units (milliseconds) and boundaries (<c>&gt;= 0</c>).
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                The Javadoc tool rejects any <c>@param</c> description that is shorter than five words.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Javadoc does not enforce a minimum word count; the problem is that the description omits helpful details.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Repeating the parameter name in the description causes an Eclipse compiler warning.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Neither the Java compiler nor Eclipse warns about filler text, so authors must check for clarity themselves.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Javadoc requires every <c>@param</c> tag to include the parameter’s Java data type first.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. A <c>@param</c> tag starts with the parameter’s name, not its data type—Javadoc reads the type from the method header.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+    </reading-questions>
   </subsection>
 
 </section>

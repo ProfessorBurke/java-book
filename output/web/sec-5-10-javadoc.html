@@ -693,7 +693,10 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-10-javadoc.html#subsec-5-10-2-anatomy-javadoc-comment" class="internal"><span class="codenumber">5.10.2</span> <span class="title">Anatomy of a Javadoc Comment</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-10-javadoc.html#subsec-5-10-3-example-getmonthdays" class="internal"><span class="codenumber">5.10.3</span> <span class="title">A Complete Example: Documenting <code class="code-inline tex2jax_ignore">getMonthDays</code></span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-10-javadoc.html#subsec-5-10-4-eclipse-support-javadoc" class="internal"><span class="codenumber">5.10.4</span> <span class="title">Eclipse Support for Javadoc</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-5-10-javadoc.html#subsec-5-10-5-guidelines-documentation" class="internal"><span class="codenumber">5.10.5</span> <span class="title">Guidelines for Professional Method Documentation</span></a></div></li>
+<li class="toc-item toc-subsection">
+<div class="toc-title-box"><a href="sec-5-10-javadoc.html#subsec-5-10-5-guidelines-documentation" class="internal"><span class="codenumber">5.10.5</span> <span class="title">Guidelines for Professional Method Documentation</span></a></div>
+<ul id="ptx-toc-group-subsec-5-10-5-guidelines-documentation" class="structural toc-item-list"><li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="sec-5-10-javadoc.html#checkpoint-5-10" class="internal"><span class="codenumber">5.10.5</span> <span class="title">Checkpoint</span></a></div></li></ul>
+</li>
 </ul>
 </li>
 <li class="toc-item toc-section">
@@ -1129,7 +1132,7 @@ eBookConfig.enable_chatcodes =  false;
 <section class="introduction" id="sec-5-10-javadoc-2">
 <div class="para" id="sec-5-10-javadoc-2-1">Throughout this textbook, you have regularly consulted the official Java API documentation for classes like <code class="code-inline tex2jax_ignore">Math</code>, <code class="code-inline tex2jax_ignore">String</code>, <code class="code-inline tex2jax_ignore">Scanner</code>, and <code class="code-inline tex2jax_ignore">Integer</code>. Have you ever wondered how Oracle produces thousands of pages of consistent, searchable, cross-referenced HTML documentation for every class in the Java Development Kit?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-5-10-javadoc-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="sec-5-10-javadoc-2-2">They don’t write those web pages by hand. Instead, the documentation is extracted directly from special comments written inside the Java source code files using a tool called <dfn class="terminology">Javadoc</dfn>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-5-10-javadoc-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-5-10-javadoc-2-2">They don’t write those web pages by hand. Instead, the documentation is extracted directly from special comments written inside the Java source code files using a tool called Javadoc.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-5-10-javadoc-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="sec-5-10-javadoc-2-3">Javadoc is Java’s standard documentation generator. By writing Javadoc comments directly above your methods, you can generate the exact same professional documentation web pages for your own programs and make your code self-documenting inside modern development environments.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-5-10-javadoc-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div></section>
@@ -1139,16 +1142,16 @@ eBookConfig.enable_chatcodes =  false;
 </h2>
 <div class="para" id="subsec-5-10-1-procedural-abstraction-contract-2">In <a href="sec-5-2-procedural-abstraction.html" class="internal" title="Section 5.2: Procedural Abstraction and Functional Decomposition">Section 5.2</a>, we introduced the concept of procedural abstraction: treating a method as a “black box” where a caller only needs to know what the method does, not how its internal statements carry out the work.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-10-1-procedural-abstraction-contract-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="subsec-5-10-1-procedural-abstraction-contract-3">A Javadoc comment represents the <dfn class="terminology">contract</dfn> between the author of the method and the programmer who calls it:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-10-1-procedural-abstraction-contract-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-5-10-1-procedural-abstraction-contract-3">A Javadoc comment represents the contract between the author of the method and the programmer who calls it:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-10-1-procedural-abstraction-contract-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <ul class="disc" id="subsec-5-10-1-procedural-abstraction-contract-4">
 <li id="subsec-5-10-1-procedural-abstraction-contract-4-1">
-<div class="para" id="subsec-5-10-1-procedural-abstraction-contract-4-1-1">It specifies the <dfn class="terminology">preconditions</dfn> (what inputs the method expects and any restrictions or valid ranges on those inputs).<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-10-1-procedural-abstraction-contract-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-5-10-1-procedural-abstraction-contract-4-1-1">It specifies the preconditions (what inputs the method expects and any restrictions or valid ranges on those inputs).<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-10-1-procedural-abstraction-contract-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec-5-10-1-procedural-abstraction-contract-4-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
 <li id="subsec-5-10-1-procedural-abstraction-contract-4-2">
-<div class="para" id="subsec-5-10-1-procedural-abstraction-contract-4-2-1">It specifies the <dfn class="terminology">postconditions</dfn> (what result the method promises to return or what observable action it performs).<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-10-1-procedural-abstraction-contract-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-5-10-1-procedural-abstraction-contract-4-2-1">It specifies the postconditions (what result the method promises to return or what observable action it performs).<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-10-1-procedural-abstraction-contract-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec-5-10-1-procedural-abstraction-contract-4-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
@@ -1295,7 +1298,7 @@ public static int getMonthDays(String monthName) {
 </div>
 <ol class="decimal" id="subsec-5-10-5-guidelines-documentation-3">
 <li id="subsec-5-10-5-guidelines-documentation-3-1">
-<div class="para" id="subsec-5-10-5-guidelines-documentation-3-1-1">Document the interface, not the implementation: Describe <em class="emphasis">what</em> the method accomplishes, not the internal code mechanisms. Write “Determines whether an AQI reading is within safe limits,” not “Uses an if-statement with a logical AND operator to check the reading variable.” One way of thinking about it is to describe “why,” not “what.” If you refactor your method body later, your Javadoc should remain valid.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-10-5-guidelines-documentation-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-5-10-5-guidelines-documentation-3-1-1">Document the interface, not the implementation: Describe what the method accomplishes, not the internal code mechanisms. Write “Determines whether an AQI reading is within safe limits,” not “Uses an if-statement with a logical AND operator to check the reading variable.” One way of thinking about it is to describe “why,” not “what.” If you refactor your method body later, your Javadoc should remain valid.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-5-10-5-guidelines-documentation-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#subsec-5-10-5-guidelines-documentation-3-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
 </li>
@@ -1315,7 +1318,139 @@ public static int getMonthDays(String monthName) {
 <div class="autopermalink" aria-hidden="true" data-description="Item 4"><a tabindex="-1" href="#subsec-5-10-5-guidelines-documentation-3-4" title="Copy heading and permalink for Item 4" aria-label="Copy heading and permalink for Item 4">🔗</a></div>
 </li>
 </ol>
-<div class="autopermalink" aria-hidden="true" data-description="Subsection 5.10.5: Guidelines for Professional Method Documentation"><a tabindex="-1" href="#subsec-5-10-5-guidelines-documentation" title="Copy heading and permalink for Subsection 5.10.5: Guidelines for Professional Method Documentation" aria-label="Copy heading and permalink for Subsection 5.10.5: Guidelines for Professional Method Documentation">🔗</a></div>
+<section class="reading-questions" id="checkpoint-5-10">
+<h3 class="heading hide-type">
+<span class="type">Reading Questions</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Checkpoint</span>
+</h3>
+<article class="exercise exercise-like" id="checkpoint-5-10-tags-match"><h4 class="heading">
+<span class="codenumber">1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Javadoc Delimiters and Tags.</span>
+</h4>
+<div class="ptx-runestone-container"><div class="runestone cardsort_section"><ul data-component="dragndrop" data-question_label="" style="visibility: hidden;" id="rs-checkpoint-5-10-tags-match">
+<span data-subcomponent="question">
+<div class="para" id="checkpoint-5-10-tags-match-2-1">Match each Javadoc delimiter or tag to its purpose.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-5-10-tags-match-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></span><li data-subcomponent="draggable" id="rs-checkpoint-5-10-tags-match_drag1" data-category="1"><code class="code-inline tex2jax_ignore">/** ... */</code></li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-5-10-tags-match_drag1" data-category="1">Delimiters that mark a Javadoc comment for the generator and IDE</li>
+<li data-subcomponent="draggable" id="rs-checkpoint-5-10-tags-match_drag2" data-category="2"><code class="code-inline tex2jax_ignore">@param</code></li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-5-10-tags-match_drag2" data-category="2">Documents a parameter’s name, purpose, units, and valid range</li>
+<li data-subcomponent="draggable" id="rs-checkpoint-5-10-tags-match_drag3" data-category="3"><code class="code-inline tex2jax_ignore">@return</code></li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-5-10-tags-match_drag3" data-category="3">Describes the value handed back by a non-<code class="code-inline tex2jax_ignore">void</code> method</li>
+<li data-subcomponent="draggable" id="rs-checkpoint-5-10-tags-match_drag4" data-category="4"><code class="code-inline tex2jax_ignore">@throws</code></li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-5-10-tags-match_drag4" data-category="4">Explains when a declared checked exception may occur</li>
+</ul></div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 5.10.5.1: Javadoc Delimiters and Tags"><a tabindex="-1" href="#checkpoint-5-10-tags-match" title="Copy heading and permalink for Reading Question 5.10.5.1: Javadoc Delimiters and Tags" aria-label="Copy heading and permalink for Reading Question 5.10.5.1: Javadoc Delimiters and Tags">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="checkpoint-5-10-void-return-tag"><h4 class="heading">
+<span class="codenumber">2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Documenting <code class="code-inline tex2jax_ignore">void</code> Methods.</span>
+</h4>
+<div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
+<div class="exercise-statement">
+<div class="para" id="checkpoint-5-10-void-return-tag-2-1">When writing a Javadoc comment for <code class="code-inline tex2jax_ignore">public static void printReport(int count)</code>, which part should be omitted?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-5-10-void-return-tag-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<ul data-component="multiplechoice" class="exercise-interactives" id="rs-checkpoint-5-10-void-return-tag" data-multipleanswers="false" data-random="">
+<li data-component="answer" id="rs-checkpoint-5-10-void-return-tag_opt_a" data-correct="">
+<div class="para" id="checkpoint-5-10-void-return-tag-3-1-1-1">The <code class="code-inline tex2jax_ignore">@return</code> tag, because a <code class="code-inline tex2jax_ignore">void</code> method does not return a value to the caller.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-5-10-void-return-tag_opt_a">
+<div class="para" id="checkpoint-5-10-void-return-tag-3-1-2-1">Correct! Only value-returning methods include a <code class="code-inline tex2jax_ignore">@return</code> tag; <code class="code-inline tex2jax_ignore">void</code> methods omit it.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-5-10-void-return-tag_opt_b">
+<div class="para" id="checkpoint-5-10-void-return-tag-3-2-1-1">The <code class="code-inline tex2jax_ignore">@param</code> tag, because <code class="code-inline tex2jax_ignore">void</code> methods cannot accept any parameters from the caller.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-5-10-void-return-tag_opt_b">
+<div class="para" id="checkpoint-5-10-void-return-tag-3-2-2-1">Not quite. A <code class="code-inline tex2jax_ignore">void</code> method can still accept parameters (such as <code class="code-inline tex2jax_ignore">int count</code>), and each parameter needs a <code class="code-inline tex2jax_ignore">@param</code> tag.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-5-10-void-return-tag_opt_c">
+<div class="para" id="checkpoint-5-10-void-return-tag-3-3-1-1">The summary sentence, because IDE tooltips only show summaries for non-<code class="code-inline tex2jax_ignore">void</code> methods.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-5-10-void-return-tag_opt_c">
+<div class="para" id="checkpoint-5-10-void-return-tag-3-3-2-1">Not quite. Every Javadoc comment should begin with a concise summary sentence describing what the method does.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-5-10-void-return-tag_opt_d">
+<div class="para" id="checkpoint-5-10-void-return-tag-3-4-1-1">The opening <code class="code-inline tex2jax_ignore">/**</code> delimiter, because <code class="code-inline tex2jax_ignore">void</code> methods must use <code class="code-inline tex2jax_ignore">//</code> comments instead.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-5-10-void-return-tag_opt_d">
+<div class="para" id="checkpoint-5-10-void-return-tag-3-4-2-1">Not quite. Single-line <code class="code-inline tex2jax_ignore">//</code> comments are ignored by Javadoc; all documented methods use <code class="code-inline tex2jax_ignore">/** ... */</code>.</div>
+</li>
+</ul>
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 5.10.5.2: Documenting void Methods"><a tabindex="-1" href="#checkpoint-5-10-void-return-tag" title="Copy heading and permalink for Reading Question 5.10.5.2: Documenting void Methods" aria-label="Copy heading and permalink for Reading Question 5.10.5.2: Documenting void Methods">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="checkpoint-5-10-interface-vs-impl"><h4 class="heading">
+<span class="codenumber">3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Documenting the Interface, Not the Implementation.</span>
+</h4>
+<div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
+<div class="exercise-statement">
+<div class="para" id="checkpoint-5-10-interface-vs-impl-2-1">Which Javadoc summary sentence best follows the guideline to document a method’s interface rather than its internal implementation for <code class="code-inline tex2jax_ignore">isValidAqi(int reading)</code>?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-5-10-interface-vs-impl-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<ul data-component="multiplechoice" class="exercise-interactives" id="rs-checkpoint-5-10-interface-vs-impl" data-multipleanswers="false" data-random="">
+<li data-component="answer" id="rs-checkpoint-5-10-interface-vs-impl_opt_a" data-correct="">
+<div class="para" id="checkpoint-5-10-interface-vs-impl-3-1-1-1">Returns <code class="code-inline tex2jax_ignore">true</code> if the AQI reading is between 0 and 500 inclusive, and <code class="code-inline tex2jax_ignore">false</code> otherwise.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-5-10-interface-vs-impl_opt_a">
+<div class="para" id="checkpoint-5-10-interface-vs-impl-3-1-2-1">Correct! It states what the method guarantees to the caller without exposing internal code details, so it stays valid even if you refactor the body.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-5-10-interface-vs-impl_opt_b">
+<div class="para" id="checkpoint-5-10-interface-vs-impl-3-2-1-1">Uses an <code class="code-inline tex2jax_ignore">if</code> statement and the <code class="code-inline tex2jax_ignore">&amp;&amp;</code> operator to test whether <code class="code-inline tex2jax_ignore">reading</code> is within bounds.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-5-10-interface-vs-impl_opt_b">
+<div class="para" id="checkpoint-5-10-interface-vs-impl-3-2-2-1">Not quite. Describing the <code class="code-inline tex2jax_ignore">if</code> statement and <code class="code-inline tex2jax_ignore">&amp;&amp;</code> operator exposes internal implementation details rather than the contract.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-5-10-interface-vs-impl_opt_c">
+<div class="para" id="checkpoint-5-10-interface-vs-impl-3-3-1-1">Takes an integer <code class="code-inline tex2jax_ignore">reading</code> and runs a <code class="code-inline tex2jax_ignore">switch</code> statement inside the method body.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-5-10-interface-vs-impl_opt_c">
+<div class="para" id="checkpoint-5-10-interface-vs-impl-3-3-2-1">Not quite. Mentioning a <code class="code-inline tex2jax_ignore">switch</code> statement reveals how the method is implemented instead of what it accomplishes.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-5-10-interface-vs-impl_opt_d">
+<div class="para" id="checkpoint-5-10-interface-vs-impl-3-4-1-1">Checks <code class="code-inline tex2jax_ignore">reading</code> so that <code class="code-inline tex2jax_ignore">main</code> can later call <code class="code-inline tex2jax_ignore">getGuidance</code> on line 27 of the file.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-5-10-interface-vs-impl_opt_d">
+<div class="para" id="checkpoint-5-10-interface-vs-impl-3-4-2-1">Not quite. A method’s Javadoc should describe its own contract independently of where a specific caller invokes it.</div>
+</li>
+</ul>
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 5.10.5.3: Documenting the Interface, Not the Implementation"><a tabindex="-1" href="#checkpoint-5-10-interface-vs-impl" title="Copy heading and permalink for Reading Question 5.10.5.3: Documenting the Interface, Not the Implementation" aria-label="Copy heading and permalink for Reading Question 5.10.5.3: Documenting the Interface, Not the Implementation">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="checkpoint-5-10-units-filler"><h4 class="heading">
+<span class="codenumber">4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Writing Useful <code class="code-inline tex2jax_ignore">@param</code> Descriptions.</span>
+</h4>
+<div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
+<div class="exercise-statement">
+<div class="para" id="checkpoint-5-10-units-filler-2-1">Why is <code class="code-inline tex2jax_ignore">@param delay the delay</code> poor Javadoc compared to <code class="code-inline tex2jax_ignore">@param delay the pause duration in milliseconds (must be &gt;= 0)</code>?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-5-10-units-filler-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<ul data-component="multiplechoice" class="exercise-interactives" id="rs-checkpoint-5-10-units-filler" data-multipleanswers="false" data-random="">
+<li data-component="answer" id="rs-checkpoint-5-10-units-filler_opt_a" data-correct="">
+<div class="para" id="checkpoint-5-10-units-filler-3-1-1-1">It repeats the parameter name without stating the expected units or valid range that callers need.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-5-10-units-filler_opt_a">
+<div class="para" id="checkpoint-5-10-units-filler-3-1-2-1">Correct! Good <code class="code-inline tex2jax_ignore">@param</code> descriptions avoid filler and explicitly state units (milliseconds) and boundaries (<code class="code-inline tex2jax_ignore">&gt;= 0</code>).</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-5-10-units-filler_opt_b">
+<div class="para" id="checkpoint-5-10-units-filler-3-2-1-1">The Javadoc tool rejects any <code class="code-inline tex2jax_ignore">@param</code> description that is shorter than five words.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-5-10-units-filler_opt_b">
+<div class="para" id="checkpoint-5-10-units-filler-3-2-2-1">Not quite. Javadoc does not enforce a minimum word count; the problem is that the description omits helpful details.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-5-10-units-filler_opt_c">
+<div class="para" id="checkpoint-5-10-units-filler-3-3-1-1">Repeating the parameter name in the description causes an Eclipse compiler warning.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-5-10-units-filler_opt_c">
+<div class="para" id="checkpoint-5-10-units-filler-3-3-2-1">Not quite. Neither the Java compiler nor Eclipse warns about filler text, so authors must check for clarity themselves.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-5-10-units-filler_opt_d">
+<div class="para" id="checkpoint-5-10-units-filler-3-4-1-1">Javadoc requires every <code class="code-inline tex2jax_ignore">@param</code> tag to include the parameter’s Java data type first.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-5-10-units-filler_opt_d">
+<div class="para" id="checkpoint-5-10-units-filler-3-4-2-1">Not quite. A <code class="code-inline tex2jax_ignore">@param</code> tag starts with the parameter’s name, not its data type—Javadoc reads the type from the method header.</div>
+</li>
+</ul>
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 5.10.5.4: Writing Useful @param Descriptions"><a tabindex="-1" href="#checkpoint-5-10-units-filler" title="Copy heading and permalink for Reading Question 5.10.5.4: Writing Useful @param Descriptions" aria-label="Copy heading and permalink for Reading Question 5.10.5.4: Writing Useful @param Descriptions">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Reading Questions 5.10.5: Checkpoint"><a tabindex="-1" href="#checkpoint-5-10" title="Copy heading and permalink for Reading Questions 5.10.5: Checkpoint" aria-label="Copy heading and permalink for Reading Questions 5.10.5: Checkpoint">🔗</a></div>
+</section><div class="autopermalink" aria-hidden="true" data-description="Subsection 5.10.5: Guidelines for Professional Method Documentation"><a tabindex="-1" href="#subsec-5-10-5-guidelines-documentation" title="Copy heading and permalink for Subsection 5.10.5: Guidelines for Professional Method Documentation" aria-label="Copy heading and permalink for Subsection 5.10.5: Guidelines for Professional Method Documentation">🔗</a></div>
 </section><div class="autopermalink" aria-hidden="true" data-description="Section 5.10: Documenting Methods with Javadoc Comments"><a tabindex="-1" href="#sec-5-10-javadoc" title="Copy heading and permalink for Section 5.10: Documenting Methods with Javadoc Comments" aria-label="Copy heading and permalink for Section 5.10: Documenting Methods with Javadoc Comments">🔗</a></div>
 </section>
 </div>
