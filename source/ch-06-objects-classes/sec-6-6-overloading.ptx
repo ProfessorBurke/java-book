@@ -81,7 +81,7 @@
 
     <p>
       Every class in Java has a constructor, whether you write one or not. If you do not 
-      write any constructor for a class, Java automatically provides a <em>default constructor</em>. 
+      write any constructor for a class, Java automatically provides a default constructor. 
       The default constructor takes no arguments and leaves the field values at their default 
       zeroed-out values.
     </p>
@@ -136,6 +136,9 @@ public class StepTrackerDemo {
 }
       </program>
     </listing>
+	<p>
+	When <c>StepTrackerDemo</c> begins execution, it creates a <c>StepTracker</c> object on line 5. Because there is no programmer-defined constructor, the default constructor executes, and the <c>steps</c> and <c>days</c> fields are given initial values of <c>0</c>. On line 8 of <c>StepTrackerDemo</c>, the <c>getAverageSteps()</c> method is invoked on <c>myTracker</c> and the result, <c>0</c>, is printed.
+	</p>
 
     <p>
       When line 11 in <c>StepTrackerDemo</c> executes, execution jumps to the <c>addDailySteps</c> 
@@ -182,7 +185,7 @@ The constructor StepTracker() is undefined.
     </console>
 
     <p>
-      Java only creates a default constructor if there are <em>no programmer-defined constructors</em>. 
+      Java only creates a default constructor if there are no programmer-defined constructors. 
       Once you write any constructor, Java stops providing the automatic default constructor. 
       Any existing code that relied on creating an object with no arguments is now broken.
     </p>
@@ -193,7 +196,7 @@ The constructor StepTracker() is undefined.
     </p>
 
     <p>
-      A constructor that takes no parameters is called a <em>no-arg</em> (no-argument) constructor. 
+      A constructor that takes no parameters is called a no-arg (no-argument) constructor. 
       We can write a no-arg constructor for <c>StepTracker</c>:
     </p>
 
@@ -232,8 +235,8 @@ The constructor StepTracker() is undefined.
     </p>
 
     <p>
-      The explicit constructor invocation (<c>this(0, 0);</c>) <strong>must be the very first 
-      statement</strong> in the constructor body. Once that constructor finishes and the object 
+      The explicit constructor invocation (<c>this(0, 0);</c>) must be the very first 
+      statement in the constructor body. Once that constructor finishes and the object 
       is in a stable initial state, additional statements may execute.
     </p>
 
@@ -314,19 +317,19 @@ The constructor StepTracker() is undefined.
     </p>
 
     <p>
-      This follows a core software engineering principle: <em>Don't Repeat Yourself (DRY)</em>:
+      This follows a core software engineering principle: Don't Repeat Yourself (DRY):
     </p>
 
     <ul>
       <li>
         <p>
-          <strong>A Single Source of Truth:</strong> The actual task of modifying the object's 
+          A Single Source of Truth: The actual task of modifying the object's 
           fields lives in exactly one place (the primary <c>addDailySteps(int)</c> method).
         </p>
       </li>
       <li>
         <p>
-          <strong>Maintainability:</strong> If you later decide to add validation rules (such as 
+          Maintainability: If you later decide to add validation rules (such as 
           capping daily steps at a reasonable maximum) or log activity to a file, you only have 
           to write that logic once in the primary method. The overloaded convenience method 
           automatically inherits the updated behavior.
@@ -357,5 +360,165 @@ System.out.println("Average daily steps: " + tracker.getAverageSteps());
       <c>(double, double)</c> signature. The object seamlessly handles both formats while 
       keeping its internal state consistent.
     </p>
+
+    <reading-questions xml:id="checkpoint-6-6">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-6-6-default-constructor" label="checkpoint-6-6-default-constructor">
+        <title>The Automatic Default Constructor</title>
+        <statement>
+          <p>
+            Suppose <c>StepTracker</c> initially has no constructors, and you add <c>public StepTracker(int steps, int days)</c>. Why does <c>new StepTracker()</c> in <c>StepTrackerDemo</c> now fail to compile?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>Java provides the automatic default constructor only when a class defines no constructors, so you must write a no-arg constructor yourself.</p>
+            </statement>
+            <feedback>
+              <p>Correct! As soon as you define any constructor, Java stops generating the default no-arg constructor.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Java forbids any class from having both a parameterized constructor and a zero-argument constructor in the same source file.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. You can overload constructors so a class has both a no-arg constructor and a parameterized one.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Adding a parameterized constructor converts <c>steps</c> and <c>days</c> into <c>static</c> fields that cannot be initialized with <c>new</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Adding a constructor does not change <c>steps</c> or <c>days</c> into <c>static</c> fields.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>The <c>new</c> keyword requires at least two arguments whenever any constructor in the class accepts integer parameters.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. You can still call <c>new StepTracker()</c> with zero arguments once you define an explicit no-arg constructor.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-6-6-constructor-chaining" label="checkpoint-6-6-constructor-chaining">
+        <title>Constructor Chaining with <c>this(...)</c></title>
+        <statement>
+          <p>
+            What rule applies when a no-arg constructor chains to another constructor using <c>this(0, 0);</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>The <c>this(0, 0);</c> call must be the very first statement in the constructor body before any other code runs.</p>
+            </statement>
+            <feedback>
+              <p>Correct! An explicit constructor invocation with <c>this(...)</c> must be the first statement so the object is initialized before any additional logic executes.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>The <c>this(0, 0);</c> call must appear at the very end of the constructor body after all fields are assigned.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Placing <c>this(0, 0);</c> anywhere after the first statement causes a compiler error.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>The <c>this(0, 0);</c> call can appear anywhere inside the constructor body as long as <c>this.steps</c> is <c>private</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Field visibility does not affect the rule: <c>this(...)</c> must always be the first statement.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>The <c>this(0, 0);</c> call is allowed only inside <c>static</c> methods rather than inside another constructor.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Static methods have no <c>this</c> reference; <c>this(...)</c> is used strictly inside constructors.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-6-6-overloading-dry" label="checkpoint-6-6-overloading-dry">
+        <title>Delegating Overloaded Methods</title>
+        <statement>
+          <p>
+            In <c>addDailySteps(double milesWalked, double strideLengthFeet)</c>, why does the method call <c>addDailySteps(calculatedSteps)</c> instead of updating <c>this.steps</c> and <c>this.days</c> directly?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>Delegating keeps all validation and state-updating logic in one place so future changes apply to both methods automatically.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Following the DRY principle avoids duplicating field-update logic and ensures consistent behavior.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Delegating is required by the Java compiler because overloaded methods cannot access <c>private</c> instance fields directly.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. All methods inside <c>StepTracker</c> can access <c>private</c> fields, so delegation is a design choice rather than a compiler rule.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Delegating prevents <c>addDailySteps(int)</c> from executing its <c>assert</c> check when <c>milesWalked</c> is converted to steps.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Calling <c>addDailySteps(calculatedSteps)</c> runs its <c>assert</c> check as well, which is part of keeping validation in one place.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Delegating creates a separate <c>StepTracker</c> object on the heap so the original <c>steps</c> and <c>days</c> fields stay unchanged.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Calling an instance method on the same object updates that object's own <c>steps</c> and <c>days</c> fields.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-6-6-default-values" label="checkpoint-6-6-default-values">
+        <title>Default Field Values</title>
+        <statement>
+          <p>
+            Match each uninitialized field type to the default value Java assigns when an object is allocated on the heap.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise><c>int</c> or <c>long</c></premise>
+            <response><c>0</c></response>
+          </match>
+          <match>
+            <premise><c>double</c> or <c>float</c></premise>
+            <response><c>0.0</c></response>
+          </match>
+          <match>
+            <premise><c>boolean</c></premise>
+            <response><c>false</c></response>
+          </match>
+          <match>
+            <premise><c>String</c> (object reference)</premise>
+            <response><c>null</c></response>
+          </match>
+        </cardsort>
+      </exercise>
+    </reading-questions>
   </subsection>
 </section>
