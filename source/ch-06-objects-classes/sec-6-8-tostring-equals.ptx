@@ -5,10 +5,10 @@
   
   <introduction>
     <p>
-      One of the defining benefits of object-oriented design is <em>extensibility</em>: the 
+      One of the defining benefits of object-oriented design is extensibility: the 
       ability to add functionality to an existing system without modifying the original code. 
       Object-oriented languages provide extensibility primarily through a mechanism called 
-      <em>inheritance</em>, which we will explore in detail in a future chapter. We can gain 
+      inheritance, which we will explore in detail in a future chapter. We can gain 
       an immediate glimpse of the benefits of inheritance now, however, by adding methods to 
       our classes that allow us to print, compare, and concatenate our objects naturally.
     </p>
@@ -79,7 +79,7 @@ Point p3 = new Point(p1);
     </p>
 
     <p>
-      However, we can customize the <c>equals</c> method by <em>overriding</em> it. To override 
+      However, we can customize the <c>equals</c> method by overriding it. To override 
       a method means to write a custom version of an inherited method for a specific class. 
       Java will automatically invoke your custom version on objects of your class, rather than 
       the inherited default. To override a method, the method signature must match the original 
@@ -203,7 +203,7 @@ Point p3 = new Point(p1);
 
     <p>
       When writing an <c>equals</c> method for an object composed of other objects (such as 
-      <c>Rectangle</c> holding a <c>Point topLeft</c>), you must perform a <em>deep comparison</em>. 
+      <c>Rectangle</c> holding a <c>Point topLeft</c>), you must perform a deep comparison. 
       Compare reference fields using their respective <c>.equals()</c> methods rather than 
       <c>==</c>. For example, in <c>Rectangle.equals</c>:
     </p>
@@ -233,7 +233,7 @@ Point@1dbd16a6
     <p>
       This string is produced by the default <c>toString</c> implementation inherited from 
       <c>Object</c>. It consists of the class name (<c>Point</c>), an at-sign (<c>@</c>), and 
-      the object's unsigned hexadecimal <em>hash code</em>, an integer generated from the 
+      the object's unsigned hexadecimal hash code, an integer generated from the 
       object's memory address that serves as a temporary identifier.
     </p>
 
@@ -302,7 +302,7 @@ The value of p1 is: (3.0, 4.0)
     </console>
 
     <p>
-      For composite objects like <c>Rectangle</c>, we write a <em>deep <c>toString</c></em>, 
+      For composite objects like <c>Rectangle</c>, we write a deep <c>toString</c>, 
       incorporating the string representation of component objects:
     </p>
 
@@ -351,5 +351,165 @@ Rectangle[topLeft=(3.0, 4.0), width=10.0, height=20.0]
       in a log or console table, overriding <c>toString</c> gives you immediate, convenient 
       text output across the entire Java language ecosystem.
     </p>
+
+    <reading-questions xml:id="checkpoint-6-8">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-6-8-default-equals" label="checkpoint-6-8-default-equals">
+        <title>Inherited <c>equals</c> Behavior</title>
+        <statement>
+          <p>
+            Suppose <c>Point</c> has not overridden <c>equals</c>, and you execute <c>Point p1 = new Point(3.0, 4.0);</c> followed by <c>Point p3 = new Point(p1);</c>. What does <c>p1.equals(p3)</c> return?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p><c>false</c>, because the inherited <c>equals</c> method in <c>Object</c> simply compares heap addresses with <c>==</c>.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Until a class overrides <c>equals</c>, it inherits <c>Object</c>'s default implementation, which checks reference identity only.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>true</c>, because the inherited <c>equals</c> method in <c>Object</c> automatically compares every field of both objects.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>Object.equals</c> does not inspect instance fields; you must override <c>equals</c> to compare state.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>true</c>, because <c>Point(p1)</c> is a copy constructor that makes <c>p3</c> an alias to <c>p1</c>'s heap address.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. The copy constructor allocates a separate <c>Point</c> object on the heap, so <c>p1</c> and <c>p3</c> hold different addresses.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>A compiler error, because <c>Point</c> cannot inherit <c>equals</c> from <c>Object</c> without an <c>@Override</c> annotation.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Every class automatically inherits <c>equals</c> and <c>toString</c> from <c>Object</c> without needing <c>@Override</c>.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-6-8-equals-signature" label="checkpoint-6-8-equals-signature">
+        <title>Overriding <c>equals</c> Properly</title>
+        <statement>
+          <p>
+            Why must an overridden <c>equals</c> method in <c>Point</c> use the header <c>public boolean equals(Object obj)</c> instead of <c>public boolean equals(Point obj)</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>To override <c>Object.equals</c>, the parameter type must match <c>Object</c> exactly; otherwise you overload <c>equals</c> instead.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Changing the parameter type to <c>Point</c> creates a new overloaded method rather than overriding <c>Object</c>'s method.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Because Java forbids any method inside <c>Point</c> from declaring a parameter whose type is <c>Point</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Methods and copy constructors inside <c>Point</c> can take <c>Point</c> parameters, but overriding requires matching <c>Object</c>'s signature.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Because <c>Object obj</c> automatically casts any incoming argument to <c>Point</c> without needing an explicit cast.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Inside <c>equals(Object obj)</c>, you still check the class and explicitly cast <c>(Point) obj</c> before reading <c>x</c> and <c>y</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Because <c>equals(Point obj)</c> cannot return a <c>boolean</c> value when called from <c>System.out.println</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. The return type is <c>boolean</c> in both cases; the issue is matching <c>Object.equals(Object)</c>'s parameter list.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-6-8-tostring-null" label="checkpoint-6-8-tostring-null">
+        <title>String Concatenation and <c>null</c></title>
+        <statement>
+          <p>
+            In <c>Rectangle.toString()</c>, why does <c>"Rectangle[topLeft=" + this.topLeft + ...]</c> avoid a <c>NullPointerException</c> when <c>this.topLeft</c> is <c>null</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>String concatenation with <c>+</c> checks for <c>null</c> and appends the text <c>"null"</c> rather than calling <c>toString()</c> on it.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Java's <c>+</c> operator handles <c>null</c> references safely during string conversion, avoiding a crash.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>String concatenation automatically constructs a default <c>Point</c> at <c>(0.0, 0.0)</c> whenever <c>this.topLeft</c> is <c>null</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. No <c>Point</c> is constructed; Java simply inserts the literal characters <c>"null"</c> into the resulting <c>String</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>The <c>@Override</c> annotation tells the JVM to skip any field whose current value on the heap is <c>null</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>@Override</c> is a compile-time check on the method signature and does not alter how <c>null</c> fields are handled.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Calling <c>toString()</c> on a <c>null</c> reference always returns an empty string <c>""</c> in Java without throwing an error.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Explicitly calling <c>this.topLeft.toString()</c> when <c>topLeft</c> is <c>null</c> would throw a <c>NullPointerException</c>.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-6-8-object-methods-match" label="checkpoint-6-8-object-methods-match">
+        <title>Object Method Concepts</title>
+        <statement>
+          <p>
+            Match each concept to its role in <c>equals</c> and <c>toString</c>.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise><c>Object</c></premise>
+            <response>Universal parent class of all Java classes</response>
+          </match>
+          <match>
+            <premise><c>@Override</c></premise>
+            <response>Annotation asking the compiler to verify a matching parent signature</response>
+          </match>
+          <match>
+            <premise><c>Double.compare(a, b) == 0</c></premise>
+            <response>Standard way to compare floating-point fields in <c>equals</c></response>
+          </match>
+          <match>
+            <premise>Deep <c>toString</c></premise>
+            <response>Incorporating composed objects' string representations via concatenation</response>
+          </match>
+        </cardsort>
+      </exercise>
+    </reading-questions>
   </subsection>
 </section>

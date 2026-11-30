@@ -881,7 +881,10 @@ eBookConfig.enable_chatcodes =  false;
 <div class="toc-title-box"><a href="sec-6-8-tostring-equals.html" class="internal"><span class="codenumber">6.8</span> <span class="title">Printing and Comparing Objects: toString and equals</span></a></div>
 <ul id="ptx-toc-group-sec-6-8-tostring-equals" class="structural toc-item-list">
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-6-8-tostring-equals.html#subsec-6-8-1-object-comparison" class="internal"><span class="codenumber">6.8.1</span> <span class="title">Object Comparison</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-6-8-tostring-equals.html#subsec-6-8-2-overriding-tostring" class="internal"><span class="codenumber">6.8.2</span> <span class="title">Overriding <code class="code-inline tex2jax_ignore">toString</code></span></a></div></li>
+<li class="toc-item toc-subsection">
+<div class="toc-title-box"><a href="sec-6-8-tostring-equals.html#subsec-6-8-2-overriding-tostring" class="internal"><span class="codenumber">6.8.2</span> <span class="title">Overriding <code class="code-inline tex2jax_ignore">toString</code></span></a></div>
+<ul id="ptx-toc-group-subsec-6-8-2-overriding-tostring" class="structural toc-item-list"><li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="sec-6-8-tostring-equals.html#checkpoint-6-8" class="internal"><span class="codenumber">6.8.2</span> <span class="title">Checkpoint</span></a></div></li></ul>
+</li>
 </ul>
 </li>
 <li class="toc-item toc-section">
@@ -1682,7 +1685,7 @@ public Point(Point toCopy) {
 <div class="para">Let’s go over two aspects of the copy constructor that often feel confusing at first:</div>
 <ul class="disc" id="subsubsec-6-7-5-1-copy-fundamentals-7-1">
 <li id="subsubsec-6-7-5-1-copy-fundamentals-7-1-1">
-<div class="para" id="p-derived-subsubsec-6-7-5-1-copy-fundamentals-7-1-1">Just as with other constructors, you do not use the new keyword within the constructor. The new keyword has already been used, somewhere else. The object’s memory has already been allocated. The only thing the constructor is responsible for is putting it in an initial meaningful state. When writing a copy constructor, that state is to create a copy of the parameter object.</div>
+<div class="para" id="p-derived-subsubsec-6-7-5-1-copy-fundamentals-7-1-1">Just as with other constructors, you do not use the new keyword within the constructor. The new keyword has already been used, somewhere else. The object’s memory has already been allocated. The only thing the constructor is responsible for is putting the newly created object in an initial meaningful state. When writing a copy constructor, that state is the same as the parameter object.</div>
 <div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsubsec-6-7-5-1-copy-fundamentals-7-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
 <li id="subsubsec-6-7-5-1-copy-fundamentals-7-1-2">
