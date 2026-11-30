@@ -11,7 +11,7 @@
     </p>
 
     <p>
-      Classes, however, are <em>stateful</em>. An object's methods interact with private 
+      Classes, however, are stateful. An object's methods interact with private 
       fields residing in the heap, and a method's behavior depends directly on what happened 
       to that object earlier in execution. When we test an object, we are not just testing a 
       single mathematical calculation<mdash/>we are testing state transitions and verifying 
@@ -37,20 +37,20 @@
     <ol>
       <li>
         <p>
-          <strong>Arrange (Set up the initial state):</strong> Create the necessary objects 
+          Arrange (Set up the initial state): Create the necessary objects 
           on the heap and configure them into a known, predictable starting state. This often 
           involves calling a constructor and perhaps an initial setup method.
         </p>
       </li>
       <li>
         <p>
-          <strong>Act (Execute the behavior under test):</strong> Invoke the specific mutator 
+          Act (Execute the behavior under test): Invoke the specific mutator 
           or state-changing method you wish to verify (such as <c>point.translate(10.0, 5.0);</c>).
         </p>
       </li>
       <li>
         <p>
-          <strong>Assert (Verify the outcome):</strong> Inspect the object's resulting state 
+          Assert (Verify the outcome): Inspect the object's resulting state 
           by calling accessor methods, <c>equals()</c>, or <c>toString()</c>. Compare the 
           actual results against your expected values using assertions. Verify both that the 
           requested change occurred and that other fields were not accidentally corrupted.
@@ -61,12 +61,15 @@
     <figure xml:id="fig-arrange-act-assert">
       <caption>The Arrange<ndash/>Act<ndash/>Assert pattern for stateful unit testing.</caption>
       <image source="figures/figure_6_21.png" width="95%">
+        <shortdescription>Three-step flow diagram of Arrange (object setup), Act (mutator call), and Assert (state and invariant checks).</shortdescription>
         <description>
-          A diagram showing the three sequential phases of the Arrange-Act-Assert pattern 
-          connected by downward arrows. Box 1: ARRANGE in blue, showing object construction 
-          on the heap. Box 2: ACT in amber, showing invocation of the mutator method under test. 
-          Box 3: ASSERT in green, showing state verification and invariant checks using Java 
-          assert statements.
+          <p>
+            A diagram showing the three sequential phases of the Arrange-Act-Assert pattern 
+            connected by downward arrows. Box 1: ARRANGE in blue, showing object construction 
+            on the heap. Box 2: ACT in amber, showing invocation of the mutator method under test. 
+            Box 3: ASSERT in green, showing state verification and invariant checks using Java 
+            assert statements.
+          </p>
         </description>
       </image>
     </figure>
@@ -76,7 +79,7 @@
     <title>Writing a Stateful Unit Test Driver</title>
 
     <p>
-      Until we introduce automated testing frameworks like JUnit in a later course, we can 
+      Until we introduce automated testing frameworks like JUnit, we can 
       apply the Arrange<ndash/>Act<ndash/>Assert pattern inside a standalone driver class 
       using <c>assert</c> statements. While a comprehensive test suite would verify every 
       constructor, mutator, and accessor, we will focus here on <c>Rectangle.moveTo</c> to 
@@ -94,7 +97,7 @@
 /**
  * A unit test demonstrating the Arrange–Act–Assert pattern
  * and invariant verification on a stateful Rectangle object.
- * 
+ *
  * Run with assertions enabled:
  * java -ea RectangleTester
  */
@@ -148,24 +151,137 @@ All assertions passed! Rectangle successfully moved: Rectangle[topLeft=(15.0, 25
     <ol>
       <li>
         <p>
-          <strong>Testing the target behavior:</strong> We verify that <c>rect.getTopLeft()</c> 
+          Testing the target behavior: We verify that <c>rect.getTopLeft()</c> 
           now equals <m>(15.0, 25.0)</m>.
         </p>
       </li>
       <li>
         <p>
-          <strong>Testing for unintended side effects:</strong> Moving a rectangle across the 
+          Testing for unintended side effects: Moving a rectangle across the 
           screen should never stretch or shrink it. We verify that <c>width</c> remains <c>10.0</c> 
           and <c>height</c> remains <c>20.0</c>.
         </p>
       </li>
       <li>
         <p>
-          <strong>Testing class invariants:</strong> Even after a state transition, our class 
+          Testing class invariants: Even after a state transition, our class 
           rules must hold: <c>rect</c> must never have a null position, and its dimensions 
           must remain strictly positive.
         </p>
       </li>
     </ol>
+
+    <reading-questions xml:id="checkpoint-6-10">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-6-10-stateful-testing" label="checkpoint-6-10-stateful-testing">
+        <title>Testing Stateful Objects</title>
+        <statement>
+          <p>
+            How does unit testing a stateful class like <c>Rectangle</c> differ from unit testing a stateless <c>static</c> math method?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>A stateful test must verify state transitions across mutations, confirm unrelated fields stay unchanged, and check class invariants.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Object methods depend on and modify heap state, so tests verify the target change, absence of side effects, and preserved invariants.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>A stateful test checks only a single return value from <c>main</c> without ever calling constructors or mutator methods.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. You must construct objects on the heap and call mutators to observe how an object's state changes.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>A stateful test avoids using <c>assert</c> statements because <c>private</c> fields on the heap cannot be inspected via accessors.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. In the Assert phase, tests call accessors, <c>equals()</c>, or <c>toString()</c> inside <c>assert</c> statements.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>A stateful test runs every mutator method inside the Static segment before any object is allocated on the heap.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Mutators are instance methods that must be invoked on an object allocated during the Arrange phase.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-6-10-side-effects" label="checkpoint-6-10-side-effects">
+        <title>Checking for Unintended Side Effects</title>
+        <statement>
+          <p>
+            In <c>RectangleTester</c>, why do we assert <c>rect.getWidth() == 10.0</c> and <c>rect.getHeight() == 20.0</c> after calling <c>rect.moveTo(15.0, 25.0)</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>To verify that <c>moveTo</c> did not cause unintended side effects by modifying fields that were supposed to stay unchanged.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Moving a rectangle should update only its <c>topLeft</c> anchor, leaving <c>width</c> and <c>height</c> untouched.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>To force the <c>Rectangle</c> constructor to run a second time so that <c>topLeft</c> is reinitialized at <c>(15.0, 25.0)</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Accessors like <c>getWidth()</c> and <c>getHeight()</c> only read fields and never invoke a constructor.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>To convert <c>width</c> and <c>height</c> from <c>private</c> instance fields into <c>public static final</c> constants on the heap.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Assertions check runtime values and cannot change field declarations or visibility.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>To ensure the garbage collector deletes the old <c>Point</c> object before <c>System.out.println</c> prints the rectangle.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Garbage collection runs automatically in the background and is unrelated to checking <c>width</c> and <c>height</c>.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-6-10-aaa-match" label="checkpoint-6-10-aaa-match">
+        <title>Arrange–Act–Assert Phases</title>
+        <statement>
+          <p>
+            Match each phase of the Arrange<ndash/>Act<ndash/>Assert pattern to its role in <c>RectangleTester</c>.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise>Arrange</premise>
+            <response>Constructing <c>rect</c> at <c>(3.0, 4.0)</c> with size <c>10.0 x 20.0</c></response>
+          </match>
+          <match>
+            <premise>Act</premise>
+            <response>Calling <c>rect.moveTo(15.0, 25.0);</c></response>
+          </match>
+          <match>
+            <premise>Assert</premise>
+            <response>Checking <c>getTopLeft()</c>, unchanged dimensions, and class invariants</response>
+          </match>
+        </cardsort>
+      </exercise>
+    </reading-questions>
   </subsection>
 </section>
