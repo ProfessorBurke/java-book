@@ -94,6 +94,7 @@ public class Point {
           <c>Point</c> is a type that can be used in other classes.
         </p>
       </li>
+
       <li>
         <p>
           There are variable declarations at the top of the class that begin with a new 
@@ -110,6 +111,13 @@ public class Point {
           method in another class), and it gives initial values to all of the object's fields.
         </p>
       </li>
+	  	  <li>
+	  <p>
+	  There is no <c>static</c> keyword. Every method is defined as <c>public</c> followed by
+	  return type (except for the constructor). Most methods in a data type class will not be
+	  defined with the <c>static</c> keyword.
+	  </p>
+	  </li>
       <li>
         <p>
           Inside each method, references to the fields are prepended with a new keyword: 

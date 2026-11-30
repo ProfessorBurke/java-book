@@ -43,7 +43,7 @@
       <tabular halign="left" top="medium" bottom="medium" left="medium" right="medium">
         <col width="100%"/>
         <row bottom="medium">
-          <cell halign="center"><strong>ElectricVehicle</strong></cell>
+          <cell halign="center">ElectricVehicle</cell>
         </row>
         <row bottom="medium">
           <cell>
@@ -78,7 +78,7 @@
     <ul>
       <li>
         <p>
-          <strong>Visibility:</strong> A dash (<c>-</c>) before a class member (field or method) 
+          Visibility: A dash (<c>-</c>) before a class member (field or method) 
           indicates <c>private</c> visibility. A plus sign (<c>+</c>) indicates <c>public</c> 
           visibility.
         </p>
@@ -237,7 +237,7 @@ public class ElectricVehicle {
     </p>
 
     <p>
-      These rules are called <em>class invariants</em>. A class invariant is a condition or 
+      These rules are called class invariants. A class invariant is a condition or 
       rule that must always remain true for every valid instance of a class throughout its 
       lifetime<mdash/>from the moment the constructor finishes executing until the object is 
       destroyed.
@@ -332,7 +332,7 @@ public class ElectricVehicle {
       An object's fields are the data the object needs to maintain to fulfill its responsibilities. 
       An object can have as many fields as it needs, of any data type, including other objects. 
       The values in the fields comprise the object's state. Another kind of UML diagram is an 
-      <em>object diagram</em>, which shows the values in the fields of a specific instance at a 
+      object diagram, which shows the values in the fields of a specific instance at a 
       specific point during program execution.
     </p>
 
@@ -380,7 +380,7 @@ public class ElectricVehicleDemo {
 
     <p>
       In <xref ref="listing-ev-demo"/>, the <c>commuter</c> and <c>cruiser</c> objects are 
-      created on lines 9 and 10. On these lines, space is allocated for the objects on the heap 
+      created on lines 8 and 9. On these lines, space is allocated for the objects on the heap 
       and their constructors are invoked. Note again that a constructor does not have a return 
       type, and it has the exact same name as the class. When we create an object, we write:
     </p>
@@ -404,7 +404,7 @@ variable = new Class(arguments);
     </p>
 
     <p>
-      After lines 9 and 10 have executed, the object diagrams for <c>commuter</c> and <c>cruiser</c> 
+      After lines 8 and 9 have executed, the object diagrams for <c>commuter</c> and <c>cruiser</c> 
       show their initial state:
     </p>
 
@@ -412,7 +412,7 @@ variable = new Class(arguments);
       <tabular halign="left" top="medium" bottom="medium" left="medium" right="medium">
         <col width="100%"/>
         <row bottom="medium">
-          <cell halign="center"><strong><u>commuter:ElectricVehicle</u></strong></cell>
+          <cell halign="center"><u>commuter:ElectricVehicle</u></cell>
         </row>
         <row>
           <cell>
@@ -428,7 +428,7 @@ variable = new Class(arguments);
       <tabular halign="left" top="medium" bottom="medium" left="medium" right="medium">
         <col width="100%"/>
         <row bottom="medium">
-          <cell halign="center"><strong><u>cruiser:ElectricVehicle</u></strong></cell>
+          <cell halign="center"><u>cruiser:ElectricVehicle</u></cell>
         </row>
         <row>
           <cell>
@@ -453,8 +453,8 @@ variable = new Class(arguments);
     </p>
 
     <p>
-      On line 20, the <c>drive</c> method is invoked on the <c>commuter</c> vehicle with an 
-      argument of 100.0, and on line 21, the <c>drive</c> method is invoked on the <c>cruiser</c> 
+      On line 19, the <c>drive</c> method is invoked on the <c>commuter</c> vehicle with an 
+      argument of 100.0, and on line 20, the <c>drive</c> method is invoked on the <c>cruiser</c> 
       object with an argument of 280.0. After these lines of code execute, the objects' states 
       have changed, as shown in these updated object diagrams:
     </p>
@@ -463,7 +463,7 @@ variable = new Class(arguments);
       <tabular halign="left" top="medium" bottom="medium" left="medium" right="medium">
         <col width="100%"/>
         <row bottom="medium">
-          <cell halign="center"><strong><u>commuter:ElectricVehicle</u></strong></cell>
+          <cell halign="center"><u>commuter:ElectricVehicle</u></cell>
         </row>
         <row>
           <cell>
@@ -479,7 +479,7 @@ variable = new Class(arguments);
       <tabular halign="left" top="medium" bottom="medium" left="medium" right="medium">
         <col width="100%"/>
         <row bottom="medium">
-          <cell halign="center"><strong><u>cruiser:ElectricVehicle</u></strong></cell>
+          <cell halign="center"><u>cruiser:ElectricVehicle</u></cell>
         </row>
         <row>
           <cell>
@@ -497,9 +497,9 @@ variable = new Class(arguments);
       The <c>drive</c> method changes internal state by modifying both the <c>odometerMiles</c> 
       and <c>currentChargeKwh</c> fields. As a program executes and mutator messages are sent to 
       objects, their internal state updates dynamically. Their actions in response to method 
-      invocations will be meaningful relative to their current state. For example, before line 21 
+      invocations will be meaningful relative to their current state. For example, before line 20 
       executes, the <c>cruiser</c> object has a <c>currentChargeKwh</c> of 77.4. If we invoked 
-      <c>needsCharging</c> on it, it would return <c>false</c>. After line 21, the <c>currentChargeKwh</c> 
+      <c>needsCharging</c> on it, it would return <c>false</c>. After line 20, the <c>currentChargeKwh</c> 
       value drops to 5.605, and <c>needsCharging</c> would return <c>true</c> if invoked.
     </p>
 
@@ -507,14 +507,172 @@ variable = new Class(arguments);
       You can also observe the internal state of your objects as a program is running by placing 
       a breakpoint in the code and running it in your IDE debugger. <xref ref="fig-ev-variables-debugger"/> 
       is a snapshot of the <c>commuter</c> and <c>cruiser</c> objects in the Variables pane in 
-      Eclipse after line 21 has executed. The values are identical to those shown in the object diagrams.
+      Eclipse after line 20 has executed. The values are identical to those shown in the object diagrams.
     </p>
 
     <figure xml:id="fig-ev-variables-debugger">
-      <caption><c>commuter</c> and <c>cruiser</c> after line 21 has executed.</caption>
-      <image source="figures/figure_6_3.png" width="90%">
-        <description suppress="yes"/>
-      </image>
+      <caption><c>commuter</c> and <c>cruiser</c> after line 20 has executed.</caption>
+      <image source="figures/figure_6_3.png" width="90%" decorative="yes"/>
     </figure>
+
+    <reading-questions xml:id="checkpoint-6-4">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-6-4-class-diagram" label="checkpoint-6-4-class-diagram">
+        <title>Reading a UML Class Diagram</title>
+        <statement>
+          <p>
+            In a UML class diagram, what does a minus sign (<c>-</c>) before a member indicate, and how is a method's return type shown?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>A minus sign indicates <c>private</c> visibility, and the return type appears after a colon at the end of the method signature.</p>
+            </statement>
+            <feedback>
+              <p>Correct! UML uses <c>-</c> for <c>private</c>, <c>+</c> for <c>public</c>, and places the return type after a colon at the end.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>A minus sign indicates <c>public</c> visibility, and the return type appears before the method name just as in Java code.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. A plus sign (<c>+</c>) indicates <c>public</c> visibility, and UML places types after colons rather than before names.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>A minus sign indicates a <c>static</c> member, and the return type is omitted unless the method returns a <c>String</c> value.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. The minus sign indicates <c>private</c> visibility, and methods show their return type after a colon (even <c>void</c>).</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>A minus sign indicates a constructor, and the return type appears inside parentheses alongside the method's parameters.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Constructors have no return type and are marked with <c>+</c> when <c>public</c>; parentheses hold only parameters.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-6-4-class-invariant" label="checkpoint-6-4-class-invariant">
+        <title>Protecting Class Invariants</title>
+        <statement>
+          <p>
+            Why does <c>ElectricVehicle</c> declare <c>currentChargeKwh</c> as <c>private</c> rather than <c>public</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>Making it <c>private</c> ensures only <c>drive</c> and <c>charge</c> can modify it, preserving the invariant that charge stays between <c>0</c> and <c>batteryCapacityKwh</c>.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Encapsulating the field lets <c>drive</c> and <c>charge</c> enforce valid bounds so the object never enters an inconsistent state.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Making it <c>private</c> allows <c>main</c> in <c>ElectricVehicleDemo</c> to assign any positive or negative value directly without calling <c>charge</c>.</p>
+            </statement>
+            <feedback>
+              <p>Not quite—that describes <c>public</c> access, which would let outside code break the class invariant.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Making it <c>private</c> automatically turns <c>currentChargeKwh</c> into a constant so that driving the vehicle never reduces the battery.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. The <c>private</c> modifier restricts visibility to the class; <c>drive</c> and <c>charge</c> still update <c>currentChargeKwh</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Making it <c>private</c> is required by Java syntax because constructors cannot initialize any <c>double</c> field that is declared <c>public</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Java allows constructors to initialize <c>public</c> fields, but we make fields <c>private</c> for information hiding and data integrity.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-6-4-instance-methods" label="checkpoint-6-4-instance-methods">
+        <title>Parameters in Instance Methods</title>
+        <statement>
+          <p>
+            Why do accessor methods such as <c>getEstimatedRange()</c> and <c>needsCharging()</c> take no parameters in <c>ElectricVehicle</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>They are instance methods that already have direct access to the fields of the object on which they are invoked.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Because an instance method runs on a specific object, it can read <c>currentChargeKwh</c> and <c>milesPerKwh</c> directly.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>They are <c>static</c> methods that read global variables rather than accessing any fields stored inside an object.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Neither method is <c>static</c>; both are instance methods that operate on an <c>ElectricVehicle</c> object's fields.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Accessor methods in Java are never allowed to have parameters, even when computing values from external inputs.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Accessors can take parameters when needed, though they often take none because they query the object's own state.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>They automatically call the <c>ElectricVehicle</c> constructor each time to reset all fields before returning a result.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Accessors inspect the object's current fields without calling a constructor or changing state.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-6-4-diagram-match" label="checkpoint-6-4-diagram-match">
+        <title>Class Design Concepts</title>
+        <statement>
+          <p>
+            Match each class design concept to its role.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise>Class diagram</premise>
+            <response>Shows a class's name, fields, visibility, and method signatures</response>
+          </match>
+          <match>
+            <premise>Object diagram</premise>
+            <response>Shows the specific field values of an instance at one moment</response>
+          </match>
+          <match>
+            <premise>Class invariant</premise>
+            <response>A rule that must always hold for every valid instance of a class</response>
+          </match>
+          <match>
+            <premise>Constructor</premise>
+            <response>Puts a newly created object into a stable, meaningful initial state</response>
+          </match>
+        </cardsort>
+      </exercise>
+    </reading-questions>
   </subsection>
 </section>
