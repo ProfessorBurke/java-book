@@ -773,7 +773,10 @@ eBookConfig.enable_chatcodes =  false;
 <div class="toc-title-box"><a href="ch-objects-classes.html" class="internal"><span class="codenumber">6</span> <span class="title">Objects and Classes</span></a></div>
 <ul class="structural toc-item-list contains-active" id="ptx-toc-group-ch-objects-classes">
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="sec-6-1-overview.html" class="internal"><span class="codenumber">6.1</span> <span class="title">Chapter Overview</span></a></div></li>
-<li class="toc-item toc-section active"><div class="toc-title-box"><a href="sec-6-2-oop-intro.html" class="internal"><span class="codenumber">6.2</span> <span class="title">What is Object-Oriented Programming?</span></a></div></li>
+<li class="toc-item toc-section contains-active">
+<div class="toc-title-box"><a href="sec-6-2-oop-intro.html" class="internal"><span class="codenumber">6.2</span> <span class="title">What is Object-Oriented Programming?</span></a></div>
+<ul class="structural toc-item-list active" id="ptx-toc-group-sec-6-2-oop-intro"><li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="sec-6-2-oop-intro.html#checkpoint-6-2" class="internal"><span class="codenumber">6.2</span> <span class="title">Checkpoint</span></a></div></li></ul>
+</li>
 <li class="toc-item toc-section">
 <div class="toc-title-box"><a href="sec-6-3-structure.html" class="internal"><span class="codenumber">6.3</span> <span class="title">Structure of an Object-Oriented Solution</span></a></div>
 <ul id="ptx-toc-group-sec-6-3-structure" class="structural toc-item-list">
@@ -1136,11 +1139,11 @@ eBookConfig.enable_chatcodes =  false;
 <h1 class="heading hide-type">
 <span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">What is Object-Oriented Programming?</span>
 </h1>
-<div class="para" id="sec-6-2-oop-intro-2">Programming languages fall into different approaches—or <em class="emphasis">paradigms</em>—for solving computational problems, including procedural (such as C and Pascal), functional (Haskell, Clojure), object-oriented (Java, C#), and multi-paradigm (C++, Python). Each paradigm offers its own methodology for organizing software.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-6-2-oop-intro-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-6-2-oop-intro-2">Programming languages fall into different approaches—or paradigms—for solving computational problems, including procedural (such as C and Pascal), functional (Haskell, Clojure), object-oriented (Java, C#), and multi-paradigm (C++, Python). Each paradigm offers its own methodology for organizing software.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-6-2-oop-intro-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="sec-6-2-oop-intro-3">In Chapter 5, we solved problems using a procedural (functional decomposition) approach. In procedural programming, data and behavior are kept separate: data is stored in local variables inside <code class="code-inline tex2jax_ignore">main</code>, and we pass those values back and forth as arguments to <code class="code-inline tex2jax_ignore">static</code> helper methods. You will still use procedural decomposition in object-oriented programming, but on a smaller scale—when writing the code inside individual methods.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-6-2-oop-intro-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="sec-6-2-oop-intro-4">On a larger scale, object-oriented programming decomposes a system into objects that collaborate to solve a problem. Rather than separating data from the methods that process it, an object bundles its own data (called its <em class="emphasis">state</em>) together with the operations it can perform (called its <em class="emphasis">behavior</em>).<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-6-2-oop-intro-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-6-2-oop-intro-4">On a larger scale, object-oriented programming decomposes a system into objects that collaborate to solve a problem. Rather than separating data from the methods that process it, an object bundles its own data (called its state) together with the operations it can perform (called its behavior).<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-6-2-oop-intro-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="sec-6-2-oop-intro-5">Much of the software you use every day is composed of objects, behind the scenes. For example, when you interact with a graphical application or mobile app, each visual control on the screen—such as a button, a text box, or a slider—is represented internally as an object. Each object is responsible for maintaining its own state and carrying out its own behavior. A button object knows what text or icon it displays and how to respond when clicked; a text box object knows what characters have been typed into it and can provide that text to other parts of the program on request.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-6-2-oop-intro-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1162,7 +1165,102 @@ eBookConfig.enable_chatcodes =  false;
 </ul>
 <div class="para" id="sec-6-2-oop-intro-9">Object-oriented design offers additional advantages such as extensibility through inheritance mechanisms. We will explore inheritance, polymorphism, and dynamic binding in future chapters, but you will get a taste of the advantages in <a href="sec-6-8-tostring-equals.html" class="internal" title="Section 6.8: Printing and Comparing Objects: toString and equals">Section 6.8</a>. To begin building our own objects, we first need to learn how to write a class: the blueprint that defines what state and behavior an object will possess.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-6-2-oop-intro-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Section 6.2: What is Object-Oriented Programming?"><a tabindex="-1" href="#sec-6-2-oop-intro" title="Copy heading and permalink for Section 6.2: What is Object-Oriented Programming?" aria-label="Copy heading and permalink for Section 6.2: What is Object-Oriented Programming?">🔗</a></div>
+<section class="reading-questions" id="checkpoint-6-2">
+<h2 class="heading hide-type">
+<span class="type">Reading Questions</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Checkpoint</span>
+</h2>
+<article class="exercise exercise-like" id="checkpoint-6-2-procedural-vs-oop"><h3 class="heading">
+<span class="codenumber">1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Organizing Programs with Objects.</span>
+</h3>
+<div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
+<div class="exercise-statement">
+<div class="para" id="checkpoint-6-2-procedural-vs-oop-2-1">How does object-oriented programming differ from the procedural approach used in Chapter 5?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-6-2-procedural-vs-oop-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<ul data-component="multiplechoice" class="exercise-interactives" id="rs-checkpoint-6-2-procedural-vs-oop" data-multipleanswers="false" data-random="">
+<li data-component="answer" id="rs-checkpoint-6-2-procedural-vs-oop_opt_a" data-correct="">
+<div class="para" id="checkpoint-6-2-procedural-vs-oop-3-1-1-1">It bundles data and the methods that operate on that data together inside objects.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-6-2-procedural-vs-oop_opt_a">
+<div class="para" id="checkpoint-6-2-procedural-vs-oop-3-1-2-1">Correct! An object combines its own state (data) and behavior (operations) into a single unit rather than keeping them separate.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-6-2-procedural-vs-oop_opt_b">
+<div class="para" id="checkpoint-6-2-procedural-vs-oop-3-2-1-1">It eliminates all local variables and helper methods from every part of a program.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-6-2-procedural-vs-oop_opt_b">
+<div class="para" id="checkpoint-6-2-procedural-vs-oop-3-2-2-1">Not quite. You still use local variables and procedural decomposition inside individual methods.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-6-2-procedural-vs-oop_opt_c">
+<div class="para" id="checkpoint-6-2-procedural-vs-oop-3-3-1-1">It stores all program data in global arrays rather than passing arguments to methods.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-6-2-procedural-vs-oop_opt_c">
+<div class="para" id="checkpoint-6-2-procedural-vs-oop-3-3-2-1">Incorrect. Object-oriented programming stores data inside individual objects rather than relying on global arrays.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-6-2-procedural-vs-oop_opt_d">
+<div class="para" id="checkpoint-6-2-procedural-vs-oop-3-4-1-1">It requires writing every program in a single main method without any decomposition.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-6-2-procedural-vs-oop_opt_d">
+<div class="para" id="checkpoint-6-2-procedural-vs-oop-3-4-2-1">Incorrect. Object-oriented programming decomposes a system into collaborating objects, each with its own methods.</div>
+</li>
+</ul>
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 6.2.1: Organizing Programs with Objects"><a tabindex="-1" href="#checkpoint-6-2-procedural-vs-oop" title="Copy heading and permalink for Reading Question 6.2.1: Organizing Programs with Objects" aria-label="Copy heading and permalink for Reading Question 6.2.1: Organizing Programs with Objects">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="checkpoint-6-2-encapsulation-vs-hiding"><h3 class="heading">
+<span class="codenumber">2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Encapsulation and Information Hiding.</span>
+</h3>
+<div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
+<div class="exercise-statement">
+<div class="para" id="checkpoint-6-2-encapsulation-vs-hiding-2-1">Which statement best distinguishes information hiding from encapsulation as presented in this section?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-6-2-encapsulation-vs-hiding-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<ul data-component="multiplechoice" class="exercise-interactives" id="rs-checkpoint-6-2-encapsulation-vs-hiding" data-multipleanswers="false" data-random="">
+<li data-component="answer" id="rs-checkpoint-6-2-encapsulation-vs-hiding_opt_a" data-correct="">
+<div class="para" id="checkpoint-6-2-encapsulation-vs-hiding-3-1-1-1">Information hiding restricts direct access to internal state, whereas encapsulation bundles state and behavior together.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-6-2-encapsulation-vs-hiding_opt_a">
+<div class="para" id="checkpoint-6-2-encapsulation-vs-hiding-3-1-2-1">Correct! Encapsulation groups data and operations into one unit, while information hiding conceals internal details behind well-defined methods.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-6-2-encapsulation-vs-hiding_opt_b">
+<div class="para" id="checkpoint-6-2-encapsulation-vs-hiding-3-2-1-1">Information hiding bundles state and behavior into one unit, whereas encapsulation restricts direct access to variables.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-6-2-encapsulation-vs-hiding_opt_b">
+<div class="para" id="checkpoint-6-2-encapsulation-vs-hiding-3-2-2-1">Look closely—those two definitions are swapped. Encapsulation is the bundling, and information hiding conceals internal details.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-6-2-encapsulation-vs-hiding_opt_c">
+<div class="para" id="checkpoint-6-2-encapsulation-vs-hiding-3-3-1-1">Information hiding removes all methods from a class, whereas encapsulation requires making every variable public.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-6-2-encapsulation-vs-hiding_opt_c">
+<div class="para" id="checkpoint-6-2-encapsulation-vs-hiding-3-3-2-1">Incorrect. Information hiding relies on well-defined methods for interaction and keeps internal variables private.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-6-2-encapsulation-vs-hiding_opt_d">
+<div class="para" id="checkpoint-6-2-encapsulation-vs-hiding-3-4-1-1">Information hiding applies only to procedural languages, whereas encapsulation applies only to object-oriented ones.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-6-2-encapsulation-vs-hiding_opt_d">
+<div class="para" id="checkpoint-6-2-encapsulation-vs-hiding-3-4-2-1">Incorrect. Both concepts apply to object-oriented design, though languages like Python and Java enforce information hiding differently.</div>
+</li>
+</ul>
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 6.2.2: Encapsulation and Information Hiding"><a tabindex="-1" href="#checkpoint-6-2-encapsulation-vs-hiding" title="Copy heading and permalink for Reading Question 6.2.2: Encapsulation and Information Hiding" aria-label="Copy heading and permalink for Reading Question 6.2.2: Encapsulation and Information Hiding">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="checkpoint-6-2-object-concepts"><h3 class="heading">
+<span class="codenumber">3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Core Object-Oriented Terms.</span>
+</h3>
+<div class="ptx-runestone-container"><div class="runestone cardsort_section"><ul data-component="dragndrop" data-question_label="" style="visibility: hidden;" id="rs-checkpoint-6-2-object-concepts">
+<span data-subcomponent="question">
+<div class="para" id="checkpoint-6-2-object-concepts-2-1">Match each object-oriented concept to its description.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-6-2-object-concepts-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></span><li data-subcomponent="draggable" id="rs-checkpoint-6-2-object-concepts_drag1" data-category="1">State</li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-6-2-object-concepts_drag1" data-category="1">The internal data values an object maintains</li>
+<li data-subcomponent="draggable" id="rs-checkpoint-6-2-object-concepts_drag2" data-category="2">Behavior</li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-6-2-object-concepts_drag2" data-category="2">The operations or methods an object can perform</li>
+<li data-subcomponent="draggable" id="rs-checkpoint-6-2-object-concepts_drag3" data-category="3">Encapsulation</li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-6-2-object-concepts_drag3" data-category="3">Bundling an object’s data and operations into a single unit</li>
+<li data-subcomponent="draggable" id="rs-checkpoint-6-2-object-concepts_drag4" data-category="4">Information hiding</li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-6-2-object-concepts_drag4" data-category="4">Concealing internal details so outside code uses well-defined methods</li>
+</ul></div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 6.2.3: Core Object-Oriented Terms"><a tabindex="-1" href="#checkpoint-6-2-object-concepts" title="Copy heading and permalink for Reading Question 6.2.3: Core Object-Oriented Terms" aria-label="Copy heading and permalink for Reading Question 6.2.3: Core Object-Oriented Terms">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Reading Questions 6.2: Checkpoint"><a tabindex="-1" href="#checkpoint-6-2" title="Copy heading and permalink for Reading Questions 6.2: Checkpoint" aria-label="Copy heading and permalink for Reading Questions 6.2: Checkpoint">🔗</a></div>
+</section><div class="autopermalink" aria-hidden="true" data-description="Section 6.2: What is Object-Oriented Programming?"><a tabindex="-1" href="#sec-6-2-oop-intro" title="Copy heading and permalink for Section 6.2: What is Object-Oriented Programming?" aria-label="Copy heading and permalink for Section 6.2: What is Object-Oriented Programming?">🔗</a></div>
 </section>
 </div>
 <div id="ptx-content-footer" class="ptx-content-footer">
