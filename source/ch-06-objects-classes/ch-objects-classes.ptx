@@ -20,8 +20,8 @@
       In this chapter, we take the next major step in software design. Rather than keeping 
       data in loose variables inside <c>main</c> and passing them back and forth to 
       static methods, we will combine data and the methods that operate on that data into 
-      a single unit called an <em>object</em>. By writing object definitions, called 
-      <em>classes</em>, you will create your own custom data types tailored to the 
+      a single unit called an object. By writing object definitions, called 
+      classes, you will create your own custom data types tailored to the 
       real-world concepts in your programs. You already know how to declare variables and 
       write methods<mdash/>now we will unite those skills to build self-contained, reusable 
       software components.

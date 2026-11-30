@@ -24,6 +24,14 @@
       the state (get model, get odometer, get range, get battery percentage, needs charging), 
       as well as behavior that changes the state (drive, charge).
     </p>
+	
+<insight xml:id="insight-state-and-behavior">
+  <title>State and Behavior: Turning on the Light</title>
+  <p>
+    If "state" and "behavior" still feel abstract, think of a light on a simple on-off switch. The light has two possible states: on (lit) and off (unlit). Its behavior is what you can do with it—you can access its state by looking at the light (<c>checkLight</c>), and you can change its state by flipping the switch (<c>flipSwitch</c>). Hopefully, that helps the lightbulb go off!
+  </p>
+</insight>
+
   </introduction>
 
 

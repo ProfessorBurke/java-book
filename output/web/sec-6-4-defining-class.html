@@ -1151,7 +1151,15 @@ eBookConfig.enable_chatcodes =  false;
 <div class="para" id="sec-6-4-defining-class-2-2">Suppose we are tasked with creating a dashboard to track the status of an electric vehicle (EV). The EV specifications include its model, battery capacity, and its efficiency—the distance it can travel per kilowatt-hour. It also has state information: a current charge and an odometer. The EV can be driven, it can be charged, and it can answer questions based on its specifications and current state, such as its model, odometer reading, estimated range, battery percentage, and whether it needs charging.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-6-4-defining-class-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="sec-6-4-defining-class-2-3">An EV is an excellent candidate for a class. It consists of state (model, battery capacity, efficiency, current charge, current odometer reading), behavior that accesses the state (get model, get odometer, get range, get battery percentage, needs charging), as well as behavior that changes the state (drive, charge).<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-6-4-defining-class-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div></section>
+</div>
+<details id="insight-what-is-state" class="insight remark-like born-hidden-knowl"><summary class="knowl__link"><h2 class="heading">
+<span class="type">Insight</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Is the idea of "state" confusing you?</span>
+</h2></summary>
+<article class="insight remark-like knowl__content">
+<div class="para" id="insight-what-is-state-2">If the idea of "state" isn’t making complete sense, think of a light on a simple on-off switch. The light has two states: on (lit) and off (unlit). You can access the state by looking at the light (checkLight), and you can change the state by flipping the switch (flipSwitch). Hopefully, that helps the lightbulb go off on "state"!<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#insight-what-is-state-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description='Insight 6.1: Is the idea of "state" confusing you?'><a tabindex="-1" href="#insight-what-is-state" title='Copy heading and permalink for Insight 6.1: Is the idea of "state" confusing you?' aria-label='Copy heading and permalink for Insight 6.1: Is the idea of "state" confusing you?'>🔗</a></div>
+</article></details></section>
 <section class="subsection" id="subsec-6-4-1-class-diagrams">
 <h2 class="heading hide-type">
 <span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.4.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Class Diagrams</span>
