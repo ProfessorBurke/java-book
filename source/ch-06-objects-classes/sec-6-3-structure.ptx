@@ -89,7 +89,7 @@ public class Point {
     <ul>
       <li>
         <p>
-          <strong>There is no <c>main</c> method!</strong> If you run this class as a 
+          There is no <c>main</c> method! If you run this class as a 
           Java program, a <c>.class</c> file will be created but nothing else will happen. 
           <c>Point</c> is a type that can be used in other classes.
         </p>
@@ -97,7 +97,7 @@ public class Point {
       <li>
         <p>
           There are variable declarations at the top of the class that begin with a new 
-          keyword: <c>private</c>. These are the <em>fields</em> of a <c>Point</c> object. 
+          keyword: <c>private</c>. These are the fields of a <c>Point</c> object. 
           The <c>private</c> keyword limits the visibility of the fields to the methods 
           within the class.
         </p>
@@ -105,7 +105,7 @@ public class Point {
       <li>
         <p>
           There is a method with the same name as the class and no return type (<c>Point</c>). 
-          This is a special type of method called a <em>constructor</em>. It is called when 
+          This is a special type of method called a constructor. It is called when 
           an object of class <c>Point</c> is created with the <c>new</c> keyword (from a 
           method in another class), and it gives initial values to all of the object's fields.
         </p>
@@ -115,7 +115,7 @@ public class Point {
           Inside each method, references to the fields are prepended with a new keyword: 
           <c>this</c>. The <c>this</c> keyword refers to the object on which the method was 
           invoked. When a parameter variable has the exact same name as a field (as in our 
-          constructor), the parameter <em>shadows</em> (hides) the field. Prepending the 
+          constructor), the parameter shadows (hides) the field. Prepending the 
           field with <c>this.</c> (<q>this dot</q>) tells Java to assign the parameter 
           <c>x</c> to the field <c>x</c> belonging to this specific object.
         </p>
@@ -139,7 +139,7 @@ public class Point {
 
     <listing xml:id="listing-point-demo">
       <caption>Class with a <c>main</c> method that uses <c>Point</c></caption>
-      <program interactive="activecode" language="java">
+      <program interactive="activecode" language="java" line-numbers="yes">
         <code>
 public class PointDemo {
     
@@ -255,14 +255,17 @@ New distance to origin: 10.0
     <figure xml:id="fig-point-demo-initial">
       <caption>The stack and heap after line 6 in <c>PointDemo.main</c> executes.</caption>
       <image source="figures/figure_6_1.png" width="95%">
+        <shortdescription>Stack and heap diagram showing p1 and p2 referencing two Point objects on the heap.</shortdescription>
         <description>
-          A memory diagram showing the call stack on the left and the heap on the right. 
-          On the call stack, the main method frame contains two reference variables: p1 holding 
-          address 0x100, and p2 holding address 0x200. On the heap, two separate Point objects 
-          are allocated. The first object at address 0x100 contains field x equal to 3.0 and field 
-          y equal to 4.0, with an arrow pointing from p1 to address 0x100. The second object at 
-          address 0x200 contains field x equal to 5.0 and field y equal to 12.0, with an arrow 
-          pointing from p2 to address 0x200.
+          <p>
+            A memory diagram showing the call stack on the left and the heap on the right. 
+            On the call stack, the main method frame contains two reference variables: p1 holding 
+            address 0x100, and p2 holding address 0x200. On the heap, two separate Point objects 
+            are allocated. The first object at address 0x100 contains field x equal to 3.0 and field 
+            y equal to 4.0, with an arrow pointing from p1 to address 0x100. The second object at 
+            address 0x200 contains field x equal to 5.0 and field y equal to 12.0, with an arrow 
+            pointing from p2 to address 0x200.
+          </p>
         </description>
       </image>
     </figure>
@@ -275,7 +278,7 @@ New distance to origin: 10.0
 
     <p>
       Execution now reaches line 9 of <c>main</c>, and the program begins to invoke methods 
-      on the two objects. On lines 9<ndash/>14, accessor methods are invoked. <em>Accessor methods</em> 
+      on the two objects. On lines 9<ndash/>14, accessor methods are invoked. Accessor methods 
       are value-returning methods that access the internal state of an object without changing 
       the object. They sometimes return the values stored in fields (like <c>getX</c> and 
       <c>getY</c>), and they sometimes use the values in fields to answer more complicated 
@@ -340,7 +343,7 @@ New distance to origin: 10.0
     </p>
 
     <p>
-      Methods that change an object's state are called <em>mutators</em>. The <c>Point</c> class 
+      Methods that change an object's state are called mutators. The <c>Point</c> class 
       has one mutator: <c>translate</c>. It takes two parameters: <c>dx</c> and <c>dy</c>. 
       These are the values by which we shift <c>this.x</c> and <c>this.y</c>. We invoke the 
       <c>translate</c> method once in <c>PointDemo</c>:
@@ -381,14 +384,177 @@ New distance to origin: 10.0
     <figure xml:id="fig-point-demo-translated">
       <caption>The stack and heap after line 17 in <c>PointDemo.main</c> executes.</caption>
       <image source="figures/figure_6_2.png" width="95%">
+        <shortdescription>Stack and heap diagram after p1 is translated to (6.0, 8.0), while p2 remains at (5.0, 12.0).</shortdescription>
         <description>
-          A memory diagram showing the call stack on the left and the heap on the right after 
-          p1 is translated. On the call stack, p1 still references address 0x100 and p2 still 
-          references address 0x200. On the heap, the Point object at 0x100 now contains updated 
-          fields x equal to 6.0 and y equal to 8.0. The second Point object at 0x200 remains 
-          unchanged with x equal to 5.0 and y equal to 12.0.
+          <p>
+            A memory diagram showing the call stack on the left and the heap on the right after 
+            p1 is translated. On the call stack, p1 still references address 0x100 and p2 still 
+            references address 0x200. On the heap, the Point object at 0x100 now contains updated 
+            fields x equal to 6.0 and y equal to 8.0. The second Point object at 0x200 remains 
+            unchanged with x equal to 5.0 and y equal to 12.0.
+          </p>
         </description>
       </image>
     </figure>
+
+    <reading-questions xml:id="checkpoint-6-3">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-6-3-constructor-role" label="checkpoint-6-3-constructor-role">
+        <title>Object Instantiation</title>
+        <statement>
+          <p>
+            What happens when <c>new Point(3.0, 4.0)</c> executes in <c>PointDemo</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>Java allocates a <c>Point</c> object on the heap, runs the <c>Point</c> constructor with <c>this</c> referencing it, and returns that reference.</p>
+            </statement>
+            <feedback>
+              <p>Correct! The <c>new</c> operator allocates heap memory for the object's fields, calls the constructor to initialize them, and yields a reference to the new object.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Java stores <c>3.0</c> and <c>4.0</c> directly in local variables inside <c>main</c> without allocating any memory on the heap.</p>
+            </statement>
+            <feedback>
+              <p>Not quite. The local variable <c>p1</c> in <c>main</c> holds only a reference; the object's <c>x</c> and <c>y</c> fields live on the heap.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Java calls <c>Point</c> as a <c>static</c> helper method, copies its return value, and discards the temporary parameter values.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. A constructor is not a <c>static</c> method, has no return type, and initializes a newly allocated object on the heap.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Java overwrites any existing <c>Point</c> object on the heap so that all <c>Point</c> variables share the same coordinates.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Each <c>new Point(...)</c> call allocates a separate object in its own region of the heap.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-6-3-this-keyword" label="checkpoint-6-3-this-keyword">
+        <title>Understanding <c>this</c> and Shadowing</title>
+        <statement>
+          <p>
+            Inside the <c>Point</c> constructor, why do we write <c>this.x = x;</c> instead of <c>x = x;</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>Because the parameter <c>x</c> shadows the field <c>x</c>, so <c>this.x</c> specifies the object's field on the left side.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Without <c>this.</c>, both sides of <c>x = x;</c> would refer to the parameter <c>x</c>, leaving the field uninitialized.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Because <c>this.x</c> creates a new local variable inside the constructor, whereas <c>x</c> refers to the class's <c>static</c> field.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>this.x</c> refers to the object's instance field on the heap, and <c>x</c> is the constructor's parameter.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Because Java requires every variable inside a constructor to start with <c>this.</c>, even when no parameter has that name.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Parameters and local variables inside a constructor do not use <c>this.</c>, and <c>this.</c> is only needed on fields when shadowed or for clarity.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Because <c>this.x</c> converts the <c>double</c> parameter into a <c>private</c> constant that cannot be modified by any mutator.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. The field <c>x</c> is not a constant; mutators such as <c>translate</c> modify <c>this.x</c> later.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-6-3-member-roles" label="checkpoint-6-3-member-roles">
+        <title>Class Members in <c>Point</c></title>
+        <statement>
+          <p>
+            Match each part of the <c>Point</c> class to its role.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise><c>private double x;</c></premise>
+            <response>Field storing an object's internal state</response>
+          </match>
+          <match>
+            <premise><c>public Point(double x, double y)</c></premise>
+            <response>Constructor initializing a new object's fields</response>
+          </match>
+          <match>
+            <premise><c>public double distanceFromOrigin()</c></premise>
+            <response>Accessor returning a computed value without changing state</response>
+          </match>
+          <match>
+            <premise><c>public void translate(double dx, double dy)</c></premise>
+            <response>Mutator updating the object's fields in the heap</response>
+          </match>
+        </cardsort>
+      </exercise>
+
+      <exercise xml:id="checkpoint-6-3-independent-objects" label="checkpoint-6-3-independent-objects">
+        <title>Multiple Objects in the Heap</title>
+        <statement>
+          <p>
+            After <c>p1.translate(3.0, 4.0);</c> executes on line 17 of <c>PointDemo</c>, what happens to <c>p2</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p><c>p2</c> is unchanged because <c>p1</c> and <c>p2</c> reference separate <c>Point</c> objects in the heap, and <c>this</c> refers only to <c>p1</c>.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Each object has its own <c>x</c> and <c>y</c> fields in the heap, so mutating <c>p1</c> leaves <c>p2</c> untouched.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>p2</c> also shifts by <c>(3.0, 4.0)</c> because all instances of the <c>Point</c> class share one copy of the <c>x</c> and <c>y</c> fields.</p>
+            </statement>
+            <feedback>
+              <p>Not quite. Instance fields are not shared across objects; <c>p1</c> and <c>p2</c> each have their own <c>x</c> and <c>y</c> in the heap.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>p2</c> becomes <c>null</c> because <c>translate</c> reallocates <c>p1</c> in the heap and invalidates any earlier <c>Point</c> references.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Calling <c>translate</c> updates <c>p1</c>'s fields in place without reallocating memory or affecting <c>p2</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>p2</c> updates its <c>x</c> and <c>y</c> fields only if <c>getX()</c> or <c>getY()</c> is called on <c>p2</c> immediately afterward.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>getX()</c> and <c>getY()</c> are accessors that only read fields, and <c>p2</c> is unaffected by calls on <c>p1</c>.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+    </reading-questions>
   </subsection>
 </section>
