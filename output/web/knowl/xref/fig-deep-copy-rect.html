@@ -18,7 +18,12 @@
 <meta name="robots" content="noindex, nofollow">
 </head>
 <body class="ignore-math">
-<figure class="figure figure-like"><div class="image-box" style="width: 95%; margin-left: 2.5%; margin-right: 2.5%;"><img src="external/figures/figure_6_20.png" class="contained" alt="A memory diagram illustrating a deep copy. On the stack, rect1 references 0x200 and rect2 references 0x300. In the heap, rect1 at 0x200 references original Point 0x100, while rect2 at 0x300 references an independent cloned Point object at address 0x400. Modifying one point has zero impact on the other."></div>
+<figure class="figure figure-like"><div class="image-box" style="width: 95%; margin-left: 2.5%; margin-right: 2.5%;">
+<img src="external/figures/figure_6_20.png" class="contained" alt="Deep copy diagram: rect1 and rect2 reference separate Point objects at 0x100 and 0x400 on the heap."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-deep-copy-rect-2-description" style="width: 84.21%; margin-left: 7.89%;">
+<div class="para" id="fig-deep-copy-rect-2-2-1">A memory diagram illustrating a deep copy. On the stack, rect1 references 0x200 and rect2 references 0x300. In the heap, rect1 at 0x200 references original Point 0x100, while rect2 at 0x300 references an independent cloned Point object at address 0x400. Modifying one point has zero impact on the other.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig-deep-copy-rect-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
 <figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.31<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A deep copy of <code class="code-inline tex2jax_ignore">Rectangle</code> with completely independent composed objects.<div class="autopermalink" aria-hidden="true" data-description="Figure 6.31"><a tabindex="-1" href="#fig-deep-copy-rect" title="Copy heading and permalink for Figure 6.31" aria-label="Copy heading and permalink for Figure 6.31">🔗</a></div></figcaption>
 </figure><span class="incontext"><a class="internal" href="sec-6-7-memory-model.html#fig-deep-copy-rect">In Context</a></span>
 </body>

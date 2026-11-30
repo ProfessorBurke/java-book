@@ -38,7 +38,7 @@
       <title>The Stack</title>
 
       <p>
-        Each time a method is called, an activation record (or <em>frame</em>) is pushed 
+        Each time a method is called, an activation record (or frame) is pushed 
         onto the call stack for that method. That frame contains all of the method's local 
         variables<mdash/>both parameters and variables declared within the method body.
       </p>
@@ -82,11 +82,14 @@
       <figure xml:id="fig-memory-two-refs">
         <caption>Two references to the same object on the heap.</caption>
         <image source="figures/figure_6_8.png" width="95%">
+          <shortdescription>Memory diagram showing p1 in main and parameterPoint in memoryExample both referencing the Point at 0x100.</shortdescription>
           <description>
-            A memory diagram showing Call Stack on the left and Heap on the right. On the stack, 
-            the frame for main contains p1 holding 0x100 and p2 holding 0x200. Pushed above it, 
-            the frame for memoryExample contains parameterPoint holding 0x100. Both p1 and 
-            parameterPoint have arrows pointing to the same Point object at 0x100 on the heap.
+            <p>
+              A memory diagram showing Call Stack on the left and Heap on the right. On the stack, 
+              the frame for main contains p1 holding 0x100 and p2 holding 0x200. Pushed above it, 
+              the frame for memoryExample contains parameterPoint holding 0x100. Both p1 and 
+              parameterPoint have arrows pointing to the same Point object at 0x100 on the heap.
+            </p>
           </description>
         </image>
       </figure>
@@ -101,10 +104,13 @@
       <figure xml:id="fig-memory-before-return">
         <caption>Memory layout just before the method returns.</caption>
         <image source="figures/figure_6_9.png" width="95%">
+          <shortdescription>Memory diagram before memoryExample returns, with localPoint pointing to a new Point at 0x300.</shortdescription>
           <description>
-            A memory diagram showing memoryExample just before returning. Inside memoryExample, 
-            x holds 3.0, y holds 4.0, and localPoint holds 0x300, pointing to a new Point object 
-            at address 0x300 on the heap.
+            <p>
+              A memory diagram showing memoryExample just before returning. Inside memoryExample, 
+              x holds 3.0, y holds 4.0, and localPoint holds 0x300, pointing to a new Point object 
+              at address 0x300 on the heap.
+            </p>
           </description>
         </image>
       </figure>
@@ -123,11 +129,14 @@
       <figure xml:id="fig-memory-after-return">
         <caption>Memory layout after method <c>memoryExample</c> returns.</caption>
         <image source="figures/figure_6_10.png" width="95%">
+          <shortdescription>Memory diagram after memoryExample pops, leaving the Point at 0x300 unreachable for garbage collection.</shortdescription>
           <description>
-            A memory diagram showing the call stack after memoryExample has popped. Only main 
-            remains on the stack. In the heap, Point objects at 0x100 and 0x200 are active, while 
-            the abandoned Point object at 0x300 is marked as unreachable with a red dashed border 
-            and red cross for garbage collection.
+            <p>
+              A memory diagram showing the call stack after memoryExample has popped. Only main 
+              remains on the stack. In the heap, Point objects at 0x100 and 0x200 are active, while 
+              the abandoned Point object at 0x300 is marked as unreachable with a red dashed border 
+              and red cross for garbage collection.
+            </p>
           </description>
         </image>
       </figure>
@@ -158,11 +167,14 @@
       <figure xml:id="fig-memory-ev-heap">
         <caption>An <c>ElectricVehicle</c> object on the heap with composed <c>String</c> reference.</caption>
         <image source="figures/figure_6_11.png" width="95%">
+          <shortdescription>Heap diagram of an ElectricVehicle at 0x400 with primitive double fields and model referencing a String at 0x500.</shortdescription>
           <description>
-            A memory diagram of an ElectricVehicle object at address 0x400 on the heap. Primitive 
-            fields batteryCapacityKwh, milesPerKwh, currentChargeKwh, and odometerMiles are stored 
-            directly inside the object. The model field holds address 0x500 and points to an 
-            independent String object containing 'Chevy Bolt EV' elsewhere on the heap.
+            <p>
+              A memory diagram of an ElectricVehicle object at address 0x400 on the heap. Primitive 
+              fields batteryCapacityKwh, milesPerKwh, currentChargeKwh, and odometerMiles are stored 
+              directly inside the object. The model field holds address 0x500 and points to an 
+              independent String object containing 'Chevy Bolt EV' elsewhere on the heap.
+            </p>
           </description>
         </image>
       </figure>
@@ -211,7 +223,7 @@
 
       <p>
         In physical RAM, every byte of memory has a unique numerical identifier called its 
-        <em>memory address</em>. You can think of RAM as an immense row of post office boxes 
+        memory address. You can think of RAM as an immense row of post office boxes 
         or lockers, numbered sequentially from zero up to the total capacity of your computer's 
         memory.
       </p>
@@ -257,13 +269,13 @@ Point p1 = new Point(3.0, 4.0);
       <title>The Meaning of <q>Dereferencing</q></title>
 
       <p>
-        In computer science, <em>dereferencing</em> means traveling to the memory address stored 
+        In computer science, dereferencing means traveling to the memory address stored 
         inside a reference variable to access the actual data located there. It is the formal 
         term for <q>following the arrow</q> from the stack to the heap.
       </p>
 
       <p>
-        In Java, dereferencing is completely <em>implicit</em> (automatic). Whenever you use 
+        In Java, dereferencing is completely implicit (automatic). Whenever you use 
         the dot operator on an object reference, Java performs two distinct operations in a 
         single step:
       </p>
@@ -271,13 +283,13 @@ Point p1 = new Point(3.0, 4.0);
       <ol>
         <li>
           <p>
-            <strong>It follows the address:</strong> It reads the memory address stored in 
+            It follows the address: It reads the memory address stored in 
             <c>p1</c> (<c>0x100</c>) and navigates to that location on the heap.
           </p>
         </li>
         <li>
           <p>
-            <strong>It selects the member:</strong> It accesses the requested field or invokes 
+            It selects the member: It accesses the requested field or invokes 
             the requested method (such as <c>getX()</c> or <c>translate()</c>) belonging to 
             that heap object.
           </p>
@@ -303,19 +315,19 @@ Point p1 = new Point(3.0, 4.0);
       <ul>
         <li>
           <p>
-            <strong>As a direct value:</strong> <c>Point point;</c> allocates the point's data 
+            As a direct value: <c>Point point;</c> allocates the point's data 
             directly on the stack without using a pointer.
           </p>
         </li>
         <li>
           <p>
-            <strong>As a pointer:</strong> <c>Point* p = new Point(3.0, 4.0);</c> creates a 
+            As a pointer: <c>Point* p = new Point(3.0, 4.0);</c> creates a 
             pointer variable <c>p</c> that holds a heap memory address, just like in Java.
           </p>
         </li>
         <li>
           <p>
-            <strong>As a reference alias:</strong> <c>Point&amp; ref = point;</c> creates an 
+            As a reference alias: <c>Point&amp; ref = point;</c> creates an 
             alternative name for an existing variable.
           </p>
         </li>
@@ -335,14 +347,14 @@ Point p1 = new Point(3.0, 4.0);
       <ul>
         <li>
           <p>
-            <strong>The dereference operator (<c>*</c>):</strong> You must manually follow the 
+            The dereference operator (<c>*</c>): You must manually follow the 
             address using an asterisk, and then use the dot: <c>(*p).getX()</c>. The parentheses 
             are required because the dot operator has higher precedence than the asterisk.
           </p>
         </li>
         <li>
           <p>
-            <strong>The arrow operator (<c>-&gt;</c>):</strong> Because <c>(*p).</c> is cumbersome 
+            The arrow operator (<c>-&gt;</c>): Because <c>(*p).</c> is cumbersome 
             to write, C and C++ provide the arrow operator as shorthand: <c>p-&gt;getX()</c>. 
             The arrow operator literally means: <q>follow this pointer address to the heap, and 
             then select this member.</q>
@@ -527,11 +539,14 @@ public class RectangleDemo {
     <figure xml:id="fig-rect-demo-line4">
       <caption>The stack and heap after line 4 in <c>RectangleDemo.main</c> executes.</caption>
       <image source="figures/figure_6_12.png" width="95%">
+        <shortdescription>Memory diagram of rect1 pointing to a Rectangle at 0x300, whose topLeft field points to a Point at 0x100.</shortdescription>
         <description>
-          A memory diagram showing Call Stack on the left and Heap on the right. In main, rect1 
-          at 0x7FE8 holds address 0x300. On the heap, the Rectangle object at address 0x300 contains 
-          width 10.0, height 20.0, and a topLeft field holding address 0x100. An arrow from topLeft 
-          arcs out to a Point object at address 0x100 containing x equal to 3.0 and y equal to 4.0.
+          <p>
+            A memory diagram showing Call Stack on the left and Heap on the right. In main, rect1 
+            at 0x7FE8 holds address 0x300. On the heap, the Rectangle object at address 0x300 contains 
+            width 10.0, height 20.0, and a topLeft field holding address 0x100. An arrow from topLeft 
+            arcs out to a Point object at address 0x100 containing x equal to 3.0 and y equal to 4.0.
+          </p>
         </description>
       </image>
     </figure>
@@ -546,11 +561,14 @@ public class RectangleDemo {
     <figure xml:id="fig-rect-demo-line8">
       <caption>Memory layout after line 8 executes (<c>moveTo</c> and garbage collection).</caption>
       <image source="figures/figure_6_13.png" width="95%">
+        <shortdescription>Memory diagram after moveTo: rect1's topLeft points to a new Point at 0x200 while 0x100 is marked unreachable.</shortdescription>
         <description>
-          A memory diagram showing memory after rect1.moveTo(5.0, 12.0) executes. The Rectangle 
-          at address 0x300 now holds 0x200 in its topLeft field, pointing to a new Point object at 
-          0x200 with x 5.0 and y 12.0. The original Point object at 0x100 has zero incoming references 
-          and is marked as unreachable for garbage collection with a dashed border and red cross.
+          <p>
+            A memory diagram showing memory after rect1.moveTo(5.0, 12.0) executes. The Rectangle 
+            at address 0x300 now holds 0x200 in its topLeft field, pointing to a new Point object at 
+            0x200 with x 5.0 and y 12.0. The original Point object at 0x100 has zero incoming references 
+            and is marked as unreachable for garbage collection with a dashed border and red cross.
+          </p>
         </description>
       </image>
     </figure>
@@ -605,11 +623,14 @@ if (this.middleName != null) {
     <figure xml:id="fig-rect-null-pointer">
       <caption>Memory layout after the modified constructor leaves <c>topLeft</c> as <c>null</c>.</caption>
       <image source="figures/figure_6_14.png" width="95%">
+        <shortdescription>Heap diagram of a Rectangle at 0x300 whose topLeft field is null, warning of a NullPointerException.</shortdescription>
         <description>
-          A memory diagram showing a Rectangle object at address 0x300 on the heap whose topLeft 
-          field explicitly contains null with a slash-through circle symbol. A red callout box 
-          notes that attempting to invoke methods on this null reference will crash with a 
-          NullPointerException.
+          <p>
+            A memory diagram showing a Rectangle object at address 0x300 on the heap whose topLeft 
+            field explicitly contains null with a slash-through circle symbol. A red callout box 
+            notes that attempting to invoke methods on this null reference will crash with a 
+            NullPointerException.
+          </p>
         </description>
       </image>
     </figure>
@@ -675,7 +696,7 @@ Exception in thread "main" java.lang.NullPointerException: Cannot invoke "Point.
      * Reflects the point across the y axis.
      * Precondition: p != null
      * Postcondition: p.getX() == -old(p.getX()) &amp;&amp; p.getY() == old(p.getY())
-     * 
+     *
      * @param p The Point to reflect.
      */
     public static void reflectPoint(Point p) {
@@ -706,10 +727,13 @@ reflectPoint(p1);
       <figure xml:id="fig-memory-reflect-point">
         <caption>Memory layout after <c>reflectPoint</c> mutates the object referenced by <c>p1</c>.</caption>
         <image source="figures/figure_6_15.png" width="95%">
+          <shortdescription>Memory diagram of p1 and parameter p both pointing to 0x100 after reflectPoint mutates x to -3.0.</shortdescription>
           <description>
-            A memory diagram showing main on the stack with p1 holding 0x100, and reflectPoint on 
-            the stack with parameter p holding 0x100. Both variables point to the same Point object 
-            at address 0x100 on the heap, whose x field has been mutated from 3.0 to -3.0.
+            <p>
+              A memory diagram showing main on the stack with p1 holding 0x100, and reflectPoint on 
+              the stack with parameter p holding 0x100. Both variables point to the same Point object 
+              at address 0x100 on the heap, whose x field has been mutated from 3.0 to -3.0.
+            </p>
           </description>
         </image>
       </figure>
@@ -746,10 +770,13 @@ public static void badReflectPoint(Point p) {
       <figure xml:id="fig-memory-bad-reflect">
         <caption>Memory layout after <c>badReflectPoint</c> reassigns its local parameter.</caption>
         <image source="figures/figure_6_16.png" width="95%">
+          <shortdescription>Memory diagram of badReflectPoint reassigning local p to a new Point at 0x300 while p1 stays at 0x100.</shortdescription>
           <description>
-            A memory diagram showing badReflectPoint where parameter p has been reassigned to a 
-            new Point object at address 0x300. The original Point object at 0x100 remains unchanged 
-            at coordinates (3.0, 4.0), still referenced by p1 in main.
+            <p>
+              A memory diagram showing badReflectPoint where parameter p has been reassigned to a 
+              new Point object at address 0x300. The original Point object at 0x100 remains unchanged 
+              at coordinates (3.0, 4.0), still referenced by p1 in main.
+            </p>
           </description>
         </image>
       </figure>
@@ -798,17 +825,20 @@ Point p3 = p1; // Copies the address stored in p1 into p3
         object. There is still only one <c>Point</c> object in the heap. We now have two distinct 
         variables on the call stack<mdash/><c>p1</c> and <c>p3</c><mdash/>that both hold the 
         address <c>0x100</c>. When two or more reference variables store the same memory address, 
-        they are called <em>aliases</em>. <xref ref="fig-memory-aliasing-assignment"/> shows 
+        they are called aliases. <xref ref="fig-memory-aliasing-assignment"/> shows 
         memory after this assignment executes.
       </p>
 
       <figure xml:id="fig-memory-aliasing-assignment">
         <caption>Memory layout after an assignment (<c>=</c>) creates an alias.</caption>
         <image source="figures/figure_6_17.png" width="95%">
+          <shortdescription>Memory diagram of stack variables p1 and p3 both holding 0x100 and pointing to the same Point on the heap.</shortdescription>
           <description>
-            A memory diagram showing main on the stack with two variables, p1 and p3, both holding 
-            address 0x100. Both variables have arrows pointing to the same single Point object at 
-            0x100 on the heap.
+            <p>
+              A memory diagram showing main on the stack with two variables, p1 and p3, both holding 
+              address 0x100. Both variables have arrows pointing to the same single Point object at 
+              0x100 on the heap.
+            </p>
           </description>
         </image>
       </figure>
@@ -861,10 +891,10 @@ System.out.println(p1 == p2); // false (0x100 != 0x200; they are distinct object
 
       <p>
         Duplicating an object requires resolving critical design questions: should composed objects 
-        be shared (a <em>shallow copy</em>), or should new independent objects be allocated (a 
-        <em>deep copy</em>)? Because these decisions depend on the class design and invariants, 
+        be shared (a shallow copy), or should new independent objects be allocated (a 
+        deep copy)? Because these decisions depend on the class design and invariants, 
         Java places control in the hands of the class author through a specialized pattern: 
-        the <em>copy constructor</em>.
+        the copy constructor.
       </p>
     </introduction>
 
@@ -899,11 +929,25 @@ System.out.println(p1 == p2); // false (0x100 != 0x200; they are distinct object
         </program>
       </listing>
 
-      <p>
-        Here we follow the constructor chaining pattern, invoking the primary two-parameter 
-        constructor from within the copy constructor. Within a class definition, Java allows 
+	<p>
+    This follows the same rules as an argument constructor or a no-arg constructor: there is no return type, and the name of the constructor is the name of the class. A copy constructor has one parameter<mdash />an object of the same class as the object being constructed. 
+	</p>
+	<p>
+	Within the copy constructor, we first assert that the object to be copied isn't null. We then 
+	follow the constructor chaining pattern, invoking the primary two-parameter 
+        constructor from within the copy constructor. 
+	</p>
+	<p> 
+	Let's go over two aspects of the copy constructor that often feel confusing at first:
+	<ul>
+		<li>Just as with other constructors, you do not use the new keyword within the constructor. The new keyword has already been used, somewhere else. The object's memory has already been allocated. The only thing the constructor is responsible for is putting the newly created object in an initial meaningful state. When writing a copy constructor, that state is the same as the parameter object.
+		</li>
+		<li>
+		Within a class definition, Java allows 
         direct access to the private fields of another object of the same class (such as 
-        <c>toCopy.x</c> and <c>toCopy.y</c>).
+        <c>toCopy.x</c> and <c>toCopy.y</c>). That often feels strange, because those fields cannot be accessed from anywhere else.
+		</li>
+		</ul>
       </p>
 
       <p>
@@ -924,10 +968,13 @@ Point p3 = new Point(p1);
       <figure xml:id="fig-memory-copy-constructor">
         <caption>Memory layout after invoking a copy constructor.</caption>
         <image source="figures/figure_6_18.png" width="95%">
+          <shortdescription>Memory diagram of p1, p2, and p3 pointing to three distinct Point objects on the heap.</shortdescription>
           <description>
-            A memory diagram showing three distinct Point objects on the heap. Variable p1 holds 
-            0x100 (x=3.0, y=4.0), p2 holds 0x200 (x=5.0, y=12.0), and p3 holds 0x300 containing 
-            independent fields x=3.0 and y=4.0 copied from p1.
+            <p>
+              A memory diagram showing three distinct Point objects on the heap. Variable p1 holds 
+              0x100 (x=3.0, y=4.0), p2 holds 0x200 (x=5.0, y=12.0), and p3 holds 0x300 containing 
+              independent fields x=3.0 and y=4.0 copied from p1.
+            </p>
           </description>
         </image>
       </figure>
@@ -939,7 +986,7 @@ Point p3 = new Point(p1);
       <p>
         A <c>Rectangle</c> object is composed of primitive fields (<c>width</c> and <c>height</c>) 
         and an object reference (<c>Point topLeft</c>). If we write a copy constructor that 
-        simply copies field values directly, we make a <em>shallow copy</em>:
+        simply copies field values directly, we make a shallow copy:
       </p>
 
       <program language="java" line-numbers="yes">
@@ -962,17 +1009,20 @@ Point p3 = new Point(p1);
       <figure xml:id="fig-shallow-copy-rect">
         <caption>A shallow copy of <c>Rectangle</c> sharing a single <c>Point</c> object.</caption>
         <image source="figures/figure_6_19.png" width="95%">
+          <shortdescription>Shallow copy diagram: two Rectangle objects on the heap whose topLeft fields both point to the same Point at 0x100.</shortdescription>
           <description>
-            A memory diagram illustrating a shallow copy. On the stack, rect1 references 0x200 
-            and rect2 references 0x300. In the heap, both distinct Rectangle objects have independent 
-            width and height fields, but both hold address 0x100 in their topLeft fields, arcing to 
-            the exact same shared Point object at address 0x100.
+            <p>
+              A memory diagram illustrating a shallow copy. On the stack, rect1 references 0x200 
+              and rect2 references 0x300. In the heap, both distinct Rectangle objects have independent 
+              width and height fields, but both hold address 0x100 in their topLeft fields, arcing to 
+              the exact same shared Point object at address 0x100.
+            </p>
           </description>
         </image>
       </figure>
 
       <p>
-        Making a <em>deep copy</em> eliminates this shared-reference side effect. To make a 
+        Making a deep copy eliminates this shared-reference side effect. To make a 
         deep copy, we allocate a brand-new <c>Point</c> object with the same coordinates, ensuring 
         both primitive and reference fields are completely independent:
       </p>
@@ -1005,11 +1055,14 @@ Point p3 = new Point(p1);
       <figure xml:id="fig-deep-copy-rect">
         <caption>A deep copy of <c>Rectangle</c> with completely independent composed objects.</caption>
         <image source="figures/figure_6_20.png" width="95%">
+          <shortdescription>Deep copy diagram: rect1 and rect2 reference separate Point objects at 0x100 and 0x400 on the heap.</shortdescription>
           <description>
-            A memory diagram illustrating a deep copy. On the stack, rect1 references 0x200 and 
-            rect2 references 0x300. In the heap, rect1 at 0x200 references original Point 0x100, 
-            while rect2 at 0x300 references an independent cloned Point object at address 0x400. 
-            Modifying one point has zero impact on the other.
+            <p>
+              A memory diagram illustrating a deep copy. On the stack, rect1 references 0x200 and 
+              rect2 references 0x300. In the heap, rect1 at 0x200 references original Point 0x100, 
+              while rect2 at 0x300 references an independent cloned Point object at address 0x400. 
+              Modifying one point has zero impact on the other.
+            </p>
           </description>
         </image>
       </figure>
@@ -1035,7 +1088,7 @@ Point p3 = new Point(p1);
       <title>The Definition of <q>Unreachable</q></title>
 
       <p>
-        Java determines the end of an object's lifetime through <em>reachability</em>. An object 
+        Java determines the end of an object's lifetime through reachability. An object 
         is considered reachable if your running program can still access it by following active 
         reference variables beginning from:
       </p>
@@ -1054,7 +1107,7 @@ Point p3 = new Point(p1);
       </ol>
 
       <p>
-        An object becomes <em>unreachable</em> the moment there is no longer any valid chain of 
+        An object becomes unreachable the moment there is no longer any valid chain of 
         references leading to it. Once unreachable, a program can never access or inspect it again.
       </p>
     </subsubsection>
@@ -1081,16 +1134,16 @@ delete ptr;                       // Programmer must remember to manually free!
       <ul>
         <li>
           <p>
-            <strong>Memory Leaks:</strong> If a programmer forgets to call <c>delete</c>, the 
+            Memory Leaks: If a programmer forgets to call <c>delete</c>, the 
             abandoned object remains in RAM indefinitely. Over time, the application consumes 
             all available memory until the operating system forcibly terminates it.
           </p>
         </li>
         <li>
           <p>
-            <strong>Dangling Pointers and Segmentation Faults:</strong> If a programmer calls 
+            Dangling Pointers and Segmentation Faults: If a programmer calls 
             <c>delete</c> too early while another part of the program is still using that memory 
-            address, the remaining reference becomes a <em>dangling pointer</em>. Attempting to 
+            address, the remaining reference becomes a dangling pointer. Attempting to 
             use a dangling pointer causes data corruption, security exploits, or crashes.
           </p>
         </li>
@@ -1098,7 +1151,7 @@ delete ptr;                       // Programmer must remember to manually free!
 
       <p>
         Java was deliberately designed to eliminate these errors by employing an automated 
-        runtime background service known as the <em>Garbage Collector (GC)</em>.
+        runtime background service known as the Garbage Collector (GC).
       </p>
 
       <p>
@@ -1109,4 +1162,164 @@ delete ptr;                       // Programmer must remember to manually free!
       </p>
     </subsubsection>
   </subsection>
+
+  <reading-questions xml:id="checkpoint-6-7">
+    <title>Checkpoint</title>
+
+    <exercise xml:id="checkpoint-6-7-aliasing-equality" label="checkpoint-6-7-aliasing-equality">
+      <title>Aliasing and Reference Equality</title>
+      <statement>
+        <p>
+          Given <c>Point p1 = new Point(3.0, 4.0);</c>, <c>Point p2 = new Point(3.0, 4.0);</c>, and <c>Point p3 = p1;</c>, what does <c>System.out.println((p1 == p2) + " " + (p1 == p3));</c> print?
+        </p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement>
+            <p><c>false true</c>, because <c>==</c> compares memory addresses on the stack, and only <c>p1</c> and <c>p3</c> reference the same heap object.</p>
+          </statement>
+          <feedback>
+            <p>Correct! <c>p1</c> and <c>p2</c> hold different heap addresses, whereas <c>p3 = p1</c> copies <c>p1</c>'s address into <c>p3</c>.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p><c>true false</c>, because <c>==</c> compares <c>x</c> and <c>y</c> coordinates for <c>p1</c> and <c>p2</c> while <c>p3</c> holds a separate copy.</p>
+          </statement>
+          <feedback>
+            <p>Not quite. The <c>==</c> operator compares the addresses stored in reference variables, not the fields inside the heap objects.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p><c>true true</c>, because all three variables hold <c>Point</c> objects whose <c>x</c> and <c>y</c> fields contain <c>3.0</c> and <c>4.0</c>.</p>
+          </statement>
+          <feedback>
+            <p>Incorrect. Even when two separate objects store identical field values, <c>==</c> returns <c>false</c> because their heap addresses differ.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p><c>false false</c>, because every assignment statement in Java allocates a brand-new <c>Point</c> object at a distinct heap address.</p>
+          </statement>
+          <feedback>
+            <p>Incorrect. Assigning <c>p3 = p1</c> copies the reference address without calling <c>new</c>, so <c>p1 == p3</c> is <c>true</c>.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="checkpoint-6-7-pass-by-value" label="checkpoint-6-7-pass-by-value">
+      <title>Pass-by-Value with Object References</title>
+      <statement>
+        <p>
+          Why does <c>reflectPoint(p1)</c> change <c>p1</c>'s coordinates in <c>main</c>, whereas <c>badReflectPoint(p1)</c> leaves <c>p1</c> unchanged?
+        </p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement>
+            <p><c>reflectPoint</c> follows the copied address to mutate the heap object, whereas <c>badReflectPoint</c> only reassigns its local parameter <c>p</c>.</p>
+          </statement>
+          <feedback>
+            <p>Correct! Reassigning a local parameter changes only the stack frame of the called method and never redirects <c>p1</c> in <c>main</c>.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p><c>reflectPoint</c> passes <c>p1</c> by reference so <c>p1</c> moves, whereas <c>badReflectPoint</c> passes a copy of <c>p1</c>'s <c>x</c> and <c>y</c> values.</p>
+          </statement>
+          <feedback>
+            <p>Incorrect. Both methods use pass-by-value and receive a copy of the reference address stored in <c>p1</c>.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p><c>reflectPoint</c> returns the modified <c>Point</c> to <c>main</c>, whereas <c>badReflectPoint</c> forgets to return its newly allocated object.</p>
+          </statement>
+          <feedback>
+            <p>Incorrect. Both methods have a <c>void</c> return type; <c>reflectPoint</c> mutates the shared object on the heap directly.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p><c>reflectPoint</c> stores <c>p1</c> in the static segment, whereas <c>badReflectPoint</c> allocates its new <c>Point</c> on the call stack.</p>
+          </statement>
+          <feedback>
+            <p>Incorrect. All <c>Point</c> objects created with <c>new</c> live on the heap, and only local reference variables live on the stack.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="checkpoint-6-7-shallow-vs-deep" label="checkpoint-6-7-shallow-vs-deep">
+      <title>Shallow vs. Deep Copy</title>
+      <statement>
+        <p>
+          Suppose <c>rect2</c> is created from <c>rect1</c> using the shallow copy constructor (<c>this.topLeft = toCopy.topLeft;</c>). What happens if <c>rect2.getTopLeft().translate(1.0, 2.0)</c> executes?
+        </p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement>
+            <p>Both <c>rect1</c> and <c>rect2</c> see the shifted <c>Point</c> because both <c>topLeft</c> fields still hold the same heap address.</p>
+          </statement>
+          <feedback>
+            <p>Correct! A shallow copy shares composed object references, so mutating the <c>Point</c> through one <c>Rectangle</c> affects the other.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>Only <c>rect2</c> sees the shifted <c>Point</c> because the shallow copy constructor allocated a separate <c>Point</c> for <c>rect2</c>.</p>
+          </statement>
+          <feedback>
+            <p>Not quite—allocating a separate <c>Point</c> describes a deep copy, not a shallow copy.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>Neither rectangle changes because <c>getTopLeft()</c> returns a primitive copy of the <c>x</c> and <c>y</c> coordinates.</p>
+          </statement>
+          <feedback>
+            <p>Incorrect. <c>getTopLeft()</c> returns the <c>Point</c> reference itself, allowing <c>translate</c> to mutate that <c>Point</c> on the heap.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>The JVM throws a <c>NullPointerException</c> because copying a reference sets the original object's <c>topLeft</c> field to <c>null</c>.</p>
+          </statement>
+          <feedback>
+            <p>Incorrect. Copying a reference leaves both <c>topLeft</c> fields pointing to the same <c>Point</c> object rather than setting either to <c>null</c>.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="checkpoint-6-7-memory-concepts" label="checkpoint-6-7-memory-concepts">
+      <title>Memory Model Terminology</title>
+      <statement>
+        <p>
+          Match each memory management concept to its definition.
+        </p>
+      </statement>
+      <cardsort>
+        <match>
+          <premise>Dereferencing</premise>
+          <response>Following a reference address to access the heap object's data</response>
+        </match>
+        <match>
+          <premise>Alias</premise>
+          <response>Two or more reference variables storing the same heap address</response>
+        </match>
+        <match>
+          <premise>Deep copy</premise>
+          <response>Duplicating an object along with new copies of its composed objects</response>
+        </match>
+        <match>
+          <premise>Unreachable object</premise>
+          <response>A heap object with zero active references, eligible for garbage collection</response>
+        </match>
+      </cardsort>
+    </exercise>
+  </reading-questions>
 </section>
