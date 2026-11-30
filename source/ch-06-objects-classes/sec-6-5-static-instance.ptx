@@ -14,7 +14,7 @@
     <ul>
       <li>
         <p>
-          <strong>Static Methods:</strong> These methods are part of a class. You do not create 
+          Static Methods: These methods are part of a class. You do not create 
           an object to use a static method<mdash/>you call the method directly on the class itself. 
           For example, <c>Double.parseDouble()</c> and <c>Math.sqrt()</c> are called directly on 
           the <c>Double</c> and <c>Math</c> classes (not on instances of those classes), as well 
@@ -23,8 +23,8 @@
       </li>
       <li>
         <p>
-          <strong>Instance Methods:</strong> These are methods that operate on an individual 
-          object's data (an object is also called an <em>instance</em>). You must first create 
+          Instance Methods: These are methods that operate on an individual 
+          object's data (an object is also called an instance). You must first create 
           an object instance using <c>new</c> before calling methods on that instance. For 
           example, methods on a <c>Scanner</c> (<c>nextInt()</c>, <c>nextLine()</c>), and on a 
           <c>File</c> (<c>exists()</c>), and now you have seen programmer-defined instance methods, 
@@ -169,12 +169,15 @@ this.y = y;
     <figure xml:id="fig-memory-static-p1">
       <caption>Memory layout after line 5 executes with accidental static fields.</caption>
       <image source="figures/figure_6_4.png" width="95%">
+        <shortdescription>Memory diagram showing p1 on the stack, an empty Point object on the heap, and static x and y in the Static Segment.</shortdescription>
         <description>
-          A three-column memory diagram showing Call Stack on the left, Heap in the center, 
-          and Static Segment on the right. On the stack, p1 holds address 0x100. On the heap, 
-          an empty Point object exists at address 0x100 containing class linkage but no instance 
-          variables. In the Static Segment, the Point class blueprint contains shared static 
-          fields x set to 3.0 and y set to 4.0.
+          <p>
+            A three-column memory diagram showing Call Stack on the left, Heap in the center, 
+            and Static Segment on the right. On the stack, p1 holds address 0x100. On the heap, 
+            an empty Point object exists at address 0x100 containing class linkage but no instance 
+            variables. In the Static Segment, the Point class blueprint contains shared static 
+            fields x set to 3.0 and y set to 4.0.
+          </p>
         </description>
       </image>
     </figure>
@@ -195,11 +198,14 @@ this.y = y;
     <figure xml:id="fig-memory-static-p2">
       <caption>Memory layout after line 6 executes: p2 overwrites the shared static fields.</caption>
       <image source="figures/figure_6_5.png" width="95%">
+        <shortdescription>Memory diagram after creating p2, showing p2 overwriting shared static fields x and y to 5.0 and 12.0.</shortdescription>
         <description>
-          A three-column memory diagram after p2 is created. On the stack, p1 references 0x100 
-          and p2 references 0x200. On the heap, two Point objects exist, neither containing x 
-          or y fields. In the Static Segment, the shared fields inside Point have been overwritten: 
-          x is now 5.0 and y is now 12.0. Both p1 and p2 now see these overwritten values.
+          <p>
+            A three-column memory diagram after p2 is created. On the stack, p1 references 0x100 
+            and p2 references 0x200. On the heap, two Point objects exist, neither containing x 
+            or y fields. In the Static Segment, the shared fields inside Point have been overwritten: 
+            x is now 5.0 and y is now 12.0. Both p1 and p2 now see these overwritten values.
+          </p>
         </description>
       </image>
     </figure>
@@ -216,11 +222,14 @@ this.y = y;
     <figure xml:id="fig-memory-static-translated">
       <caption>Memory layout after line 17 executes: mutating p1 mutates the shared data for p2.</caption>
       <image source="figures/figure_6_6.png" width="95%">
+        <shortdescription>Memory diagram after p1.translate updates shared static x and y to 8.0 and 16.0 for both p1 and p2.</shortdescription>
         <description>
-          A three-column memory diagram after p1.translate(3.0, 4.0) runs. On the stack, p1 and 
-          p2 remain unchanged. On the heap, both Point objects remain empty of instance fields. 
-          In the Static Segment, shared fields x and y are updated to 8.0 and 16.0 respectively, 
-          altering the state observed through both p1 and p2 simultaneously.
+          <p>
+            A three-column memory diagram after p1.translate(3.0, 4.0) runs. On the stack, p1 and 
+            p2 remain unchanged. On the heap, both Point objects remain empty of instance fields. 
+            In the Static Segment, shared fields x and y are updated to 8.0 and 16.0 respectively, 
+            altering the state observed through both p1 and p2 simultaneously.
+          </p>
         </description>
       </image>
     </figure>
@@ -341,7 +350,7 @@ public class Point {
       <program language="java" line-numbers="yes">
     /**
      * Returns the number of Point objects created.
-     * 
+     *
      * @return the number of Point objects created.
      */
     public static int getPointCount() {
@@ -365,18 +374,21 @@ public class Point {
 
       <p>
         If you cannot see your static variables when running in the Eclipse debugger, click on the 
-        three dots in the upper right of the Variables pane, choose <strong>Java</strong>, and select 
-        <strong>Show Static Variables</strong>. You will see <c>pointCount</c> in each object's 
+        three dots in the upper right of the Variables pane, choose Java, and select 
+        Show Static Variables. You will see <c>pointCount</c> in each object's 
         memory area, marked with a small <c>S</c>, as shown in <xref ref="fig-debugger-static-var"/>.
       </p>
 
       <figure xml:id="fig-debugger-static-var">
         <caption>Showing static variables in the Eclipse debugger.</caption>
         <image source="figures/figure_6_7.jpg" width="90%">
+          <shortdescription>Eclipse Variables pane displaying static variable pointCount equal to 2 with an S icon under two Point instances.</shortdescription>
           <description>
-            A screenshot of the Eclipse debugger Variables pane showing two Point instances. 
-            Under each instance, static variables are displayed with a small red 'S' decorator icon, 
-            showing pointCount equal to 2 shared identically across both variables.
+            <p>
+              A screenshot of the Eclipse debugger Variables pane showing two Point instances. 
+              Under each instance, static variables are displayed with a small red 'S' decorator icon, 
+              showing pointCount equal to 2 shared identically across both variables.
+            </p>
           </description>
         </image>
       </figure>
@@ -403,9 +415,9 @@ public class Point {
       </p>
 
       <p>
-        A <c>static</c> method, however, hits a rigid architectural wall: <strong>a static method 
+        A <c>static</c> method, however, hits a rigid architectural wall: a static method 
         can never directly access an instance variable or invoke an instance method without an 
-        explicit object reference</strong>.
+        explicit object reference.
       </p>
     </introduction>
 
@@ -464,7 +476,7 @@ public class Point {
 
       <p>
         If you call <c>Point.printCoordinates()</c> from <c>main</c>, the compiler faces an 
-        impossible question: <em>whose <c>x</c> and <c>y</c> should it print?</em>
+        impossible question: whose <c>x</c> and <c>y</c> should it print?
       </p>
 
       <ul>
@@ -507,12 +519,12 @@ Cannot make a static reference to the non-static field x.
 
       <p>
         Does this mean a static method can never interact with an object? Not at all! A static 
-        method simply cannot access an instance member <em>implicitly</em>.
+        method simply cannot access an instance member implicitly.
       </p>
 
       <p>
-        If a static method needs to work with instance data, it must be given an <em>explicit 
-        object reference</em><mdash/>either passed in as a parameter or instantiated locally 
+        If a static method needs to work with instance data, it must be given an explicit 
+        object reference<mdash/>either passed in as a parameter or instantiated locally 
         with <c>new</c><mdash/>and access that data using the dot operator:
       </p>
 
@@ -537,14 +549,14 @@ public static void printPoint(Point p) {
       <ul>
         <li>
           <p>
-            <strong>Inside an instance method:</strong> You are standing inside an object on the 
+            Inside an instance method: You are standing inside an object on the 
             heap. You can see your own instance fields (<c>this.x</c>), other instance methods, 
             and all shared class-level static members.
           </p>
         </li>
         <li>
           <p>
-            <strong>Inside a static method:</strong> You are standing outside on the class 
+            Inside a static method: You are standing outside on the class 
             blueprint. You can see shared static fields and call other static methods, but you 
             cannot see inside any individual heap object unless you hold an explicit reference 
             to that object.
@@ -553,4 +565,164 @@ public static void printPoint(Point p) {
       </ul>
     </subsubsection>
   </subsection>
+
+  <reading-questions xml:id="checkpoint-6-5">
+    <title>Checkpoint</title>
+
+    <exercise xml:id="checkpoint-6-5-static-fields-bug" label="checkpoint-6-5-static-fields-bug">
+      <title>Shared Static Fields</title>
+      <statement>
+        <p>
+          Suppose you accidentally declare <c>private static double x;</c> in the <c>Point</c> class and create two <c>Point</c> objects: <c>p1</c> at <c>(3.0, 4.0)</c> and <c>p2</c> at <c>(5.0, 12.0)</c>. What does <c>p1.getX()</c> return afterward?
+        </p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement>
+            <p><c>5.0</c>, because a <c>static</c> field is stored once in the Static segment and <c>p2</c>'s constructor overwrote <c>p1</c>'s <c>x</c> value.</p>
+          </statement>
+          <feedback>
+            <p>Correct! Static fields are shared across all instances of a class, so constructing <c>p2</c> replaces the single shared <c>x</c> value.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p><c>3.0</c>, because each <c>Point</c> object on the heap keeps its own separate copy of <c>x</c> even when the field is declared <c>static</c>.</p>
+          </statement>
+          <feedback>
+            <p>Not quite. Only instance fields (without <c>static</c>) are stored per object on the heap; <c>static</c> fields live in the Static segment.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p><c>0.0</c>, because <c>static</c> fields are reset to their default value whenever a new <c>Point</c> object is constructed on the heap.</p>
+          </statement>
+          <feedback>
+            <p>Incorrect. Static fields are initialized once when the class loads, not reset on each constructor call.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p><c>8.0</c>, because the second constructor call adds its <c>x</c> argument to the existing <c>static</c> value stored by the first object.</p>
+          </statement>
+          <feedback>
+            <p>Incorrect. The constructor assigns <c>this.x = x;</c>, overwriting the previous value rather than adding to it.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="checkpoint-6-5-static-constants" label="checkpoint-6-5-static-constants">
+      <title>Public Static Final Constants</title>
+      <statement>
+        <p>
+          Why is a <c>public static final</c> constant considered an acceptable exception to the rule that class fields should be <c>private</c>?
+        </p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement>
+            <p>Because <c>final</c> prevents any code from reassigning the value, and <c>static</c> ensures only one shared copy exists in memory.</p>
+          </statement>
+          <feedback>
+            <p>Correct! Since a <c>final</c> constant cannot be modified, exposing it with <c>public</c> carries no risk of corrupting object state.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>Because <c>final</c> hides the field from all other classes, and <c>static</c> allocates a fresh copy inside every heap object.</p>
+          </statement>
+          <feedback>
+            <p>Incorrect. <c>final</c> prevents reassignment rather than hiding visibility, and <c>static</c> stores a single copy in the Static segment.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>Because <c>final</c> allows mutator methods to update the value safely, and <c>static</c> restricts access to the <c>main</c> method only.</p>
+          </statement>
+          <feedback>
+            <p>Incorrect. Neither mutators nor any other code can change a <c>final</c> constant after initialization.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>Because <c>final</c> converts the field into a local stack variable, and <c>static</c> prevents the constructor from reading its value.</p>
+          </statement>
+          <feedback>
+            <p>Incorrect. Static constants reside in the Static memory segment and can be read anywhere in the class.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="checkpoint-6-5-static-barrier" label="checkpoint-6-5-static-barrier">
+      <title>The Static Barrier</title>
+      <statement>
+        <p>
+          Why does <c>public static void printCoordinates() { System.out.println(x); }</c> fail to compile when <c>x</c> is an instance field?
+        </p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement>
+            <p>A <c>static</c> method has no <c>this</c> reference, so the compiler cannot know which object's <c>x</c> field on the heap to read.</p>
+          </statement>
+          <feedback>
+            <p>Correct! Without an explicit object reference (such as a parameter), a static method has no target instance on the heap.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>A <c>static</c> method runs on the heap, so it can read <c>x</c> only if <c>x</c> is declared <c>public</c> rather than <c>private</c>.</p>
+          </statement>
+          <feedback>
+            <p>Incorrect. Even inside the same class where <c>private</c> fields are visible, a <c>static</c> method still lacks a <c>this</c> reference.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>Instance fields are stored on the call stack, so <c>static</c> methods cannot access them unless they are declared <c>final</c>.</p>
+          </statement>
+          <feedback>
+            <p>Incorrect. Instance fields are stored on the heap, and making <c>x</c> <c>final</c> does not give a <c>static</c> method an object reference.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>Java forbids <c>static</c> methods from calling <c>System.out.println</c> unless an <c>ElectricVehicle</c> or <c>Point</c> parameter is passed.</p>
+          </statement>
+          <feedback>
+            <p>Incorrect. Static methods such as <c>main</c> call <c>System.out.println</c> all the time; the error is referencing the non-static field <c>x</c>.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="checkpoint-6-5-memory-match" label="checkpoint-6-5-memory-match">
+      <title>Static vs. Instance Memory</title>
+      <statement>
+        <p>
+          Match each <c>Point</c> member to how it is stored or invoked.
+        </p>
+      </statement>
+      <cardsort>
+        <match>
+          <premise>Instance field (<c>private double x;</c>)</premise>
+          <response>Stored per object on the heap</response>
+        </match>
+        <match>
+          <premise>Static field (<c>private static int pointCount;</c>)</premise>
+          <response>Stored once per class in the Static segment</response>
+        </match>
+        <match>
+          <premise>Static method (<c>Point.getPointCount()</c>)</premise>
+          <response>Invoked on the class with no <c>this</c> reference</response>
+        </match>
+        <match>
+          <premise>Instance method (<c>p1.getX()</c>)</premise>
+          <response>Invoked on an object with <c>this</c> referencing that instance</response>
+        </match>
+      </cardsort>
+    </exercise>
+  </reading-questions>
 </section>

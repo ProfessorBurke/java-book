@@ -818,6 +818,7 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="sec-6-5-static-instance.html#subsubsec-6-5-4-2-static-using-objects" class="internal"><span class="codenumber">6.5.4.2</span> <span class="title">A Static Method Can Use an Object</span></a></div></li>
 </ul>
 </li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="sec-6-5-static-instance.html#checkpoint-6-5" class="internal"><span class="codenumber">6.5.5</span> <span class="title">Checkpoint</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-section">
@@ -1158,7 +1159,7 @@ eBookConfig.enable_chatcodes =  false;
 <div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec-6-5-1-methods-3-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
 <li id="subsec-6-5-1-methods-3-2">
-<div class="para" id="subsec-6-5-1-methods-3-2-1">Instance Methods: These are methods that operate on an individual object’s data (an object is also called an <em class="emphasis">instance</em>). You must first create an object instance using <code class="code-inline tex2jax_ignore">new</code> before calling methods on that instance. For example, methods on a <code class="code-inline tex2jax_ignore">Scanner</code> (<code class="code-inline tex2jax_ignore">nextInt()</code>, <code class="code-inline tex2jax_ignore">nextLine()</code>), and on a <code class="code-inline tex2jax_ignore">File</code> (<code class="code-inline tex2jax_ignore">exists()</code>), and now you have seen programmer-defined instance methods, such as <code class="code-inline tex2jax_ignore">getX()</code> and <code class="code-inline tex2jax_ignore">translate()</code> on <code class="code-inline tex2jax_ignore">Point</code>, and <code class="code-inline tex2jax_ignore">drive()</code> and <code class="code-inline tex2jax_ignore">needsCharging()</code> on <code class="code-inline tex2jax_ignore">ElectricVehicle</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-6-5-1-methods-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-6-5-1-methods-3-2-1">Instance Methods: These are methods that operate on an individual object’s data (an object is also called an instance). You must first create an object instance using <code class="code-inline tex2jax_ignore">new</code> before calling methods on that instance. For example, methods on a <code class="code-inline tex2jax_ignore">Scanner</code> (<code class="code-inline tex2jax_ignore">nextInt()</code>, <code class="code-inline tex2jax_ignore">nextLine()</code>), and on a <code class="code-inline tex2jax_ignore">File</code> (<code class="code-inline tex2jax_ignore">exists()</code>), and now you have seen programmer-defined instance methods, such as <code class="code-inline tex2jax_ignore">getX()</code> and <code class="code-inline tex2jax_ignore">translate()</code> on <code class="code-inline tex2jax_ignore">Point</code>, and <code class="code-inline tex2jax_ignore">drive()</code> and <code class="code-inline tex2jax_ignore">needsCharging()</code> on <code class="code-inline tex2jax_ignore">ElectricVehicle</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-6-5-1-methods-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec-6-5-1-methods-3-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
@@ -1227,19 +1228,34 @@ this.y = y;
 <div class="para" id="subsec-6-5-2-variables-11">
 <code class="code-inline tex2jax_ignore">Point.x</code> (the shared static field) is assigned <code class="code-inline tex2jax_ignore">3.0</code>, and <code class="code-inline tex2jax_ignore">Point.y</code> is assigned <code class="code-inline tex2jax_ignore">4.0</code>. Execution returns to <code class="code-inline tex2jax_ignore">PointDemo.main</code>, the object reference is assigned to <code class="code-inline tex2jax_ignore">p1</code>, and we proceed to line 6. <a href="sec-6-5-static-instance.html#fig-memory-static-p1" class="xref" data-knowl="./knowl/xref/fig-memory-static-p1.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 6.9">Figure 6.9</a> shows the stack, heap, and static segment after line 5 executes.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-6-5-2-variables-11" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<figure class="figure figure-like" id="fig-memory-static-p1"><div class="image-box" style="width: 95%; margin-left: 2.5%; margin-right: 2.5%;"><img src="external/figures/figure_6_4.png" class="contained" alt="A three-column memory diagram showing Call Stack on the left, Heap in the center, and Static Segment on the right. On the stack, p1 holds address 0x100. On the heap, an empty Point object exists at address 0x100 containing class linkage but no instance variables. In the Static Segment, the Point class blueprint contains shared static fields x set to 3.0 and y set to 4.0."></div>
+<figure class="figure figure-like" id="fig-memory-static-p1"><div class="image-box" style="width: 95%; margin-left: 2.5%; margin-right: 2.5%;">
+<img src="external/figures/figure_6_4.png" class="contained" alt="Memory diagram showing p1 on the stack, an empty Point object on the heap, and static x and y in the Static Segment."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-memory-static-p1-2-description" style="width: 84.21%; margin-left: 7.89%;">
+<div class="para" id="fig-memory-static-p1-2-2-1">A three-column memory diagram showing Call Stack on the left, Heap in the center, and Static Segment on the right. On the stack, p1 holds address 0x100. On the heap, an empty Point object exists at address 0x100 containing class linkage but no instance variables. In the Static Segment, the Point class blueprint contains shared static fields x set to 3.0 and y set to 4.0.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig-memory-static-p1-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
 <figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.9<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Memory layout after line 5 executes with accidental static fields.<div class="autopermalink" aria-hidden="true" data-description="Figure 6.9"><a tabindex="-1" href="#fig-memory-static-p1" title="Copy heading and permalink for Figure 6.9" aria-label="Copy heading and permalink for Figure 6.9">🔗</a></div></figcaption>
 </figure>
 <div class="para" id="subsec-6-5-2-variables-13">On line 6, we create another <code class="code-inline tex2jax_ignore">Point</code> object, passing <code class="code-inline tex2jax_ignore">5.0</code> and <code class="code-inline tex2jax_ignore">12.0</code> to the constructor. Memory is allocated on the heap for <code class="code-inline tex2jax_ignore">p2</code>. Inside the constructor, we assign <code class="code-inline tex2jax_ignore">5.0</code> to <code class="code-inline tex2jax_ignore">Point.x</code> and <code class="code-inline tex2jax_ignore">12.0</code> to <code class="code-inline tex2jax_ignore">Point.y</code>, overwriting the <code class="code-inline tex2jax_ignore">3.0</code> and <code class="code-inline tex2jax_ignore">4.0</code> that were previously there!<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-6-5-2-variables-13" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="subsec-6-5-2-variables-14">Because static fields are shared, every time a constructor or mutator executes, the field is overwritten for all objects. There is only one copy in memory. <a href="sec-6-5-static-instance.html#fig-memory-static-p2" class="xref" data-knowl="./knowl/xref/fig-memory-static-p2.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 6.10">Figure 6.10</a> shows memory after line 6 executes.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-6-5-2-variables-14" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<figure class="figure figure-like" id="fig-memory-static-p2"><div class="image-box" style="width: 95%; margin-left: 2.5%; margin-right: 2.5%;"><img src="external/figures/figure_6_5.png" class="contained" alt="A three-column memory diagram after p2 is created. On the stack, p1 references 0x100 and p2 references 0x200. On the heap, two Point objects exist, neither containing x or y fields. In the Static Segment, the shared fields inside Point have been overwritten: x is now 5.0 and y is now 12.0. Both p1 and p2 now see these overwritten values."></div>
+<figure class="figure figure-like" id="fig-memory-static-p2"><div class="image-box" style="width: 95%; margin-left: 2.5%; margin-right: 2.5%;">
+<img src="external/figures/figure_6_5.png" class="contained" alt="Memory diagram after creating p2, showing p2 overwriting shared static fields x and y to 5.0 and 12.0."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-memory-static-p2-2-description" style="width: 84.21%; margin-left: 7.89%;">
+<div class="para" id="fig-memory-static-p2-2-2-1">A three-column memory diagram after p2 is created. On the stack, p1 references 0x100 and p2 references 0x200. On the heap, two Point objects exist, neither containing x or y fields. In the Static Segment, the shared fields inside Point have been overwritten: x is now 5.0 and y is now 12.0. Both p1 and p2 now see these overwritten values.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig-memory-static-p2-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
 <figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.10<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Memory layout after line 6 executes: p2 overwrites the shared static fields.<div class="autopermalink" aria-hidden="true" data-description="Figure 6.10"><a tabindex="-1" href="#fig-memory-static-p2" title="Copy heading and permalink for Figure 6.10" aria-label="Copy heading and permalink for Figure 6.10">🔗</a></div></figcaption>
 </figure>
 <div class="para" id="subsec-6-5-2-variables-16">On line 17, when <code class="code-inline tex2jax_ignore">p1.translate(3.0, 4.0)</code> runs, it adds <code class="code-inline tex2jax_ignore">3.0</code> to <code class="code-inline tex2jax_ignore">Point.x</code> (<span class="process-math">\(5.0 + 3.0 = 8.0\)</span>) and <code class="code-inline tex2jax_ignore">4.0</code> to <code class="code-inline tex2jax_ignore">Point.y</code> (<span class="process-math">\(12.0 + 4.0 = 16.0\)</span>), because <code class="code-inline tex2jax_ignore">p2</code> had already overwritten the original coordinates. Anything that happens to either <code class="code-inline tex2jax_ignore">p1</code> or <code class="code-inline tex2jax_ignore">p2</code> changes the data for both. Invoking <code class="code-inline tex2jax_ignore">getX()</code> and <code class="code-inline tex2jax_ignore">getY()</code> on either point will return the exact same coordinates. <a href="sec-6-5-static-instance.html#fig-memory-static-translated" class="xref" data-knowl="./knowl/xref/fig-memory-static-translated.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 6.11">Figure 6.11</a> shows memory after line 17 executes.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-6-5-2-variables-16" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<figure class="figure figure-like" id="fig-memory-static-translated"><div class="image-box" style="width: 95%; margin-left: 2.5%; margin-right: 2.5%;"><img src="external/figures/figure_6_6.png" class="contained" alt="A three-column memory diagram after p1.translate(3.0, 4.0) runs. On the stack, p1 and p2 remain unchanged. On the heap, both Point objects remain empty of instance fields. In the Static Segment, shared fields x and y are updated to 8.0 and 16.0 respectively, altering the state observed through both p1 and p2 simultaneously."></div>
+<figure class="figure figure-like" id="fig-memory-static-translated"><div class="image-box" style="width: 95%; margin-left: 2.5%; margin-right: 2.5%;">
+<img src="external/figures/figure_6_6.png" class="contained" alt="Memory diagram after p1.translate updates shared static x and y to 8.0 and 16.0 for both p1 and p2."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-memory-static-translated-2-description" style="width: 84.21%; margin-left: 7.89%;">
+<div class="para" id="fig-memory-static-translated-2-2-1">A three-column memory diagram after p1.translate(3.0, 4.0) runs. On the stack, p1 and p2 remain unchanged. On the heap, both Point objects remain empty of instance fields. In the Static Segment, shared fields x and y are updated to 8.0 and 16.0 respectively, altering the state observed through both p1 and p2 simultaneously.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig-memory-static-translated-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
 <figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.11<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Memory layout after line 17 executes: mutating p1 mutates the shared data for p2.<div class="autopermalink" aria-hidden="true" data-description="Figure 6.11"><a tabindex="-1" href="#fig-memory-static-translated" title="Copy heading and permalink for Figure 6.11" aria-label="Copy heading and permalink for Figure 6.11">🔗</a></div></figcaption>
 </figure>
 <div class="para" id="subsec-6-5-2-variables-18">If you encounter a bug where creating or modifying one object mysteriously alters the data inside a completely different object, check your class definition immediately—you have almost certainly declared an instance field as <code class="code-inline tex2jax_ignore">static</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-6-5-2-variables-18" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1307,7 +1323,7 @@ this.y = y;
 </div>
 <div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-java">/**
  * Returns the number of Point objects created.
- * 
+ *
  * @return the number of Point objects created.
  */
 public static int getPointCount() {
@@ -1320,7 +1336,12 @@ public static int getPointCount() {
 </div>
 <div class="para" id="subsubsec-6-5-3-2-counters-8">If you cannot see your static variables when running in the Eclipse debugger, click on the three dots in the upper right of the Variables pane, choose Java, and select Show Static Variables. You will see <code class="code-inline tex2jax_ignore">pointCount</code> in each object’s memory area, marked with a small <code class="code-inline tex2jax_ignore">S</code>, as shown in <a href="sec-6-5-static-instance.html#fig-debugger-static-var" class="xref" data-knowl="./knowl/xref/fig-debugger-static-var.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 6.12">Figure 6.12</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsubsec-6-5-3-2-counters-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<figure class="figure figure-like" id="fig-debugger-static-var"><div class="image-box" style="width: 90%; margin-left: 5%; margin-right: 5%;"><img src="external/figures/figure_6_7.jpg" class="contained" alt="A screenshot of the Eclipse debugger Variables pane showing two Point instances. Under each instance, static variables are displayed with a small red ’S’ decorator icon, showing pointCount equal to 2 shared identically across both variables."></div>
+<figure class="figure figure-like" id="fig-debugger-static-var"><div class="image-box" style="width: 90%; margin-left: 5%; margin-right: 5%;">
+<img src="external/figures/figure_6_7.jpg" class="contained" alt="Eclipse Variables pane displaying static variable pointCount equal to 2 with an S icon under two Point instances."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-debugger-static-var-2-description" style="width: 88.89%; margin-left: 5.56%;">
+<div class="para" id="fig-debugger-static-var-2-2-1">A screenshot of the Eclipse debugger Variables pane showing two Point instances. Under each instance, static variables are displayed with a small red ’S’ decorator icon, showing pointCount equal to 2 shared identically across both variables.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig-debugger-static-var-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
 <figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.12<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Showing static variables in the Eclipse debugger.<div class="autopermalink" aria-hidden="true" data-description="Figure 6.12"><a tabindex="-1" href="#fig-debugger-static-var" title="Copy heading and permalink for Figure 6.12" aria-label="Copy heading and permalink for Figure 6.12">🔗</a></div></figcaption>
 </figure><div class="autopermalink" aria-hidden="true" data-description="Subsubsection 6.5.3.2: Static Object Counters"><a tabindex="-1" href="#subsubsec-6-5-3-2-counters" title="Copy heading and permalink for Subsubsection 6.5.3.2: Static Object Counters" aria-label="Copy heading and permalink for Subsubsection 6.5.3.2: Static Object Counters">🔗</a></div>
 </section><div class="autopermalink" aria-hidden="true" data-description="Subsection 6.5.3: Constants and Class Counters"><a tabindex="-1" href="#subsec-6-5-3-constants-counters" title="Copy heading and permalink for Subsection 6.5.3: Constants and Class Counters" aria-label="Copy heading and permalink for Subsection 6.5.3: Constants and Class Counters">🔗</a></div>
@@ -1370,7 +1391,7 @@ public static int getPointCount() {
     }
 }
 </code></pre></div>
-<div class="para" id="subsubsec-6-5-4-1-which-object-8">If you call <code class="code-inline tex2jax_ignore">Point.printCoordinates()</code> from <code class="code-inline tex2jax_ignore">main</code>, the compiler faces an impossible question: <em class="emphasis">whose <code class="code-inline tex2jax_ignore">x</code> and <code class="code-inline tex2jax_ignore">y</code> should it print?</em><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsubsec-6-5-4-1-which-object-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsubsec-6-5-4-1-which-object-8">If you call <code class="code-inline tex2jax_ignore">Point.printCoordinates()</code> from <code class="code-inline tex2jax_ignore">main</code>, the compiler faces an impossible question: whose <code class="code-inline tex2jax_ignore">x</code> and <code class="code-inline tex2jax_ignore">y</code> should it print?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsubsec-6-5-4-1-which-object-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <ul class="disc" id="subsubsec-6-5-4-1-which-object-9">
 <li id="subsubsec-6-5-4-1-which-object-9-1">
@@ -1396,9 +1417,9 @@ public static int getPointCount() {
 <h3 class="heading hide-type">
 <span class="type">Subsubsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.5.4.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">A Static Method Can Use an Object</span>
 </h3>
-<div class="para" id="subsubsec-6-5-4-2-static-using-objects-2">Does this mean a static method can never interact with an object? Not at all! A static method simply cannot access an instance member <em class="emphasis">implicitly</em>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsubsec-6-5-4-2-static-using-objects-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsubsec-6-5-4-2-static-using-objects-2">Does this mean a static method can never interact with an object? Not at all! A static method simply cannot access an instance member implicitly.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsubsec-6-5-4-2-static-using-objects-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="subsubsec-6-5-4-2-static-using-objects-3">If a static method needs to work with instance data, it must be given an <em class="emphasis">explicit object reference</em>—either passed in as a parameter or instantiated locally with <code class="code-inline tex2jax_ignore">new</code>—and access that data using the dot operator:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsubsec-6-5-4-2-static-using-objects-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsubsec-6-5-4-2-static-using-objects-3">If a static method needs to work with instance data, it must be given an explicit object reference—either passed in as a parameter or instantiated locally with <code class="code-inline tex2jax_ignore">new</code>—and access that data using the dot operator:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsubsec-6-5-4-2-static-using-objects-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-java">// LEGAL: The static method is explicitly given an object to examine
 public static void printPoint(Point p) {
@@ -1424,6 +1445,143 @@ public static void printPoint(Point p) {
 </ul>
 <div class="autopermalink" aria-hidden="true" data-description="Subsubsection 6.5.4.2: A Static Method Can Use an Object"><a tabindex="-1" href="#subsubsec-6-5-4-2-static-using-objects" title="Copy heading and permalink for Subsubsection 6.5.4.2: A Static Method Can Use an Object" aria-label="Copy heading and permalink for Subsubsection 6.5.4.2: A Static Method Can Use an Object">🔗</a></div>
 </section><div class="autopermalink" aria-hidden="true" data-description="Subsection 6.5.4: The Static Barrier: Why Static Methods Cannot Access Instance Fields"><a tabindex="-1" href="#subsec-6-5-4-static-barrier" title="Copy heading and permalink for Subsection 6.5.4: The Static Barrier: Why Static Methods Cannot Access Instance Fields" aria-label="Copy heading and permalink for Subsection 6.5.4: The Static Barrier: Why Static Methods Cannot Access Instance Fields">🔗</a></div>
+</section>
+<section class="reading-questions" id="checkpoint-6-5">
+<h2 class="heading hide-type">
+<span class="type">Reading Questions</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.5.5</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Checkpoint</span>
+</h2>
+<article class="exercise exercise-like" id="checkpoint-6-5-static-fields-bug"><h3 class="heading">
+<span class="codenumber">1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Shared Static Fields.</span>
+</h3>
+<div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
+<div class="exercise-statement">
+<div class="para" id="checkpoint-6-5-static-fields-bug-2-1">Suppose you accidentally declare <code class="code-inline tex2jax_ignore">private static double x;</code> in the <code class="code-inline tex2jax_ignore">Point</code> class and create two <code class="code-inline tex2jax_ignore">Point</code> objects: <code class="code-inline tex2jax_ignore">p1</code> at <code class="code-inline tex2jax_ignore">(3.0, 4.0)</code> and <code class="code-inline tex2jax_ignore">p2</code> at <code class="code-inline tex2jax_ignore">(5.0, 12.0)</code>. What does <code class="code-inline tex2jax_ignore">p1.getX()</code> return afterward?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-6-5-static-fields-bug-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<ul data-component="multiplechoice" class="exercise-interactives" id="rs-checkpoint-6-5-static-fields-bug" data-multipleanswers="false" data-random="">
+<li data-component="answer" id="rs-checkpoint-6-5-static-fields-bug_opt_a" data-correct="">
+<div class="para" id="checkpoint-6-5-static-fields-bug-3-1-1-1">
+<code class="code-inline tex2jax_ignore">5.0</code>, because a <code class="code-inline tex2jax_ignore">static</code> field is stored once in the Static segment and <code class="code-inline tex2jax_ignore">p2</code>’s constructor overwrote <code class="code-inline tex2jax_ignore">p1</code>’s <code class="code-inline tex2jax_ignore">x</code> value.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-6-5-static-fields-bug_opt_a">
+<div class="para" id="checkpoint-6-5-static-fields-bug-3-1-2-1">Correct! Static fields are shared across all instances of a class, so constructing <code class="code-inline tex2jax_ignore">p2</code> replaces the single shared <code class="code-inline tex2jax_ignore">x</code> value.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-6-5-static-fields-bug_opt_b">
+<div class="para" id="checkpoint-6-5-static-fields-bug-3-2-1-1">
+<code class="code-inline tex2jax_ignore">3.0</code>, because each <code class="code-inline tex2jax_ignore">Point</code> object on the heap keeps its own separate copy of <code class="code-inline tex2jax_ignore">x</code> even when the field is declared <code class="code-inline tex2jax_ignore">static</code>.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-6-5-static-fields-bug_opt_b">
+<div class="para" id="checkpoint-6-5-static-fields-bug-3-2-2-1">Not quite. Only instance fields (without <code class="code-inline tex2jax_ignore">static</code>) are stored per object on the heap; <code class="code-inline tex2jax_ignore">static</code> fields live in the Static segment.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-6-5-static-fields-bug_opt_c">
+<div class="para" id="checkpoint-6-5-static-fields-bug-3-3-1-1">
+<code class="code-inline tex2jax_ignore">0.0</code>, because <code class="code-inline tex2jax_ignore">static</code> fields are reset to their default value whenever a new <code class="code-inline tex2jax_ignore">Point</code> object is constructed on the heap.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-6-5-static-fields-bug_opt_c">
+<div class="para" id="checkpoint-6-5-static-fields-bug-3-3-2-1">Incorrect. Static fields are initialized once when the class loads, not reset on each constructor call.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-6-5-static-fields-bug_opt_d">
+<div class="para" id="checkpoint-6-5-static-fields-bug-3-4-1-1">
+<code class="code-inline tex2jax_ignore">8.0</code>, because the second constructor call adds its <code class="code-inline tex2jax_ignore">x</code> argument to the existing <code class="code-inline tex2jax_ignore">static</code> value stored by the first object.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-6-5-static-fields-bug_opt_d">
+<div class="para" id="checkpoint-6-5-static-fields-bug-3-4-2-1">Incorrect. The constructor assigns <code class="code-inline tex2jax_ignore">this.x = x;</code>, overwriting the previous value rather than adding to it.</div>
+</li>
+</ul>
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 6.5.5.1: Shared Static Fields"><a tabindex="-1" href="#checkpoint-6-5-static-fields-bug" title="Copy heading and permalink for Reading Question 6.5.5.1: Shared Static Fields" aria-label="Copy heading and permalink for Reading Question 6.5.5.1: Shared Static Fields">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="checkpoint-6-5-static-constants"><h3 class="heading">
+<span class="codenumber">2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Public Static Final Constants.</span>
+</h3>
+<div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
+<div class="exercise-statement">
+<div class="para" id="checkpoint-6-5-static-constants-2-1">Why is a <code class="code-inline tex2jax_ignore">public static final</code> constant considered an acceptable exception to the rule that class fields should be <code class="code-inline tex2jax_ignore">private</code>?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-6-5-static-constants-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<ul data-component="multiplechoice" class="exercise-interactives" id="rs-checkpoint-6-5-static-constants" data-multipleanswers="false" data-random="">
+<li data-component="answer" id="rs-checkpoint-6-5-static-constants_opt_a" data-correct="">
+<div class="para" id="checkpoint-6-5-static-constants-3-1-1-1">Because <code class="code-inline tex2jax_ignore">final</code> prevents any code from reassigning the value, and <code class="code-inline tex2jax_ignore">static</code> ensures only one shared copy exists in memory.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-6-5-static-constants_opt_a">
+<div class="para" id="checkpoint-6-5-static-constants-3-1-2-1">Correct! Since a <code class="code-inline tex2jax_ignore">final</code> constant cannot be modified, exposing it with <code class="code-inline tex2jax_ignore">public</code> carries no risk of corrupting object state.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-6-5-static-constants_opt_b">
+<div class="para" id="checkpoint-6-5-static-constants-3-2-1-1">Because <code class="code-inline tex2jax_ignore">final</code> hides the field from all other classes, and <code class="code-inline tex2jax_ignore">static</code> allocates a fresh copy inside every heap object.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-6-5-static-constants_opt_b">
+<div class="para" id="checkpoint-6-5-static-constants-3-2-2-1">Incorrect. <code class="code-inline tex2jax_ignore">final</code> prevents reassignment rather than hiding visibility, and <code class="code-inline tex2jax_ignore">static</code> stores a single copy in the Static segment.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-6-5-static-constants_opt_c">
+<div class="para" id="checkpoint-6-5-static-constants-3-3-1-1">Because <code class="code-inline tex2jax_ignore">final</code> allows mutator methods to update the value safely, and <code class="code-inline tex2jax_ignore">static</code> restricts access to the <code class="code-inline tex2jax_ignore">main</code> method only.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-6-5-static-constants_opt_c">
+<div class="para" id="checkpoint-6-5-static-constants-3-3-2-1">Incorrect. Neither mutators nor any other code can change a <code class="code-inline tex2jax_ignore">final</code> constant after initialization.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-6-5-static-constants_opt_d">
+<div class="para" id="checkpoint-6-5-static-constants-3-4-1-1">Because <code class="code-inline tex2jax_ignore">final</code> converts the field into a local stack variable, and <code class="code-inline tex2jax_ignore">static</code> prevents the constructor from reading its value.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-6-5-static-constants_opt_d">
+<div class="para" id="checkpoint-6-5-static-constants-3-4-2-1">Incorrect. Static constants reside in the Static memory segment and can be read anywhere in the class.</div>
+</li>
+</ul>
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 6.5.5.2: Public Static Final Constants"><a tabindex="-1" href="#checkpoint-6-5-static-constants" title="Copy heading and permalink for Reading Question 6.5.5.2: Public Static Final Constants" aria-label="Copy heading and permalink for Reading Question 6.5.5.2: Public Static Final Constants">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="checkpoint-6-5-static-barrier"><h3 class="heading">
+<span class="codenumber">3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">The Static Barrier.</span>
+</h3>
+<div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
+<div class="exercise-statement">
+<div class="para" id="checkpoint-6-5-static-barrier-2-1">Why does <code class="code-inline tex2jax_ignore">public static void printCoordinates() { System.out.println(x); }</code> fail to compile when <code class="code-inline tex2jax_ignore">x</code> is an instance field?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-6-5-static-barrier-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<ul data-component="multiplechoice" class="exercise-interactives" id="rs-checkpoint-6-5-static-barrier" data-multipleanswers="false" data-random="">
+<li data-component="answer" id="rs-checkpoint-6-5-static-barrier_opt_a" data-correct="">
+<div class="para" id="checkpoint-6-5-static-barrier-3-1-1-1">A <code class="code-inline tex2jax_ignore">static</code> method has no <code class="code-inline tex2jax_ignore">this</code> reference, so the compiler cannot know which object’s <code class="code-inline tex2jax_ignore">x</code> field on the heap to read.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-6-5-static-barrier_opt_a">
+<div class="para" id="checkpoint-6-5-static-barrier-3-1-2-1">Correct! Without an explicit object reference (such as a parameter), a static method has no target instance on the heap.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-6-5-static-barrier_opt_b">
+<div class="para" id="checkpoint-6-5-static-barrier-3-2-1-1">A <code class="code-inline tex2jax_ignore">static</code> method runs on the heap, so it can read <code class="code-inline tex2jax_ignore">x</code> only if <code class="code-inline tex2jax_ignore">x</code> is declared <code class="code-inline tex2jax_ignore">public</code> rather than <code class="code-inline tex2jax_ignore">private</code>.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-6-5-static-barrier_opt_b">
+<div class="para" id="checkpoint-6-5-static-barrier-3-2-2-1">Incorrect. Even inside the same class where <code class="code-inline tex2jax_ignore">private</code> fields are visible, a <code class="code-inline tex2jax_ignore">static</code> method still lacks a <code class="code-inline tex2jax_ignore">this</code> reference.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-6-5-static-barrier_opt_c">
+<div class="para" id="checkpoint-6-5-static-barrier-3-3-1-1">Instance fields are stored on the call stack, so <code class="code-inline tex2jax_ignore">static</code> methods cannot access them unless they are declared <code class="code-inline tex2jax_ignore">final</code>.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-6-5-static-barrier_opt_c">
+<div class="para" id="checkpoint-6-5-static-barrier-3-3-2-1">Incorrect. Instance fields are stored on the heap, and making <code class="code-inline tex2jax_ignore">x</code> <code class="code-inline tex2jax_ignore">final</code> does not give a <code class="code-inline tex2jax_ignore">static</code> method an object reference.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-6-5-static-barrier_opt_d">
+<div class="para" id="checkpoint-6-5-static-barrier-3-4-1-1">Java forbids <code class="code-inline tex2jax_ignore">static</code> methods from calling <code class="code-inline tex2jax_ignore">System.out.println</code> unless an <code class="code-inline tex2jax_ignore">ElectricVehicle</code> or <code class="code-inline tex2jax_ignore">Point</code> parameter is passed.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-6-5-static-barrier_opt_d">
+<div class="para" id="checkpoint-6-5-static-barrier-3-4-2-1">Incorrect. Static methods such as <code class="code-inline tex2jax_ignore">main</code> call <code class="code-inline tex2jax_ignore">System.out.println</code> all the time; the error is referencing the non-static field <code class="code-inline tex2jax_ignore">x</code>.</div>
+</li>
+</ul>
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 6.5.5.3: The Static Barrier"><a tabindex="-1" href="#checkpoint-6-5-static-barrier" title="Copy heading and permalink for Reading Question 6.5.5.3: The Static Barrier" aria-label="Copy heading and permalink for Reading Question 6.5.5.3: The Static Barrier">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="checkpoint-6-5-memory-match"><h3 class="heading">
+<span class="codenumber">4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Static vs. Instance Memory.</span>
+</h3>
+<div class="ptx-runestone-container"><div class="runestone cardsort_section"><ul data-component="dragndrop" data-question_label="" style="visibility: hidden;" id="rs-checkpoint-6-5-memory-match">
+<span data-subcomponent="question">
+<div class="para" id="checkpoint-6-5-memory-match-2-1">Match each <code class="code-inline tex2jax_ignore">Point</code> member to how it is stored or invoked.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-6-5-memory-match-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></span><li data-subcomponent="draggable" id="rs-checkpoint-6-5-memory-match_drag1" data-category="1">Instance field (<code class="code-inline tex2jax_ignore">private double x;</code>)</li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-6-5-memory-match_drag1" data-category="1">Stored per object on the heap</li>
+<li data-subcomponent="draggable" id="rs-checkpoint-6-5-memory-match_drag2" data-category="2">Static field (<code class="code-inline tex2jax_ignore">private static int pointCount;</code>)</li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-6-5-memory-match_drag2" data-category="2">Stored once per class in the Static segment</li>
+<li data-subcomponent="draggable" id="rs-checkpoint-6-5-memory-match_drag3" data-category="3">Static method (<code class="code-inline tex2jax_ignore">Point.getPointCount()</code>)</li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-6-5-memory-match_drag3" data-category="3">Invoked on the class with no <code class="code-inline tex2jax_ignore">this</code> reference</li>
+<li data-subcomponent="draggable" id="rs-checkpoint-6-5-memory-match_drag4" data-category="4">Instance method (<code class="code-inline tex2jax_ignore">p1.getX()</code>)</li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-6-5-memory-match_drag4" data-category="4">Invoked on an object with <code class="code-inline tex2jax_ignore">this</code> referencing that instance</li>
+</ul></div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 6.5.5.4: Static vs. Instance Memory"><a tabindex="-1" href="#checkpoint-6-5-memory-match" title="Copy heading and permalink for Reading Question 6.5.5.4: Static vs. Instance Memory" aria-label="Copy heading and permalink for Reading Question 6.5.5.4: Static vs. Instance Memory">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Reading Questions 6.5.5: Checkpoint"><a tabindex="-1" href="#checkpoint-6-5" title="Copy heading and permalink for Reading Questions 6.5.5: Checkpoint" aria-label="Copy heading and permalink for Reading Questions 6.5.5: Checkpoint">🔗</a></div>
 </section><div class="autopermalink" aria-hidden="true" data-description="Section 6.5: Static vs. Instance Members"><a tabindex="-1" href="#sec-6-5-static-instance" title="Copy heading and permalink for Section 6.5: Static vs. Instance Members" aria-label="Copy heading and permalink for Section 6.5: Static vs. Instance Members">🔗</a></div>
 </section>
 </div>
