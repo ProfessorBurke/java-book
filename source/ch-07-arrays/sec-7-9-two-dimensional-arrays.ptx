@@ -274,5 +274,165 @@ ragged[2] = new int[1];]]></program>
         Because rows can have different lengths, the idea of a uniform <q>column</q> doesn't really apply to a ragged array, which means a standard column-major traversal won't work safely across all rows. Ragged arrays are useful whenever each row has a known but different size<mdash />such as storing daily temperatures for each month of the year (<c>31</c>, <c>28</c>, <c>31</c>, <c>30</c>, … days), theater seating rows, or a triangular city-to-city mileage chart.
       </p>
     </subsubsection>
+
+    <reading-questions xml:id="checkpoint-7-9">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-7-9-memory-layout" label="checkpoint-7-9-memory-layout">
+        <title>Two-Dimensional Array Dimensions</title>
+        <statement>
+          <p>
+            Given <c>int[][] grid = new int[3][4];</c>, what do <c>grid.length</c> and <c>grid[1].length</c> evaluate to?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p><c>grid.length</c> is <c>3</c> (the number of rows) and <c>grid[1].length</c> is <c>4</c> (the length of row <c>1</c>).</p>
+            </statement>
+            <feedback>
+              <p>Correct! In Java, a 2D array is an array of row arrays, so <c>grid.length</c> counts rows and <c>grid[r].length</c> counts columns in row <c>r</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>grid.length</c> is <c>12</c> (the total number of cells) and <c>grid[1].length</c> is <c>4</c> (the length of row <c>1</c>).</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>grid.length</c> reports the length of the outer array (<c>3</c> rows), not the product of rows and columns.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>grid.length</c> is <c>4</c> (the number of columns) and <c>grid[1].length</c> is <c>3</c> (the number of rows).</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. In <c>new int[3][4]</c>, the first bracket specifies the number of rows (<c>3</c>) and the second specifies columns (<c>4</c>).</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>grid.length</c> is <c>3</c> (the number of rows) and <c>grid[1].length</c> throws a <c>NullPointerException</c> until assigned.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Writing <c>new int[3][4]</c> allocates all three 4-element row arrays automatically with default <c>0</c> values.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-9-traversal-order" label="checkpoint-7-9-traversal-order">
+        <title>Row-Major vs. Column-Major Order</title>
+        <statement>
+          <p>
+            Suppose <c>scores</c> stores one student per row and one quiz per column. If you want to compute the class average for each quiz, which loop structure should you use?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>Column-major order with <c>col</c> in the outer loop, resetting <c>colTotal</c> to <c>0</c> before looping through <c>row</c> inside.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Putting <c>col</c> in the outer loop lets you accumulate all student scores for one quiz before dividing by <c>scores.length</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Row-major order with <c>row</c> in the outer loop, resetting <c>rowTotal</c> to <c>0</c> before looping through <c>col</c> inside.</p>
+            </statement>
+            <feedback>
+              <p>Not quite—that computes each student's total across all quizzes rather than each quiz's average across all students.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Nested enhanced <c>for</c> loops (<c>for (int[] row : scores)</c>), resetting a counter after every single cell.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Nested enhanced <c>for</c> loops always traverse in row-major order, one row at a time.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>A single <c>for</c> loop from <c>0</c> to <c>scores.length</c> that reads <c>scores[col][col]</c> along the main diagonal.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Reading <c>scores[col][col]</c> visits only diagonal cells rather than all rows in each quiz column.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-9-ragged-bounds" label="checkpoint-7-9-ragged-bounds">
+        <title>Safely Traversing Ragged Arrays</title>
+        <statement>
+          <p>
+            Why should the inner loop of a row-major traversal use <c>col &lt; grid[row].length</c> instead of <c>col &lt; grid[0].length</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>In a ragged array, different rows can have different lengths, so using <c>grid[0].length</c> can skip elements or go out of bounds.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Checking <c>grid[row].length</c> uses the exact length of the current row, working safely on both rectangular and ragged arrays.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>In Java, <c>grid[0].length</c> returns the number of rows rather than the number of columns in the first row.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>grid[0].length</c> is the length of row <c>0</c>; the problem is that later rows in a ragged array may be shorter or longer.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Using <c>grid[row].length</c> allows a standard column-major traversal to work safely even when rows have unequal lengths.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>grid[row].length</c> makes row-major traversal safe; column-major traversal still assumes uniform columns.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Using <c>grid[0].length</c> causes a compiler error whenever the outer array has more than one row allocated.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>grid[0].length</c> compiles normally, but it can cause a runtime <c>ArrayIndexOutOfBoundsException</c> on shorter rows.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-9-concepts-match" label="checkpoint-7-9-concepts-match">
+        <title>Two-Dimensional Array Concepts</title>
+        <statement>
+          <p>
+            Match each two-dimensional array expression to what it represents.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise><c>grid.length</c></premise>
+            <response>Number of rows in the outer array</response>
+          </match>
+          <match>
+            <premise><c>grid[row].length</c></premise>
+            <response>Number of columns in a specific row</response>
+          </match>
+          <match>
+            <premise><c>new int[3][]</c></premise>
+            <response>Outer array of <c>3</c> row references allocated before row lengths are set</response>
+          </match>
+          <match>
+            <premise><c>grid[0][0]</c></premise>
+            <response>Starting cell used to initialize a grid most-wanted search</response>
+          </match>
+        </cardsort>
+      </exercise>
+    </reading-questions>
   </subsection>
 </section>

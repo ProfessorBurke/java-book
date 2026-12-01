@@ -1056,6 +1056,7 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="sec-7-9-two-dimensional-arrays.html#subsubsec-7-9-3-2-grid-extremes" class="internal"><span class="codenumber">7.9.3.2</span> <span class="title">Finding Grid Extremes</span></a></div></li>
 <li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="sec-7-9-two-dimensional-arrays.html#subsubsec-7-9-3-3-board-games" class="internal"><span class="codenumber">7.9.3.3</span> <span class="title">Board Game Representations</span></a></div></li>
 <li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="sec-7-9-two-dimensional-arrays.html#subsubsec-7-9-3-4-ragged-arrays" class="internal"><span class="codenumber">7.9.3.4</span> <span class="title">Non-Rectangular (Ragged) Arrays</span></a></div></li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="sec-7-9-two-dimensional-arrays.html#checkpoint-7-9" class="internal"><span class="codenumber">7.9.3.5</span> <span class="title">Checkpoint</span></a></div></li>
 </ul>
 </li>
 </ul>
@@ -1237,8 +1238,9 @@ Point[] polygonArray = {
 <div class="para" id="subsec-7-8-1-syntax-16">More typically, we’ll read values from a file or from the console, use them to instantiate an object, and then store the object in the next array location in a loop:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-7-8-1-syntax-16" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-java">for (int i = 0; i &lt; polygonArray.length; i++) {
-    System.out.print("Enter x and y for vertex " + i + ": ");
+    System.out.print("Enter x for vertex " + i + ": ");
     double x = stdin.nextDouble();
+	System.out.print("Enter y for vertex " + i + ": ");
     double y = stdin.nextDouble();
     polygonArray[i] = new Point(x, y);
 }
