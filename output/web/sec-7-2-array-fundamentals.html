@@ -970,6 +970,7 @@ eBookConfig.enable_chatcodes =  false;
 <ul id="ptx-toc-group-subsec-7-3-3-comparing-swapping" class="structural toc-item-list">
 <li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="sec-7-3-array-algorithms.html#subsubsec-7-3-3-1-comparing-adjacent" class="internal"><span class="codenumber">7.3.3.1</span> <span class="title">Comparing Adjacent Elements</span></a></div></li>
 <li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="sec-7-3-array-algorithms.html#subsubsec-7-3-3-2-swapping-elements" class="internal"><span class="codenumber">7.3.3.2</span> <span class="title">Swapping Two Elements</span></a></div></li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="sec-7-3-array-algorithms.html#checkpoint-7-3" class="internal"><span class="codenumber">7.3.3.3</span> <span class="title">Checkpoint</span></a></div></li>
 </ul>
 </li>
 </ul>
@@ -1412,7 +1413,7 @@ Point[] points = new Point[50];
 if (points[0].equals(points[1])) { ... }
 double distance = points[1].distanceFromOrigin();
 </code></pre></div>
-<div class="para" id="subsubsec-7-2-5-2-element-4">Don’t worry if the syntax in the last two array examples (<code class="code-inline tex2jax_ignore">String[] names</code> and <code class="code-inline tex2jax_ignore">Point[] points</code>) is a little intimidating. We will go over arrays of objects in detail in an upcoming section. For now, focus on the idea that <code class="code-inline tex2jax_ignore">arrayName[index]</code> is a variable of <code class="code-inline tex2jax_ignore">arrayName</code>’s type, and you can put it anywhere you can put an expression of that type. Try mentally substituting in a simple variable name in each example, e.g., <code class="code-inline tex2jax_ignore">if (rate &gt; 2.5)</code>, think about the data type of the simple variable, and then compare it to the array version.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsubsec-7-2-5-2-element-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsubsec-7-2-5-2-element-4">Don’t worry if the syntax in the last two array examples (<code class="code-inline tex2jax_ignore">String[] names</code> and <code class="code-inline tex2jax_ignore">Point[] points</code>) is a little intimidating. We will go over arrays of objects in detail in <a href="sec-7-8-arrays-of-objects.html" class="internal" title="Section 7.8: Arrays of Objects">Section 7.8</a>. For now, focus on the idea that <code class="code-inline tex2jax_ignore">arrayName[index]</code> is a variable of <code class="code-inline tex2jax_ignore">arrayName</code>’s type, and you can put it anywhere you can put an expression of that type. Try mentally substituting in a simple variable name in each example, e.g., <code class="code-inline tex2jax_ignore">if (rate &gt; 2.5)</code>, think about the data type of the simple variable, and then compare it to the array version.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsubsec-7-2-5-2-element-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Subsubsection 7.2.5.2: The Array Element"><a tabindex="-1" href="#subsubsec-7-2-5-2-element" title="Copy heading and permalink for Subsubsection 7.2.5.2: The Array Element" aria-label="Copy heading and permalink for Subsubsection 7.2.5.2: The Array Element">🔗</a></div>
 </section>
@@ -1442,7 +1443,7 @@ Point[] points = new Point[50];
 points[0] = new Point(0, 100);
 points[1] = new Point(points[0]);
 </code></pre></div>
-<div class="para" id="subsubsec-7-2-5-3-location-4">It might be a little easier to think about assigning into an array location! Compare the data type of the expressions on the right of each assignment with the data type of the array declarations above.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsubsec-7-2-5-3-location-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsubsec-7-2-5-3-location-4">Compare the data type of the expressions on the right of each assignment with the data type of the array declarations above.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsubsec-7-2-5-3-location-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Subsubsection 7.2.5.3: The Array Location"><a tabindex="-1" href="#subsubsec-7-2-5-3-location" title="Copy heading and permalink for Subsubsection 7.2.5.3: The Array Location" aria-label="Copy heading and permalink for Subsubsection 7.2.5.3: The Array Location">🔗</a></div>
 </section><div class="autopermalink" aria-hidden="true" data-description="Subsection 7.2.5: Index, Element, and Location"><a tabindex="-1" href="#subsec-7-2-5-index-element-location" title="Copy heading and permalink for Subsection 7.2.5: Index, Element, and Location" aria-label="Copy heading and permalink for Subsection 7.2.5: Index, Element, and Location">🔗</a></div>
@@ -1504,7 +1505,7 @@ System.out.println(aqiReadings[7]); // RUNTIME ERROR!
 <div class="code-box"><pre class="console clipboardable">Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 7 out of bounds for length 7
     at WeeklyAqiDemo.main(WeeklyAqiDemo.java:18)
 </pre></div>
-<div class="para" id="subsec-7-2-6-looping-over-arrays-16">The most frequent cause of this exception is the classic off-by-one fencepost error in loop conditions:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-7-2-6-looping-over-arrays-16" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-7-2-6-looping-over-arrays-16">The most frequent cause of this exception is the classic off-by-one error in loop conditions:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-7-2-6-looping-over-arrays-16" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-java">// BUG: Uses &lt;= instead of &lt;
 // When i reaches 7, the program crashes.
