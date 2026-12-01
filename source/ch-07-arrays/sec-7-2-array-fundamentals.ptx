@@ -40,7 +40,7 @@ Average AQI: 77.9</output>
     </p>
 
     <p>
-      To solve this problem, we need a data structure that can store a collection of values under a single name and allow us to access each item dynamically using a loop. In Java, that foundational structure is the <term>array</term>.
+      To solve this problem, we need a data structure that can store a collection of values under a single name and allow us to access each item dynamically using a loop. In Java, that foundational structure is the array.
     </p>
   </subsection>
 
@@ -51,23 +51,23 @@ Average AQI: 77.9</output>
     <title>Declaring and Instantiating Arrays</title>
 
     <p>
-      An <term>array</term> is an indexed sequence of elements that all share the same data type. Arrays have two fundamental characteristics:
+      An array is an indexed sequence of elements that all share the same data type. Arrays have two fundamental characteristics:
       <ol>
         <li>
           <p>
-            <strong>Homogeneous:</strong> Every element in the array must be of the exact same data type (all <c>int</c>, all <c>double</c>, all <c>String</c>, etc.). You cannot mix data types in the same array.
+            Homogeneous: Every element in the array must be of the exact same data type (all <c>int</c>, all <c>double</c>, all <c>String</c>, etc.). You cannot mix data types in the same array.
           </p>
         </li>
         <li>
           <p>
-            <strong>Fixed Size:</strong> Once an array is created, its capacity is permanently fixed. It cannot grow or shrink while your program runs.
+            Fixed Size: Once an array is created, its capacity is permanently fixed. It cannot grow or shrink while your program runs.
           </p>
         </li>
       </ol>
     </p>
 
     <p>
-      Because arrays in Java are objects, creating an array is a two-part process: <term>declaration</term> (naming the variable) and <term>instantiation</term> (allocating the memory). As with any object, you can do this in two lines of code or combine declaration and instantiation into one line.
+      Because arrays in Java are objects, creating an array is a two-part process: declaration (naming the variable) and instantiation (allocating the memory). As with any object, you can do this in two lines of code or combine declaration and instantiation into one line.
     </p>
 
     <p>
@@ -87,7 +87,7 @@ Average AQI: 77.9</output>
     <program language="java"><![CDATA[aqiReadings = new int[7];]]></program>
 
     <p>
-      The integer inside the brackets (<c>7</c>) is the array’s <term>length</term>. It tells Java to allocate enough memory on the heap to hold exactly seven integers. The assignment statement assigns the address of this memory to <c>aqiReadings</c>.
+      The integer inside the brackets (<c>7</c>) is the array’s length. It tells Java to allocate enough memory on the heap to hold exactly seven integers. The assignment statement assigns the address of this memory to <c>aqiReadings</c>.
     </p>
 
     <p>
@@ -113,6 +113,28 @@ Point[] points = new Point[50];]]></program>
     <program language="java"><![CDATA[final int SIZE = 5;
 double[] numbers = new double[SIZE];
 double[] twiceNumbers = new double[2 * SIZE];]]></program>
+
+<remark xml:id="py-lists-vs-arrays">
+      <title>Python Lists vs. Java Arrays</title>
+      <p>
+        If you are coming from Python, much of what you already know about Python <c>list</c>s carries over directly to Java arrays: both use zero-based indexing in square brackets (<c>aqiReadings[0]</c>), and both let you read or update elements in a loop by stepping through valid indices.
+      </p>
+      <p>
+        The key difference is that Java arrays are strictly more limited in two ways:
+        <ul>
+          <li>
+            <p>
+              Homogeneous data type: A Python list can mix an <c>int</c>, a <c>String</c>, and a <c>boolean</c> in the same list. A Java array can hold only one declared type (such as all <c>int</c> values or all <c>String</c> references).
+            </p>
+          </li>
+          <li>
+            <p>
+              Fixed size: In Python, you can grow or shrink a list on the fly with <c>.append()</c> or <c>.pop()</c>. In Java, once an array is created with <c>new</c>, its length cannot change. (Later, you will see Java's <c>ArrayList</c>, which behaves much more like a resizable Python list.)
+            </p>
+          </li>
+        </ul>
+      </p>
+    </remark>
   </subsection>
 
   <!-- ============================================================ -->
@@ -122,7 +144,7 @@ double[] twiceNumbers = new double[2 * SIZE];]]></program>
     <title>The Array Memory Model (Stack vs. Heap)</title>
 
     <p>
-      To understand how arrays function in Java, it’s helpful to look under the hood at memory. Just like the objects you created in Chapter 6, arrays always live on the <term>heap</term>, while local reference variables live on the <term>call stack</term>.
+      To understand how arrays function in Java, it’s helpful to look under the hood at memory. Just like the objects you created in Chapter 6, arrays always live on the heap, while local reference variables live on the call stack.
     </p>
 
     <figure xml:id="figure-array-memory-model">
@@ -157,7 +179,7 @@ double[] twiceNumbers = new double[2 * SIZE];]]></program>
         </li>
         <li>
           <p>
-            <strong>Default Initialization:</strong> Java guarantees that every element in a newly allocated array is automatically initialized to its type’s default value:
+            Default Initialization: Java guarantees that every element in a newly allocated array is automatically initialized to its type’s default value:
             <ul>
               <li><p>Numeric primitives (<c>int</c>, <c>double</c>, etc.) default to <c>0</c> or <c>0.0</c>.</p></li>
               <li><p><c>boolean</c> elements default to <c>false</c>.</p></li>
@@ -176,7 +198,7 @@ double[] twiceNumbers = new double[2 * SIZE];]]></program>
     <title>Indexing: Accessing and Modifying Elements</title>
 
     <p>
-      Individual elements within an array are accessed using <term>subscript notation</term>: the name of the array followed by an index enclosed in square brackets <c>[]</c>. The index must be an integer expression and is often a literal or variable, but can be any expression that evaluates to an integer.
+      Individual elements within an array are accessed using subscript notation: the name of the array followed by an index enclosed in square brackets <c>[]</c>. The index must be an integer expression and is often a literal or variable, but can be any expression that evaluates to an integer.
     </p>
 
     <p>
@@ -236,7 +258,7 @@ int difference = aqiReadings[5] - aqiReadings[4]; // 142 - 38 = 104]]></program>
       <title>The Index</title>
 
       <p>
-        The <term>index</term> is an address (or offset). It is an integer expression that evaluates to <c>0</c> through the array <c>length - 1</c>. (If it’s outside that range, there’s a fatal problem with the code.) Think of the index as part of the name of a variable. <c>aqiReadings</c>, for example, is an entire array. If we add an index in brackets, such as <c>aqiReadings[2]</c>, we have the name of one of the AQI reading variables in <c>aqiReadings</c> (e.g., <c>aqiReadings[2]</c> is the reading for Tuesday). We use an index to get at specific locations in the array, either to assign values to them, or to use them in expressions.
+        The index is an address (or offset). It is an integer expression that evaluates to <c>0</c> through the array <c>length - 1</c>. (If it’s outside that range, there’s a fatal problem with the code.) Think of the index as part of the name of a variable. <c>aqiReadings</c>, for example, is an entire array. If we add an index in brackets, such as <c>aqiReadings[2]</c>, we have the name of one of the AQI reading variables in <c>aqiReadings</c> (e.g., <c>aqiReadings[2]</c> is the reading for Tuesday). We use an index to get at specific locations in the array, either to assign values to them, or to use them in expressions.
       </p>
     </subsubsection>
 
@@ -244,7 +266,7 @@ int difference = aqiReadings[5] - aqiReadings[4]; // 142 - 38 = 104]]></program>
       <title>The Array Element</title>
 
       <p>
-        If we have an expression that includes an array name sub index, e.g., <c>aqiReadings[2]</c>, then it refers to the value (or <term>element</term>) at that location. We can put the expression <c>arrayName[index]</c>, e.g., <c>aqiReadings[2]</c>, anywhere we put an expression of the array’s data type. Consider our prior examples, and how a variable in each array is used in an expression requiring a value of the array type:
+        If we have an expression that includes an array name sub index, e.g., <c>aqiReadings[2]</c>, then it refers to the value (or element) at that location. We can put the expression <c>arrayName[index]</c>, e.g., <c>aqiReadings[2]</c>, anywhere we put an expression of the array’s data type. Consider our prior examples, and how a variable in each array is used in an expression requiring a value of the array type:
       </p>
 
       <program language="java"><![CDATA[boolean[] flags = new boolean[3];
@@ -273,7 +295,7 @@ if (points[0].equals(points[1])) { ... }
 double distance = points[1].distanceFromOrigin();]]></program>
 
       <p>
-        Don’t worry if the syntax in the last two array examples (<c>String[] names</c> and <c>Point[] points</c>) is a little intimidating. We will go over arrays of objects in detail in an upcoming section. For now, focus on the idea that <c>arrayName[index]</c> is a variable of <c>arrayName</c>’s type, and you can put it anywhere you can put an expression of that type. Try mentally substituting in a simple variable name in each example, e.g., <c>if (rate &gt; 2.5)</c>, think about the data type of the simple variable, and then compare it to the array version.
+        Don’t worry if the syntax in the last two array examples (<c>String[] names</c> and <c>Point[] points</c>) is a little intimidating. We will go over arrays of objects in detail in <xref ref="sec-7-8-arrays-of-objects"/>. For now, focus on the idea that <c>arrayName[index]</c> is a variable of <c>arrayName</c>’s type, and you can put it anywhere you can put an expression of that type. Try mentally substituting in a simple variable name in each example, e.g., <c>if (rate &gt; 2.5)</c>, think about the data type of the simple variable, and then compare it to the array version.
       </p>
     </subsubsection>
 
@@ -281,7 +303,7 @@ double distance = points[1].distanceFromOrigin();]]></program>
       <title>The Array Location</title>
 
       <p>
-        If we have an array name sub index on the left of an assignment statement, then <c>arrayName[index]</c> refers to the <term>location</term> in the array. The expression on the right will be assigned into that location in the array. The expression on the right must be of the same data type as our array. These assignment statements assign into our arrays:
+        If we have an array name sub index on the left of an assignment statement, then <c>arrayName[index]</c> refers to the location in the array. The expression on the right will be assigned into that location in the array. The expression on the right must be of the same data type as our array. These assignment statements assign into our arrays:
       </p>
 
       <program language="java"><![CDATA[boolean[] flags = new boolean[3];
@@ -305,7 +327,7 @@ points[0] = new Point(0, 100);
 points[1] = new Point(points[0]);]]></program>
 
       <p>
-        It might be a little easier to think about assigning into an array location! Compare the data type of the expressions on the right of each assignment with the data type of the array declarations above.
+        Compare the data type of the expressions on the right of each assignment with the data type of the array declarations above.
       </p>
     </subsubsection>
   </subsection>
@@ -321,7 +343,7 @@ points[1] = new Point(points[0]);]]></program>
     </p>
 
     <p>
-      The name of an individual array location is formed by combining the array name and an index. We can therefore use a loop to visit each element, with the loop control variable taking on the index values. This pattern is a <term>stepper</term> pattern<mdash />the index begins at <c>0</c> and increments by <c>1</c> until it reaches <c>length - 1</c>. A natural choice for a stepper-controlled loop is a <c>for</c> loop.
+      The name of an individual array location is formed by combining the array name and an index. We can therefore use a loop to visit each element, with the loop control variable taking on the index values. This pattern is a stepper pattern<mdash />the index begins at <c>0</c> and increments by <c>1</c> until it reaches <c>length - 1</c>. A natural choice for a stepper-controlled loop is a <c>for</c> loop.
     </p>
 
     <p>
@@ -388,7 +410,7 @@ System.out.println(aqiReadings[7]); // RUNTIME ERROR!]]></program>
     </console>
 
     <p>
-      The most frequent cause of this exception is the classic off-by-one fencepost error in loop conditions:
+      The most frequent cause of this exception is the classic off-by-one error in loop conditions:
     </p>
 
     <program language="java"><![CDATA[// BUG: Uses <= instead of <
@@ -405,7 +427,7 @@ for (int i = 0; i <= aqiReadings.length; i++) {
     <title>Array Initializer Lists (Array Literals)</title>
 
     <p>
-      When you already know the initial values that belong in an array at the time you write your code, Java provides a convenient shortcut called an <term>array initializer</term> (or array constant).
+      When you already know the initial values that belong in an array at the time you write your code, Java provides a convenient shortcut called an array initializer (or array constant).
     </p>
 
     <p>
@@ -501,7 +523,167 @@ Days Exceeding Average:
     </p>
 
     <p>
-      Notice that we use a second array, <c>String[] dayNames</c>, to store the name of the equivalent day in the <c>aqiReadings</c> array. These arrays are linked by index. The value at index <c>0</c> in <c>dayNames</c> is <c>"Sun"</c>, and this corresponds to the Sunday reading in <c>aqiReadings</c>, also at index <c>0</c>. This is called a <term>parallel array</term>, and we will explore parallel arrays further in an upcoming section.
+      Notice that we use a second array, <c>String[] dayNames</c>, to store the name of the equivalent day in the <c>aqiReadings</c> array. These arrays are linked by index. The value at index <c>0</c> in <c>dayNames</c> is <c>"Sun"</c>, and this corresponds to the Sunday reading in <c>aqiReadings</c>, also at index <c>0</c>. This is called a parallel array, and we will explore parallel arrays further in an upcoming section.
     </p>
+
+    <reading-questions xml:id="checkpoint-7-2">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-7-2-default-init" label="checkpoint-7-2-default-init">
+        <title>Array Allocation and Default Values</title>
+        <statement>
+          <p>
+            After executing <c>double[] temps = new double[4];</c>, where is the array stored and what is the value of <c>temps[3]</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>The array lives on the heap with <c>temps</c> referencing it from the stack, and <c>temps[3]</c> holds <c>0.0</c>.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Arrays are objects allocated on the heap, and numeric floating-point elements default to <c>0.0</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>The array lives directly on the call stack inside <c>main</c>, and <c>temps[3]</c> is uninitialized until assigned.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Only the reference variable <c>temps</c> lives on the stack; the array elements live on the heap and are default-initialized.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>The array lives in the static segment with fixed capacity, and <c>temps[3]</c> holds <c>null</c> until assigned.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Arrays created with <c>new</c> live on the heap, and <c>double</c> elements default to <c>0.0</c>, not <c>null</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>The array lives on the heap with four slots, and reading <c>temps[3]</c> throws an <c>ArrayIndexOutOfBoundsException</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. For an array of length <c>4</c>, valid indices are <c>0</c> through <c>3</c>, so <c>temps[3]</c> is the last element.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-2-bounds-check" label="checkpoint-7-2-bounds-check">
+        <title>Looping Without Out-of-Bounds Errors</title>
+        <statement>
+          <p>
+            Why does <c>for (int i = 0; i &lt;= aqiReadings.length; i++)</c> throw an <c>ArrayIndexOutOfBoundsException</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>Because the last valid index is <c>aqiReadings.length - 1</c>, so accessing <c>aqiReadings[aqiReadings.length]</c> exceeds the array bounds.</p>
+            </statement>
+            <feedback>
+              <p>Correct! With zero-based indexing, a 7-element array has valid indices <c>0</c> through <c>6</c>; the loop condition must use <c>&lt;</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Because <c>length</c> is a method on arrays, so omitting parentheses (<c>length()</c>) causes a runtime bounds error.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. On arrays, <c>length</c> is a <c>final</c> field (no parentheses), whereas <c>String</c> uses <c>length()</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Because Java arrays start at index <c>1</c>, so starting the stepper variable <c>i</c> at <c>0</c> accesses an invalid negative offset.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Java arrays are zero-based, so index <c>0</c> is always the first element.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Because a <c>for</c> loop cannot use the <c>length</c> field after an array is populated with an initializer list.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Every array has a <c>length</c> field regardless of whether it was created with <c>new</c> or an initializer list.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-2-syntax-vs-error" label="checkpoint-7-2-syntax-vs-error">
+        <title>Array Length vs. String Length</title>
+        <statement>
+          <p>
+            Given <c>String[] dayNames = {"Sun", "Mon", "Tue"};</c>, which expression correctly accesses the number of elements in the array?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p><c>dayNames.length</c>, because <c>length</c> is a <c>public final</c> field on every Java array.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Arrays expose a <c>length</c> field without parentheses, whereas <c>String</c> objects expose a <c>length()</c> method.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>dayNames.length()</c>, because <c>dayNames</c> holds <c>String</c> objects and <c>String</c> uses a method.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Calling <c>dayNames[0].length()</c> gets the length of one <c>String</c>, but the array itself uses <c>dayNames.length</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>dayNames.length - 1</c>, because the <c>length</c> field counts only elements after index <c>0</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>dayNames.length - 1</c> is the last valid index (<c>2</c>), not the total number of elements (<c>3</c>).</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>dayNames[3]</c>, because the slot right after the last element stores the array's capacity.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Accessing <c>dayNames[3]</c> throws an <c>ArrayIndexOutOfBoundsException</c>.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-2-terminology-match" label="checkpoint-7-2-terminology-match">
+        <title>Array Terminology</title>
+        <statement>
+          <p>
+            Match each array concept to its description.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise>Index</premise>
+            <response>Zero-based integer offset from <c>0</c> to <c>length - 1</c></response>
+          </match>
+          <match>
+            <premise>Array element</premise>
+            <response>The value retrieved by <c>arrayName[index]</c> in an expression</response>
+          </match>
+          <match>
+            <premise>Array initializer</premise>
+            <response>Curly-brace list <c>{...}</c> that allocates and fills an array at declaration</response>
+          </match>
+          <match>
+            <premise>Parallel arrays</premise>
+            <response>Two or more arrays linked by sharing the same index for related data</response>
+          </match>
+        </cardsort>
+      </exercise>
+    </reading-questions>
   </subsection>
 </section>
