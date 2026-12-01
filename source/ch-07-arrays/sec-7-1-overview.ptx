@@ -59,7 +59,7 @@
       </li>
       <li>
         <p>
-          <xref ref="sec-7-4-arrays-methods" /> Arrays and Methods<mdash />Passing array references into methods, reference mutation, and returning newly instantiated arrays.
+          <xref ref="sec-7-4-arrays-and-methods" /> Arrays and Methods<mdash />Passing array references into methods, reference mutation, and returning newly instantiated arrays.
         </p>
       </li>
       <li>

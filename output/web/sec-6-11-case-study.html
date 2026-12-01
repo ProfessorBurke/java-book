@@ -1604,9 +1604,9 @@ eBookConfig.enable_chatcodes =  false;
         System.out.println();
 
         // Independent bakers prepare their respective batches
-        RecipeBatch batch1 = new RecipeBatch("Country Sourdough", 4, 7.50, 0.75); // 45 min
-        RecipeBatch batch2 = new RecipeBatch("Dark Rye Boule",    2, 4.20, 0.50); // 30 min
-        RecipeBatch batch3 = new RecipeBatch("Brioche Rolls",     4, 8.80, 0.60); // 36 min
+        RecipeBatch batch1 = new RecipeBatch("Pain Haïtien", 12, 5.25, 0.45, deckOven);
+        RecipeBatch batch2 = new RecipeBatch("Pandesal Rolls", 24, 4.80, 0.35, deckOven);
+        RecipeBatch batch3 = new RecipeBatch("Pan Dulce (Conchas)", 18, 6.50, 0.40, deckOven);
 
         RecipeBatch[] schedule = { batch1, batch2, batch3 };
 
@@ -1686,7 +1686,7 @@ eBookConfig.enable_chatcodes =  false;
 </div>
 <ul data-component="multiplechoice" class="exercise-interactives" id="rs-checkpoint-6-11-collaboration" data-multipleanswers="false" data-random="">
 <li data-component="answer" id="rs-checkpoint-6-11-collaboration_opt_a" data-correct="">
-<div class="para" id="checkpoint-6-11-collaboration-3-1-1-1">Because <code class="code-inline tex2jax_ignore">totalHoursRun</code> is <code class="code-inline tex2jax_ignore">private</code> in <code class="code-inline tex2jax_ignore">Oven</code>, so <code class="code-inline tex2jax_ignore">RecipeBatch</code> must collaborate through <code class="code-inline tex2jax_ignore">Oven</code>’s public method to preserve encapsulation.</div>
+<div class="para" id="checkpoint-6-11-collaboration-3-1-1-1">Because <code class="code-inline tex2jax_ignore">totalHoursRun</code> is <code class="code-inline tex2jax_ignore">private</code> in <code class="code-inline tex2jax_ignore">Oven</code>, so <code class="code-inline tex2jax_ignore">RecipeBatch</code> must collaborate through <code class="code-inline tex2jax_ignore">Oven</code>’s public method to preserve encapsulation and information hiding.</div>
 </li>
 <li data-component="feedback" id="rs-checkpoint-6-11-collaboration_opt_a">
 <div class="para" id="checkpoint-6-11-collaboration-3-1-2-1">Correct! Keeping <code class="code-inline tex2jax_ignore">totalHoursRun</code> private ensures <code class="code-inline tex2jax_ignore">Oven</code>’s validation logic in <code class="code-inline tex2jax_ignore">recordRunTime</code> always runs.</div>
@@ -1735,7 +1735,7 @@ eBookConfig.enable_chatcodes =  false;
 </h4>
 <div class="ptx-runestone-container"><div class="runestone parsons_section" style="max-width: none;"><div data-component="parsons" class="parsons" id="rs-checkpoint-6-11-parsons-class">
 <div class="parsons_question parsons-text">
-<div class="para" id="checkpoint-6-11-parsons-class-2-1">Arrange the lines below to implement the <code class="code-inline tex2jax_ignore">Mixer</code> class matching this UML specification: fields <code class="code-inline tex2jax_ignore">- model : String</code> and <code class="code-inline tex2jax_ignore">- capacityQuarts : int</code>; constructor <code class="code-inline tex2jax_ignore">+ Mixer(model : String, capacityQuarts : int)</code>; and accessor <code class="code-inline tex2jax_ignore">+ getCapacityQuarts() : int</code>. Watch out for two distractor blocks.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-6-11-parsons-class-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="checkpoint-6-11-parsons-class-2-1">Arrange the lines below to implement the <code class="code-inline tex2jax_ignore">Mixer</code> class matching this UML specification: fields <code class="code-inline tex2jax_ignore">- model : String</code> and <code class="code-inline tex2jax_ignore">- capacityQuarts : int</code>; constructor <code class="code-inline tex2jax_ignore">+ Mixer(model : String, capacityQuarts : int)</code>; and accessor <code class="code-inline tex2jax_ignore">+ getCapacityQuarts() : int</code>. You will not need all of the blocks.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-6-11-parsons-class-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div>
 <pre class="parsonsblocks" data-question_label="" style="visibility: hidden;" data-language="java" data-noindent="true">public class Mixer {
@@ -1743,6 +1743,7 @@ eBookConfig.enable_chatcodes =  false;
     private String model;
     private int capacityQuarts;
 ---
+    public String model;
     public int capacityQuarts; #distractor
 ---
     public Mixer(String model, int capacityQuarts) {
