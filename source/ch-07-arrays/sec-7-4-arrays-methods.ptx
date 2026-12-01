@@ -19,7 +19,7 @@
     </p>
 
     <p>
-      Where do those arguments come from? When someone launches a Java program from a command-line terminal, they can type extra text after the program’s name to pass configuration details right at startup<mdash />for example, a file name to open or a city to look up:
+      Where do those arguments come from? When someone launches a Java program from a command-line terminal, they can type extra text after the program’s name to pass configuration details right at startup<mdash />for example, a city to look up or the number of days to record:
     </p>
 
     <console>
@@ -27,7 +27,7 @@
     </console>
 
     <p>
-      The Java Virtual Machine automatically splits that extra text on spaces, packages each word into a <c>String</c> array, and passes that array into <c>main</c> as <c>args</c>. In the example above, <c>args.length</c> would be <c>2</c>, with <c>args[0]</c> holding <c>"Providence"</c> and <c>args[1]</c> holding <c>"7"</c>. (In Eclipse, you can supply these same values in <term>Run Configurations</term> under the <term>(x)= Arguments</term> tab, inside the <term>Program arguments</term> box<mdash />right above the <term>VM arguments</term> box where we added <c>-ea</c> for assertions.) If you launch a program without any startup arguments, as we have in all our programs so far, Java simply passes an empty, zero-length array. (Drop <c>System.out.println(args.length);</c> at the top of any <c>main</c> method and, unless you pass in arguments, your program will print <c>0</c> in the console.)
+      The Java Virtual Machine automatically splits that extra text on spaces, packages each word into a <c>String</c> array, and passes that array into <c>main</c> as <c>args</c>. In the example above, <c>args.length</c> would be <c>2</c>, with <c>args[0]</c> holding <c>"Providence"</c> and <c>args[1]</c> holding <c>"7"</c>. (In Eclipse, you can supply these same values in <c>Run Configurations</c> under the <c>(x)= Arguments</c> tab, inside the <c>Program arguments</c> box<mdash />right above the <c>VM arguments</c> box where we added <c>-ea</c> for assertions.) If you launch a program without any startup arguments, as we have in all our programs so far, Java simply passes an empty, zero-length array. (Drop <c>System.out.println(args.length);</c> at the top of any <c>main</c> method and, unless you pass in arguments, your program will print <c>0</c> in the console.)
     </p>
 
     <p>
@@ -305,7 +305,7 @@ daysOver = getFlags(weeklyReadings, weeklyAverage);]]></program>
     </figure>
 
     <p>
-      As with other objects, if you want to copy the data of an array, you need to make a deep copy. Unfortunately, there is no array copy constructor. To copy an array, if it is an array of primitive values, you can use the static <c>copyOf</c> method in the <c>Arrays</c> class. (For arrays of objects, <c>Arrays.copyOf</c> creates only a shallow copy of the references; we will revisit deep copying arrays of objects in an upcoming section.) <xref ref="listing-array-copy" /> is a version of <xref ref="listing-array-alias" /> that copies <c>aqiReadings</c>:
+      As with other objects, if you want to copy the data of an array, you need to make a deep copy. Unfortunately, there is no array copy constructor. To copy an array, if it is an array of primitive values, you can use the static <c>copyOf</c> method in the <c>Arrays</c> class. (For arrays of objects, <c>Arrays.copyOf</c> creates only a shallow copy of the references; we will revisit deep copying arrays of objects in <xref ref = "sec-7-8-arrays-of-objects" />.) <xref ref="listing-array-copy" /> is a version of <xref ref="listing-array-alias" /> that copies <c>aqiReadings</c>:
     </p>
 
     <listing xml:id="listing-array-copy">
@@ -334,5 +334,165 @@ public class ArrayCopy {
     <p>
       In <xref ref="listing-array-copy" />, rather than using the assignment operator to alias an array, we’re invoking the <c>Arrays.copyOf</c> method after importing <c>java.util.Arrays</c>. The <c>copyOf</c> method takes two arguments: the array to be copied and the size of the new array. We are passing in <c>aqiReadings.length</c> for the size so we have an exact copy of <c>aqiReadings</c>. However, if we passed in a smaller size, we would have a truncated copy, and if we passed in a larger size, the end of the array would be padded with zeroes. (The padding value depends on the data type of the array.)
     </p>
+
+    <reading-questions xml:id="checkpoint-7-4">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-7-4-pass-array" label="checkpoint-7-4-pass-array">
+        <title>Passing Arrays to Methods</title>
+        <statement>
+          <p>
+            When <c>averageReadings(weeklyReadings)</c> is called in <c>main</c>, what is copied into the <c>readings</c> parameter on the call stack?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>A copy of the heap memory address stored in <c>weeklyReadings</c>, so <c>readings</c> points to the same array on the heap.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Java passes the reference address by value, so both variables reference the same heap array.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>A brand-new duplicate of every <c>int</c> element in <c>weeklyReadings</c>, allocated as a second array on the heap.</p>
+            </statement>
+            <feedback>
+              <p>Not quite. Passing an array does not copy its elements; both <c>weeklyReadings</c> and <c>readings</c> share one heap array.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>All seven <c>int</c> values placed directly inside <c>averageReadings</c>'s stack frame without using the heap at all.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Arrays always live on the heap, and only the reference address is stored on the stack.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>A <c>null</c> reference until <c>averageReadings</c> allocates space for the array using the <c>new</c> keyword.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. The array is already allocated in <c>main</c>, and its heap address is copied into <c>readings</c>.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-4-return-array" label="checkpoint-7-4-return-array">
+        <title>Returning Arrays Without Pre-Allocation</title>
+        <statement>
+          <p>
+            Suppose you write <c>boolean[] daysOver = new boolean[weeklyReadings.length];</c> and immediately follow it with <c>daysOver = getFlags(weeklyReadings, weeklyAverage);</c>. What happens to the array created on the first line?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>It becomes unreachable on the heap and is marked for garbage collection once <c>daysOver</c> is reassigned to <c>getFlags</c>'s returned array.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Since <c>getFlags</c> allocates and returns its own <c>boolean[]</c>, pre-allocating one in <c>main</c> wastes memory.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>It is filled in place by <c>getFlags</c>, which automatically reuses the heap memory already referenced by <c>daysOver</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>getFlags</c> allocates a new <c>boolean[]</c> with <c>new</c> and returns that new address, overwriting <c>daysOver</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>It causes a compiler error because Java forbids reassigning an array variable after it has been initialized with <c>new</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Array reference variables can be reassigned freely; the issue is an unnecessary heap allocation.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>It stays referenced alongside the new array so that <c>daysOver</c> holds twice as many elements as <c>weeklyReadings</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. A reference variable holds only one heap address at a time, so reassigning it abandons the earlier array.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-4-alias-vs-copy" label="checkpoint-7-4-alias-vs-copy">
+        <title>Aliasing vs. <c>Arrays.copyOf</c></title>
+        <statement>
+          <p>
+            After running <c>int[] a = {45, 68, 112}; int[] b = a; int[] c = Arrays.copyOf(a, a.length); b[0] = 500; c[1] = 999;</c>, what are the values of <c>a[0]</c> and <c>a[1]</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p><c>a[0]</c> is <c>500</c> (because <c>b</c> is an alias for <c>a</c>), and <c>a[1]</c> is <c>68</c> (because <c>c</c> is a separate copy).</p>
+            </statement>
+            <feedback>
+              <p>Correct! Modifying <c>b[0]</c> mutates the shared array referenced by <c>a</c>, whereas modifying <c>c[1]</c> affects only the copy.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>a[0]</c> is <c>45</c> (because <c>b</c> is a copy of <c>a</c>), and <c>a[1]</c> is <c>68</c> (because <c>c</c> is also a separate copy).</p>
+            </statement>
+            <feedback>
+              <p>Not quite. Assigning <c>int[] b = a;</c> creates an alias to the same heap array rather than a copy.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>a[0]</c> is <c>500</c> (because <c>b</c> is an alias for <c>a</c>), and <c>a[1]</c> is <c>999</c> (because <c>c</c> is also an alias for <c>a</c>).</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>Arrays.copyOf</c> allocates a new array on the heap, so changing <c>c[1]</c> leaves <c>a[1]</c> untouched.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>a[0]</c> is <c>45</c> (because <c>b</c> is local to the stack), and <c>a[1]</c> is <c>999</c> (because <c>Arrays.copyOf</c> shares the heap).</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Those behaviors are reversed: <c>b = a</c> shares the heap array, while <c>Arrays.copyOf</c> creates a separate one.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-4-concepts-match" label="checkpoint-7-4-concepts-match">
+        <title>Arrays and Methods Concepts</title>
+        <statement>
+          <p>
+            Match each array behavior to its outcome in memory.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise><c>String[] args</c> with no startup arguments</premise>
+            <response>Passes a zero-length array (<c>args.length == 0</c>)</response>
+          </match>
+          <match>
+            <premise>Calling <c>getFlags(...)</c> without assigning the result</premise>
+            <response>Leaves the returned array unreachable for garbage collection</response>
+          </match>
+          <match>
+            <premise><c>int[] readingsAlias = aqiReadings;</c></premise>
+            <response>Copies the heap address so both variables share one array</response>
+          </match>
+          <match>
+            <premise><c>Arrays.copyOf(aqiReadings, 10)</c></premise>
+            <response>Creates a new 10-element copy padded with zeroes</response>
+          </match>
+        </cardsort>
+      </exercise>
+    </reading-questions>
   </subsection>
 </section>
