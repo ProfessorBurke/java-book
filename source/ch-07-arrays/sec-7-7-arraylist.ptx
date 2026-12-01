@@ -83,7 +83,7 @@ System.out.println(roster);          // Prints [Quanah, Devon, Priya]]]></progra
     <ul>
       <li>
         <p>
-          <c>size()</c> tracks only the elements you have added (just like the <c>count</c> variable we maintained manually in Section 7.6), not the internal array's capacity.
+          <c>size()</c> tracks only the elements you have added (just like the <c>count</c> variable we maintained manually in <xref ref="sec-7-6-partially-filled-arrays" />), not the internal array's capacity.
         </p>
       </li>
       <li>
@@ -525,7 +525,7 @@ for (int i = 0; i < scores.size(); i++) {
       </li>
       <li>
         <p>
-          You are working with multidimensional grids (such as a two-dimensional table or image pixels, covered in Section 7.9) or native C/C++ libraries.
+          You are working with multidimensional grids (such as a two-dimensional table or image pixels, covered in <xref ref="sec-7-9-two-dimensional-arrays" />) or native C/C++ libraries.
         </p>
       </li>
     </ul>
@@ -551,5 +551,165 @@ for (int i = 0; i < scores.size(); i++) {
         </p>
       </li>
     </ul>
+
+    <reading-questions xml:id="checkpoint-7-7">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-7-7-wrapper-types" label="checkpoint-7-7-wrapper-types">
+        <title>Wrapper Classes and Autoboxing</title>
+        <statement>
+          <p>
+            Why does <c>ArrayList&lt;int&gt; scores = new ArrayList&lt;&gt;();</c> fail to compile, whereas <c>ArrayList&lt;Integer&gt;</c> works with <c>scores.add(95);</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p><c>ArrayList</c> only stores object references, so it requires the <c>Integer</c> wrapper class, and Java autoboxes <c>95</c> into an <c>Integer</c>.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Generic collections cannot hold primitive types directly; autoboxing wraps <c>95</c> in an <c>Integer</c> object automatically.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>ArrayList</c> stores primitives only after you pass an initial capacity inside <c>new ArrayList&lt;int&gt;(10)</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Passing an initial capacity does not allow primitive type arguments in <c>ArrayList&lt;...&gt;</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>Integer</c> allocates elements on the call stack instead of the heap, whereas <c>int</c> is too large for an <c>ArrayList</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Both <c>ArrayList</c> and its <c>Integer</c> elements live on the heap, and <c>Integer</c> is actually larger than a primitive <c>int</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>scores.add(95)</c> converts <c>95</c> into a <c>String</c> object first because <c>ArrayList</c> holds text values only.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>ArrayList&lt;Integer&gt;</c> holds <c>Integer</c> objects, not <c>String</c> objects.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-7-removing-backward" label="checkpoint-7-7-removing-backward">
+        <title>Removing Elements While Iterating</title>
+        <statement>
+          <p>
+            Given <c>scores</c> holding <c>[85, 42, 30, 90]</c>, why does a forward <c>for</c> loop (<c>i = 0; i &lt; scores.size(); i++</c>) leave <c>30</c> in the list when removing scores below <c>60</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>Removing <c>42</c> at index <c>1</c> shifts <c>30</c> left into index <c>1</c>, and then <c>i++</c> advances to index <c>2</c>, skipping <c>30</c>.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Iterating backward from <c>size() - 1</c> down to <c>0</c> (or adjusting <c>i</c> on removal) prevents skipping shifted elements.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Calling <c>scores.remove(1)</c> replaces <c>42</c> with <c>0</c> without shifting any elements, so <c>30</c> is never compared.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>ArrayList.remove(index)</c> removes the element and shifts all subsequent elements left by one position.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Calling <c>scores.remove(i)</c> inside a standard <c>for</c> loop throws a <c>ConcurrentModificationException</c> before checking <c>30</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>ConcurrentModificationException</c> occurs when calling <c>remove</c> inside an enhanced <c>for</c> loop, not an indexed <c>for</c> loop.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>The loop condition <c>i &lt; scores.size()</c> freezes <c>size()</c> at <c>4</c> and ignores elements that shift leftward.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>scores.size()</c> is re-evaluated on every iteration; the bug happens because <c>i++</c> skips the element that shifted into index <c>1</c>.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-7-array-vs-arraylist" label="checkpoint-7-7-array-vs-arraylist">
+        <title>Choosing Between Arrays and ArrayList</title>
+        <statement>
+          <p>
+            When is a standard <c>int[]</c> array a better choice than <c>ArrayList&lt;Integer&gt;</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>When the number of elements is fixed in advance and you want minimal heap memory overhead for primitive numbers.</p>
+            </statement>
+            <feedback>
+              <p>Correct! A primitive array avoids wrapper-object allocation and resizing overhead when the size is known upfront.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>When you are reading an unknown number of integers from a file and need the collection to grow automatically.</p>
+            </statement>
+            <feedback>
+              <p>Not quite—when the count is unknown in advance, <c>ArrayList</c> is the better fit because it resizes automatically.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>When you frequently insert and delete elements in the middle without writing your own shifting loops.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>ArrayList</c> provides built-in <c>add(index, item)</c> and <c>remove(index)</c> shifting, whereas arrays require manual loops.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>When you want <c>System.out.println(arr)</c> to print the elements directly without calling <c>Arrays.toString()</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Printing a standard array directly displays its class and hash code, whereas <c>ArrayList</c> formats its elements automatically.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-7-methods-match" label="checkpoint-7-7-methods-match">
+        <title>ArrayList Operations</title>
+        <statement>
+          <p>
+            Match each <c>ArrayList</c> expression to its behavior.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise><c>list.size()</c></premise>
+            <response>Returns the number of elements currently stored</response>
+          </match>
+          <match>
+            <premise><c>list.set(1, "Mishki")</c></premise>
+            <response>Replaces the element at index <c>1</c> without changing <c>size()</c></response>
+          </match>
+          <match>
+            <premise><c>list.add(1, "Elena")</c></premise>
+            <response>Inserts at index <c>1</c> and shifts later elements right</response>
+          </match>
+          <match>
+            <premise><c>list.remove(2)</c></premise>
+            <response>Deletes index <c>2</c> and shifts later elements left</response>
+          </match>
+        </cardsort>
+      </exercise>
+    </reading-questions>
   </subsection>
 </section>

@@ -1021,7 +1021,10 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="sec-7-7-arraylist.html#subsubsec-7-7-3-3-removing-while-iterating" class="internal"><span class="codenumber">7.7.3.3</span> <span class="title">Removing Elements While Iterating</span></a></div></li>
 </ul>
 </li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-7-7-arraylist.html#subsec-7-7-4-tradeoffs" class="internal"><span class="codenumber">7.7.4</span> <span class="title">Trade-offs: Fixed Arrays vs. ArrayList</span></a></div></li>
+<li class="toc-item toc-subsection">
+<div class="toc-title-box"><a href="sec-7-7-arraylist.html#subsec-7-7-4-tradeoffs" class="internal"><span class="codenumber">7.7.4</span> <span class="title">Trade-offs: Fixed Arrays vs. ArrayList</span></a></div>
+<ul id="ptx-toc-group-subsec-7-7-4-tradeoffs" class="structural toc-item-list"><li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="sec-7-7-arraylist.html#checkpoint-7-7" class="internal"><span class="codenumber">7.7.4</span> <span class="title">Checkpoint</span></a></div></li></ul>
+</li>
 </ul>
 </li>
 <li class="toc-item toc-section">
@@ -1646,7 +1649,144 @@ for (int i = 0; i &lt; scores.size(); i++) {
 <div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec-7-7-4-tradeoffs-7-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
 </ul>
-<div class="autopermalink" aria-hidden="true" data-description="Subsection 7.7.4: Trade-offs: Fixed Arrays vs. ArrayList"><a tabindex="-1" href="#subsec-7-7-4-tradeoffs" title="Copy heading and permalink for Subsection 7.7.4: Trade-offs: Fixed Arrays vs. ArrayList" aria-label="Copy heading and permalink for Subsection 7.7.4: Trade-offs: Fixed Arrays vs. ArrayList">🔗</a></div>
+<section class="reading-questions" id="checkpoint-7-7">
+<h3 class="heading hide-type">
+<span class="type">Reading Questions</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Checkpoint</span>
+</h3>
+<article class="exercise exercise-like" id="checkpoint-7-7-wrapper-types"><h4 class="heading">
+<span class="codenumber">1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Wrapper Classes and Autoboxing.</span>
+</h4>
+<div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
+<div class="exercise-statement">
+<div class="para" id="checkpoint-7-7-wrapper-types-2-1">Why does <code class="code-inline tex2jax_ignore">ArrayList&lt;int&gt; scores = new ArrayList&lt;&gt;();</code> fail to compile, whereas <code class="code-inline tex2jax_ignore">ArrayList&lt;Integer&gt;</code> works with <code class="code-inline tex2jax_ignore">scores.add(95);</code>?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-7-7-wrapper-types-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<ul data-component="multiplechoice" class="exercise-interactives" id="rs-checkpoint-7-7-wrapper-types" data-multipleanswers="false" data-random="">
+<li data-component="answer" id="rs-checkpoint-7-7-wrapper-types_opt_a" data-correct="">
+<div class="para" id="checkpoint-7-7-wrapper-types-3-1-1-1">
+<code class="code-inline tex2jax_ignore">ArrayList</code> only stores object references, so it requires the <code class="code-inline tex2jax_ignore">Integer</code> wrapper class, and Java autoboxes <code class="code-inline tex2jax_ignore">95</code> into an <code class="code-inline tex2jax_ignore">Integer</code>.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-7-7-wrapper-types_opt_a">
+<div class="para" id="checkpoint-7-7-wrapper-types-3-1-2-1">Correct! Generic collections cannot hold primitive types directly; autoboxing wraps <code class="code-inline tex2jax_ignore">95</code> in an <code class="code-inline tex2jax_ignore">Integer</code> object automatically.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-7-7-wrapper-types_opt_b">
+<div class="para" id="checkpoint-7-7-wrapper-types-3-2-1-1">
+<code class="code-inline tex2jax_ignore">ArrayList</code> stores primitives only after you pass an initial capacity inside <code class="code-inline tex2jax_ignore">new ArrayList&lt;int&gt;(10)</code>.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-7-7-wrapper-types_opt_b">
+<div class="para" id="checkpoint-7-7-wrapper-types-3-2-2-1">Incorrect. Passing an initial capacity does not allow primitive type arguments in <code class="code-inline tex2jax_ignore">ArrayList&lt;...&gt;</code>.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-7-7-wrapper-types_opt_c">
+<div class="para" id="checkpoint-7-7-wrapper-types-3-3-1-1">
+<code class="code-inline tex2jax_ignore">Integer</code> allocates elements on the call stack instead of the heap, whereas <code class="code-inline tex2jax_ignore">int</code> is too large for an <code class="code-inline tex2jax_ignore">ArrayList</code>.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-7-7-wrapper-types_opt_c">
+<div class="para" id="checkpoint-7-7-wrapper-types-3-3-2-1">Incorrect. Both <code class="code-inline tex2jax_ignore">ArrayList</code> and its <code class="code-inline tex2jax_ignore">Integer</code> elements live on the heap, and <code class="code-inline tex2jax_ignore">Integer</code> is actually larger than a primitive <code class="code-inline tex2jax_ignore">int</code>.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-7-7-wrapper-types_opt_d">
+<div class="para" id="checkpoint-7-7-wrapper-types-3-4-1-1">
+<code class="code-inline tex2jax_ignore">scores.add(95)</code> converts <code class="code-inline tex2jax_ignore">95</code> into a <code class="code-inline tex2jax_ignore">String</code> object first because <code class="code-inline tex2jax_ignore">ArrayList</code> holds text values only.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-7-7-wrapper-types_opt_d">
+<div class="para" id="checkpoint-7-7-wrapper-types-3-4-2-1">Incorrect. <code class="code-inline tex2jax_ignore">ArrayList&lt;Integer&gt;</code> holds <code class="code-inline tex2jax_ignore">Integer</code> objects, not <code class="code-inline tex2jax_ignore">String</code> objects.</div>
+</li>
+</ul>
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 7.7.4.1: Wrapper Classes and Autoboxing"><a tabindex="-1" href="#checkpoint-7-7-wrapper-types" title="Copy heading and permalink for Reading Question 7.7.4.1: Wrapper Classes and Autoboxing" aria-label="Copy heading and permalink for Reading Question 7.7.4.1: Wrapper Classes and Autoboxing">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="checkpoint-7-7-removing-backward"><h4 class="heading">
+<span class="codenumber">2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Removing Elements While Iterating.</span>
+</h4>
+<div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
+<div class="exercise-statement">
+<div class="para" id="checkpoint-7-7-removing-backward-2-1">Given <code class="code-inline tex2jax_ignore">scores</code> holding <code class="code-inline tex2jax_ignore">[85, 42, 30, 90]</code>, why does a forward <code class="code-inline tex2jax_ignore">for</code> loop (<code class="code-inline tex2jax_ignore">i = 0; i &lt; scores.size(); i++</code>) leave <code class="code-inline tex2jax_ignore">30</code> in the list when removing scores below <code class="code-inline tex2jax_ignore">60</code>?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-7-7-removing-backward-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<ul data-component="multiplechoice" class="exercise-interactives" id="rs-checkpoint-7-7-removing-backward" data-multipleanswers="false" data-random="">
+<li data-component="answer" id="rs-checkpoint-7-7-removing-backward_opt_a" data-correct="">
+<div class="para" id="checkpoint-7-7-removing-backward-3-1-1-1">Removing <code class="code-inline tex2jax_ignore">42</code> at index <code class="code-inline tex2jax_ignore">1</code> shifts <code class="code-inline tex2jax_ignore">30</code> left into index <code class="code-inline tex2jax_ignore">1</code>, and then <code class="code-inline tex2jax_ignore">i++</code> advances to index <code class="code-inline tex2jax_ignore">2</code>, skipping <code class="code-inline tex2jax_ignore">30</code>.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-7-7-removing-backward_opt_a">
+<div class="para" id="checkpoint-7-7-removing-backward-3-1-2-1">Correct! Iterating backward from <code class="code-inline tex2jax_ignore">size() - 1</code> down to <code class="code-inline tex2jax_ignore">0</code> (or adjusting <code class="code-inline tex2jax_ignore">i</code> on removal) prevents skipping shifted elements.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-7-7-removing-backward_opt_b">
+<div class="para" id="checkpoint-7-7-removing-backward-3-2-1-1">Calling <code class="code-inline tex2jax_ignore">scores.remove(1)</code> replaces <code class="code-inline tex2jax_ignore">42</code> with <code class="code-inline tex2jax_ignore">0</code> without shifting any elements, so <code class="code-inline tex2jax_ignore">30</code> is never compared.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-7-7-removing-backward_opt_b">
+<div class="para" id="checkpoint-7-7-removing-backward-3-2-2-1">Incorrect. <code class="code-inline tex2jax_ignore">ArrayList.remove(index)</code> removes the element and shifts all subsequent elements left by one position.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-7-7-removing-backward_opt_c">
+<div class="para" id="checkpoint-7-7-removing-backward-3-3-1-1">Calling <code class="code-inline tex2jax_ignore">scores.remove(i)</code> inside a standard <code class="code-inline tex2jax_ignore">for</code> loop throws a <code class="code-inline tex2jax_ignore">ConcurrentModificationException</code> before checking <code class="code-inline tex2jax_ignore">30</code>.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-7-7-removing-backward_opt_c">
+<div class="para" id="checkpoint-7-7-removing-backward-3-3-2-1">Incorrect. <code class="code-inline tex2jax_ignore">ConcurrentModificationException</code> occurs when calling <code class="code-inline tex2jax_ignore">remove</code> inside an enhanced <code class="code-inline tex2jax_ignore">for</code> loop, not an indexed <code class="code-inline tex2jax_ignore">for</code> loop.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-7-7-removing-backward_opt_d">
+<div class="para" id="checkpoint-7-7-removing-backward-3-4-1-1">The loop condition <code class="code-inline tex2jax_ignore">i &lt; scores.size()</code> freezes <code class="code-inline tex2jax_ignore">size()</code> at <code class="code-inline tex2jax_ignore">4</code> and ignores elements that shift leftward.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-7-7-removing-backward_opt_d">
+<div class="para" id="checkpoint-7-7-removing-backward-3-4-2-1">Incorrect. <code class="code-inline tex2jax_ignore">scores.size()</code> is re-evaluated on every iteration; the bug happens because <code class="code-inline tex2jax_ignore">i++</code> skips the element that shifted into index <code class="code-inline tex2jax_ignore">1</code>.</div>
+</li>
+</ul>
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 7.7.4.2: Removing Elements While Iterating"><a tabindex="-1" href="#checkpoint-7-7-removing-backward" title="Copy heading and permalink for Reading Question 7.7.4.2: Removing Elements While Iterating" aria-label="Copy heading and permalink for Reading Question 7.7.4.2: Removing Elements While Iterating">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="checkpoint-7-7-array-vs-arraylist"><h4 class="heading">
+<span class="codenumber">3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Choosing Between Arrays and ArrayList.</span>
+</h4>
+<div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
+<div class="exercise-statement">
+<div class="para" id="checkpoint-7-7-array-vs-arraylist-2-1">When is a standard <code class="code-inline tex2jax_ignore">int[]</code> array a better choice than <code class="code-inline tex2jax_ignore">ArrayList&lt;Integer&gt;</code>?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-7-7-array-vs-arraylist-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<ul data-component="multiplechoice" class="exercise-interactives" id="rs-checkpoint-7-7-array-vs-arraylist" data-multipleanswers="false" data-random="">
+<li data-component="answer" id="rs-checkpoint-7-7-array-vs-arraylist_opt_a" data-correct="">
+<div class="para" id="checkpoint-7-7-array-vs-arraylist-3-1-1-1">When the number of elements is fixed in advance and you want minimal heap memory overhead for primitive numbers.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-7-7-array-vs-arraylist_opt_a">
+<div class="para" id="checkpoint-7-7-array-vs-arraylist-3-1-2-1">Correct! A primitive array avoids wrapper-object allocation and resizing overhead when the size is known upfront.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-7-7-array-vs-arraylist_opt_b">
+<div class="para" id="checkpoint-7-7-array-vs-arraylist-3-2-1-1">When you are reading an unknown number of integers from a file and need the collection to grow automatically.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-7-7-array-vs-arraylist_opt_b">
+<div class="para" id="checkpoint-7-7-array-vs-arraylist-3-2-2-1">Not quite—when the count is unknown in advance, <code class="code-inline tex2jax_ignore">ArrayList</code> is the better fit because it resizes automatically.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-7-7-array-vs-arraylist_opt_c">
+<div class="para" id="checkpoint-7-7-array-vs-arraylist-3-3-1-1">When you frequently insert and delete elements in the middle without writing your own shifting loops.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-7-7-array-vs-arraylist_opt_c">
+<div class="para" id="checkpoint-7-7-array-vs-arraylist-3-3-2-1">Incorrect. <code class="code-inline tex2jax_ignore">ArrayList</code> provides built-in <code class="code-inline tex2jax_ignore">add(index, item)</code> and <code class="code-inline tex2jax_ignore">remove(index)</code> shifting, whereas arrays require manual loops.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-7-7-array-vs-arraylist_opt_d">
+<div class="para" id="checkpoint-7-7-array-vs-arraylist-3-4-1-1">When you want <code class="code-inline tex2jax_ignore">System.out.println(arr)</code> to print the elements directly without calling <code class="code-inline tex2jax_ignore">Arrays.toString()</code>.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-7-7-array-vs-arraylist_opt_d">
+<div class="para" id="checkpoint-7-7-array-vs-arraylist-3-4-2-1">Incorrect. Printing a standard array directly displays its class and hash code, whereas <code class="code-inline tex2jax_ignore">ArrayList</code> formats its elements automatically.</div>
+</li>
+</ul>
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 7.7.4.3: Choosing Between Arrays and ArrayList"><a tabindex="-1" href="#checkpoint-7-7-array-vs-arraylist" title="Copy heading and permalink for Reading Question 7.7.4.3: Choosing Between Arrays and ArrayList" aria-label="Copy heading and permalink for Reading Question 7.7.4.3: Choosing Between Arrays and ArrayList">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="checkpoint-7-7-methods-match"><h4 class="heading">
+<span class="codenumber">4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">ArrayList Operations.</span>
+</h4>
+<div class="ptx-runestone-container"><div class="runestone cardsort_section"><ul data-component="dragndrop" data-question_label="" style="visibility: hidden;" id="rs-checkpoint-7-7-methods-match">
+<span data-subcomponent="question">
+<div class="para" id="checkpoint-7-7-methods-match-2-1">Match each <code class="code-inline tex2jax_ignore">ArrayList</code> expression to its behavior.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-7-7-methods-match-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></span><li data-subcomponent="draggable" id="rs-checkpoint-7-7-methods-match_drag1" data-category="1"><code class="code-inline tex2jax_ignore">list.size()</code></li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-7-7-methods-match_drag1" data-category="1">Returns the number of elements currently stored</li>
+<li data-subcomponent="draggable" id="rs-checkpoint-7-7-methods-match_drag2" data-category="2"><code class="code-inline tex2jax_ignore">list.set(1, "Mishki")</code></li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-7-7-methods-match_drag2" data-category="2">Replaces the element at index <code class="code-inline tex2jax_ignore">1</code> without changing <code class="code-inline tex2jax_ignore">size()</code>
+</li>
+<li data-subcomponent="draggable" id="rs-checkpoint-7-7-methods-match_drag3" data-category="3"><code class="code-inline tex2jax_ignore">list.add(1, "Elena")</code></li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-7-7-methods-match_drag3" data-category="3">Inserts at index <code class="code-inline tex2jax_ignore">1</code> and shifts later elements right</li>
+<li data-subcomponent="draggable" id="rs-checkpoint-7-7-methods-match_drag4" data-category="4"><code class="code-inline tex2jax_ignore">list.remove(2)</code></li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-7-7-methods-match_drag4" data-category="4">Deletes index <code class="code-inline tex2jax_ignore">2</code> and shifts later elements left</li>
+</ul></div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 7.7.4.4: ArrayList Operations"><a tabindex="-1" href="#checkpoint-7-7-methods-match" title="Copy heading and permalink for Reading Question 7.7.4.4: ArrayList Operations" aria-label="Copy heading and permalink for Reading Question 7.7.4.4: ArrayList Operations">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Reading Questions 7.7.4: Checkpoint"><a tabindex="-1" href="#checkpoint-7-7" title="Copy heading and permalink for Reading Questions 7.7.4: Checkpoint" aria-label="Copy heading and permalink for Reading Questions 7.7.4: Checkpoint">🔗</a></div>
+</section><div class="autopermalink" aria-hidden="true" data-description="Subsection 7.7.4: Trade-offs: Fixed Arrays vs. ArrayList"><a tabindex="-1" href="#subsec-7-7-4-tradeoffs" title="Copy heading and permalink for Subsection 7.7.4: Trade-offs: Fixed Arrays vs. ArrayList" aria-label="Copy heading and permalink for Subsection 7.7.4: Trade-offs: Fixed Arrays vs. ArrayList">🔗</a></div>
 </section><div class="autopermalink" aria-hidden="true" data-description="Section 7.7: Dynamic Arrays: The ArrayList Class &amp; Wrapper Types"><a tabindex="-1" href="#sec-7-7-arraylist" title="Copy heading and permalink for Section 7.7: Dynamic Arrays: The ArrayList Class &amp; Wrapper Types" aria-label="Copy heading and permalink for Section 7.7: Dynamic Arrays: The ArrayList Class &amp; Wrapper Types">🔗</a></div>
 </section>
 </div>
