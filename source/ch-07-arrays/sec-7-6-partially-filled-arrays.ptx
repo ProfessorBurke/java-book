@@ -367,5 +367,161 @@ import java.util.Arrays;
     <p>
       However, in the next section, we’ll see there’s a better approach when we don’t know the amount of data we’ll need to store in advance<mdash />the <c>ArrayList</c>.
     </p>
+
+    <reading-questions xml:id="checkpoint-7-6">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-7-6-loop-bound" label="checkpoint-7-6-loop-bound">
+        <title>Processing Only Valid Elements</title>
+        <statement>
+          <p>
+            Suppose <c>scores</c> has capacity <c>5</c>, the user enters <c>90</c>, <c>85</c>, <c>78</c>, and <c>-1</c>, so <c>count</c> is <c>3</c>. Why must <c>findAverage</c> loop with <c>i &lt; size</c> instead of <c>i &lt; scores.length</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>Looping to <c>scores.length</c> would average in the unused <c>0</c> slots at the end and divide by <c>5</c> instead of <c>3</c>.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Unused slots in a partially filled array still hold default zeros, so processing must stop at <c>count</c> (<c>size</c>).</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Looping to <c>scores.length</c> would throw an <c>ArrayIndexOutOfBoundsException</c> because unused slots are not allocated on the heap.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. All five slots are allocated on the heap with default zeros, so no exception is thrown—only a wrong average.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Looping to <c>scores.length</c> would include the sentinel value <c>-1</c> stored in <c>scores[3]</c> and lower the average.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. The sentinel <c>-1</c> is never stored in <c>scores</c>; slots <c>3</c> and <c>4</c> hold <c>0</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Looping to <c>scores.length</c> would fail to compile because <c>scores.length</c> is <c>private</c> inside <c>findAverage</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Every array's <c>length</c> field is <c>public final</c> and accessible inside <c>findAverage</c>.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-6-returning-size" label="checkpoint-7-6-returning-size">
+        <title>Returning the Updated Size</title>
+        <statement>
+          <p>
+            Why must <c>addValue(int[] array, int size, int value)</c> return the updated <c>size</c> instead of having a <c>void</c> return type?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>Because <c>size</c> is a primitive <c>int</c> passed by value, so incrementing it inside <c>addValue</c> does not update <c>count</c> in <c>main</c>.</p>
+            </statement>
+            <feedback>
+              <p>Correct! While changes to <c>array</c> persist on the heap, changes to <c>size</c> stay local to the stack frame unless returned.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Because Java forbids <c>void</c> methods from modifying elements inside an array passed as a parameter on the heap.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. A <c>void</c> method can modify heap array elements, but it cannot update the caller's primitive <c>count</c> variable.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Because returning <c>size</c> automatically resizes <c>array</c> on the heap whenever <c>size</c> reaches <c>array.length</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Arrays have a fixed length on the heap; if <c>size == array.length</c>, <c>addValue</c> leaves the array unchanged.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Because <c>addValue</c> allocates a brand-new array on the heap and needs to return its length to <c>main</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>addValue</c> modifies the existing array in place and returns the updated number of valid elements.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-6-remove-value" label="checkpoint-7-6-remove-value">
+        <title>Removing an Element by Shifting</title>
+        <statement>
+          <p>
+            In <c>removeValue</c>, if <c>array</c> holds <c>{90, 85, 78, 92, 0}</c> with <c>size = 4</c>, what does the array hold after <c>count = removeValue(array, 4, 1);</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p><c>{90, 78, 92, 92, 0}</c> with <c>count = 3</c>, so the leftover <c>92</c> at index <c>3</c> is ignored as unused.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Elements at indices <c>2</c> and <c>3</c> shift left by one, and returning <c>3</c> marks index <c>3</c> as outside the valid range.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>{90, 0, 78, 92, 0}</c> with <c>count = 4</c>, so index <c>1</c> is zeroed out without shifting any elements.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>removeValue</c> shifts subsequent elements left to close the gap and returns <c>size - 1</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>{90, 78, 92}</c> with <c>count = 3</c>, because <c>removeValue</c> shrinks the array's physical length on the heap.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. An array's physical length never changes; the array still has five slots on the heap, with <c>count</c> tracking the three valid ones.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>{85, 78, 92, 0, 0}</c> with <c>count = 3</c>, because the loop shifts elements starting from index <c>0</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. The loop starts at <c>index + 1</c> (<c>2</c>), so <c>90</c> at index <c>0</c> stays in place while <c>85</c> is overwritten.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-6-concepts-match" label="checkpoint-7-6-concepts-match">
+        <title>Partially Filled Array Safeguards</title>
+        <statement>
+          <p>
+            Match each safeguard in Section 7.6 to the problem it prevents.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise>Checking <c>count &lt; scores.length</c> in the input loop</premise>
+            <response>Prevents <c>ArrayIndexOutOfBoundsException</c> when input exceeds capacity</response>
+          </match>
+          <match>
+            <premise>Checking <c>count &gt; 0</c> before calling <c>findAverage</c></premise>
+            <response>Prevents dividing by zero if the user enters the sentinel immediately</response>
+          </match>
+          <match>
+            <premise>Returning <c>size - 1</c> from <c>removeValue</c></premise>
+            <response>Keeps the caller's <c>count</c> synchronized after shifting elements left</response>
+          </match>
+        </cardsort>
+      </exercise>
+    </reading-questions>
   </subsection>
 </section>
