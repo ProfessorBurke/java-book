@@ -94,8 +94,9 @@ Point[] polygonArray = {
     </p>
 
     <program language="java"><![CDATA[for (int i = 0; i < polygonArray.length; i++) {
-    System.out.print("Enter x and y for vertex " + i + ": ");
+    System.out.print("Enter x for vertex " + i + ": ");
     double x = stdin.nextDouble();
+	System.out.print("Enter y for vertex " + i + ": ");
     double y = stdin.nextDouble();
     polygonArray[i] = new Point(x, y);
 }]]></program>
@@ -475,5 +476,161 @@ for (Point p : polygonList) {
         </image>
       </figure>
     </subsubsection>
+
+    <reading-questions xml:id="checkpoint-7-8">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-7-8-null-slots" label="checkpoint-7-8-null-slots">
+        <title>Allocating an Object Array</title>
+        <statement>
+          <p>
+            Right after <c>Point[] polygonArray = new Point[3];</c> executes, what happens if you run <c>polygonArray[0].translate(10, 10);</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>The JVM throws a <c>NullPointerException</c> because <c>new Point[3]</c> allocates three <c>null</c> reference slots rather than <c>Point</c> objects.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Creating an object array allocates space for references only; each <c>Point</c> must be instantiated separately with <c>new Point(...)</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>The JVM translates the default <c>Point</c> at <c>(0.0, 0.0)</c> to <c>(10.0, 10.0)</c> because <c>new Point[3]</c> calls the no-arg constructor.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Allocating an object array does not call any <c>Point</c> constructor; every slot starts as <c>null</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>The compiler rejects the line because array elements of a programmer-defined class cannot be accessed using square brackets.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. The syntax <c>polygonArray[0].translate(10, 10);</c> compiles normally; the error occurs at runtime due to <c>null</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>The JVM throws an <c>ArrayIndexOutOfBoundsException</c> because an unpopulated object array has a <c>length</c> of <c>0</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>polygonArray.length</c> is <c>3</c>, so index <c>0</c> is in bounds—it simply holds <c>null</c>.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-8-enhanced-for-objects" label="checkpoint-7-8-enhanced-for-objects">
+        <title>Mutating Objects in an Enhanced <c>for</c> Loop</title>
+        <statement>
+          <p>
+            If <c>polygonArray</c> holds three non-null <c>Point</c> objects, what does <c>for (Point p : polygonArray) { p.translate(10, 0); }</c> do?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>It shifts every <c>Point</c> object in the array by <c>10</c>, because <c>p</c> holds a copy of each heap reference.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Even though assigning <c>p = new Point(...)</c> wouldn't change the array slot, calling a mutator through <c>p</c> modifies the heap object.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>It leaves every <c>Point</c> in <c>polygonArray</c> unchanged, because enhanced <c>for</c> loops copy the entire <c>Point</c> object.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. The loop variable <c>p</c> copies the reference address, not the object's fields, so mutators update the heap object.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>It throws a <c>ConcurrentModificationException</c> because you cannot call mutators inside an enhanced <c>for</c> loop.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Calling a mutator on an element does not add or remove elements from a collection and throws no exception.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>It replaces all three slots in <c>polygonArray</c> with <c>null</c> once the enhanced <c>for</c> loop finishes executing.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Only the local loop variable <c>p</c> goes out of scope; the array slots continue referencing the mutated <c>Point</c> objects.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-8-shallow-vs-deep" label="checkpoint-7-8-shallow-vs-deep">
+        <title>Shallow vs. Deep Copy of Object Arrays</title>
+        <statement>
+          <p>
+            Suppose you run <c>Point[] copy = Arrays.copyOf(polygonArray, polygonArray.length);</c> and then execute <c>copy[1].translate(10, 10);</c>. What happens to <c>polygonArray[1]</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p><c>polygonArray[1]</c> moves too, because <c>Arrays.copyOf</c> makes a shallow copy whose slots point to the same <c>Point</c> objects.</p>
+            </statement>
+            <feedback>
+              <p>Correct! <c>Arrays.copyOf</c> duplicates the array structure only; a deep copy requires calling <c>new Point(...)</c> for each element.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>polygonArray[1]</c> stays unchanged, because <c>Arrays.copyOf</c> automatically invokes the <c>Point</c> copy constructor on each slot.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>Arrays.copyOf</c> copies only the reference addresses into the new array without calling any constructors.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>polygonArray[1]</c> becomes <c>null</c>, because <c>Arrays.copyOf</c> transfers ownership of each <c>Point</c> to <c>copy</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Both arrays hold references to the same <c>Point</c> objects on the heap; neither becomes <c>null</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>A compiler error occurs, because <c>Arrays.copyOf</c> works only with primitive arrays such as <c>int[]</c> and <c>double[]</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>Arrays.copyOf</c> compiles and runs on object arrays, though it performs a shallow copy of the references.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-8-copy-levels-match" label="checkpoint-7-8-copy-levels-match">
+        <title>Levels of Copying Object Collections</title>
+        <statement>
+          <p>
+            Match each copying approach to what it allocates on the heap.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise>Array alias (<c>Point[] b = a;</c>)</premise>
+            <response>No new array and no new <c>Point</c> objects</response>
+          </match>
+          <match>
+            <premise>Shallow copy (<c>Arrays.copyOf(a, a.length)</c>)</premise>
+            <response>A new <c>Point[]</c> array sharing the original <c>Point</c> objects</response>
+          </match>
+          <match>
+            <premise>Deep copy (loop calling <c>new Point(a[i])</c>)</premise>
+            <response>A new <c>Point[]</c> array and new independent <c>Point</c> objects</response>
+          </match>
+        </cardsort>
+      </exercise>
+    </reading-questions>
   </subsection>
 </section>
