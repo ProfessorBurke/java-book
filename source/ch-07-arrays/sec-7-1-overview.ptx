@@ -49,47 +49,47 @@
       <ul>
       <li>
         <p>
-          <strong>7.2 Array Fundamentals &amp; The Memory Model</strong><mdash />Declaration, instantiation, default values, zero-based indexing, counting loops, and the stack-heap reference layout.
+          <xref ref="sec-7-2-array-fundamentals" /> Array Fundamentals &amp; The Memory Model<mdash />Declaration, instantiation, default values, zero-based indexing, counting loops, and the stack-heap reference layout.
         </p>
       </li>
       <li>
         <p>
-          <strong>7.3 Array Algorithms &amp; Sajaniemi’s Variable Roles</strong><mdash />The enhanced <c>for-each</c> loop, accumulators, most-wanted holders, and adjacent element comparison.
+          <xref ref="sec-7-3-array-algorithms" /> Array Algorithms &amp; Sajaniemi’s Variable Roles<mdash />The enhanced <c>for-each</c> loop, accumulators, most-wanted holders, and adjacent element comparison.
         </p>
       </li>
       <li>
         <p>
-          <strong>7.4 Arrays and Methods</strong><mdash />Passing array references into methods, reference mutation, and returning newly instantiated arrays.
+          <xref ref="sec-7-4-arrays-methods" /> Arrays and Methods<mdash />Passing array references into methods, reference mutation, and returning newly instantiated arrays.
         </p>
       </li>
       <li>
         <p>
-          <strong>7.5 Parallel Arrays</strong><mdash />Synchronizing arrays of related data by index, coordinating parallel lookups, and managing alignment during updates.
+          <xref ref="sec-7-5-parallel-arrays" /> Parallel Arrays<mdash />Synchronizing arrays of related data by index, coordinating parallel lookups, and managing alignment during updates.
         </p>
       </li>
       <li>
         <p>
-          <strong>7.6 Partially Filled Arrays &amp; File Input</strong><mdash />Capacity vs. logical size, inserting elements, shifting elements on deletion, and reading file data.
+          <xref ref="sec-7-6-partially-filled-arrays" /> Partially Filled Arrays &amp; File Input<mdash />Capacity vs. logical size, inserting elements, shifting elements on deletion, and reading file data.
         </p>
       </li>
       <li>
         <p>
-          <strong>7.7 Dynamic Arrays: The <c>ArrayList</c> Class &amp; Wrapper Types</strong><mdash />Overcoming fixed capacity, generic collections, autoboxing/unboxing, and common <c>ArrayList</c> operations.
+          <xref ref="sec-7-7-arraylist" /> Dynamic Arrays: The <c>ArrayList</c> Class &amp; Wrapper Types<mdash />Overcoming fixed capacity, generic collections, autoboxing/unboxing, and common <c>ArrayList</c> operations.
         </p>
       </li>
       <li>
         <p>
-          <strong>7.8 Arrays of Objects</strong><mdash />Allocating arrays of reference types, the two-phase instantiation model, and object collection queries.
+          <xref ref="sec-7-8-arrays-of-objects" /> Arrays of Objects<mdash />Allocating arrays of reference types, the two-phase instantiation model, and object collection queries.
         </p>
       </li>
       <li>
         <p>
-          <strong>7.9 Two-Dimensional Arrays</strong><mdash />Matrix structures, nested loops, row-major and column-major algorithms, and grid applications.
+          <xref ref="sec-7-9-two-dimensional-arrays" /> Two-Dimensional Arrays<mdash />Matrix structures, nested loops, row-major and column-major algorithms, and grid applications.
         </p>
       </li>
       <li>
         <p>
-          <strong>7.10 Searching, Sorting, and Time Complexity</strong><mdash />Sequential search, binary search preconditions, selection sort mechanics, and an intuitive introduction to Big-O performance.
+         <xref ref="sec-7-10-searching-sorting" /> Searching, Sorting, and Time Complexity<mdash />Sequential search, binary search preconditions, selection sort mechanics, and an intuitive introduction to Big-O performance.
         </p>
       </li>
       </ul>
