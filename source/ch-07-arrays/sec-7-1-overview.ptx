@@ -3,7 +3,7 @@
   <title>Overview: Managing Collections of Data</title>
 
   <p>
-    Up to this point, every variable you have created has been a <term>scalar variable</term><mdash />a named storage container designed to hold exactly one piece of information at a time. Each variable represents one discrete entity, such as an integer air quality reading, a floating point launch angle, or a single <c>Point</c> object.
+    Up to this point, every variable you have created has been a scalar variable<mdash />a named storage container designed to hold exactly one piece of information at a time. Each variable represents one discrete entity, such as an integer air quality reading, a floating point launch angle, or a single <c>Point</c> object.
   </p>
 
   <p>
@@ -36,7 +36,7 @@
   </p>
 
   <p>
-    To solve this challenge, modern programming languages provide <term>data structures</term>: organized arrangements for storing and manipulating collections of related data under a single identifier. In this chapter, you will master Java’s foundational linear structure: the <term>array</term>. You will explore how to create, fill, and access one-dimensional arrays and multi-dimensional grids, learn how the data is allocated in the heap and the impact that has on our algorithms, and learn to safely track partially-filled datasets. You will also discover how Java’s dynamic <c>ArrayList</c> class and wrapper types eliminate the friction of fixed capacities and manual element shifting.
+    To solve this challenge, modern programming languages provide data structures: organized arrangements for storing and manipulating collections of related data under a single identifier. In this chapter, you will master Java’s foundational linear structure: the array. You will explore how to create, fill, and access one-dimensional arrays and multi-dimensional grids, learn how the data is allocated in the heap and the impact that has on our algorithms, and learn to safely track partially-filled datasets. You will also discover how Java’s dynamic <c>ArrayList</c> class and wrapper types eliminate the friction of fixed capacities and manual element shifting.
   </p>
 
   <p>
