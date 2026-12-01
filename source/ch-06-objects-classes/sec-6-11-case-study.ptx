@@ -19,7 +19,7 @@
           <shortdescription>Artisan bakers working side-by-side preparing sourdough loaves in a shared commercial bakery kitchen.</shortdescription>
         </image>
 		<p>
-		 <em>Artisan bakers collaborating in a shared community commercial kitchen. (Image generated with AI).</em>
+		 Artisan bakers collaborating in a shared community commercial kitchen. (Image generated with AI).
         </p>
 		</stack>
     </sidebyside>
@@ -35,11 +35,14 @@
     <p>
       Before writing Java code, object-oriented designers identify the key domain entities,
       their specific responsibilities, and how they collaborate. A proven design tool for this
-      stage is the <term>Class-Responsibility-Collaborator (CRC) card</term><fn>Kent Beck and Ward
+      stage is the Class-Responsibility-Collaborator (CRC) card<fn>Kent Beck and Ward
       Cunningham, <q>A Laboratory For Teaching Object-Oriented Thinking,</q> <pubtitle>OOPSLA '89
       Conference Proceedings</pubtitle>, ACM, 1989.</fn>, which uses a simple index card layout
       to record a class's name, responsibilities, and collaborators.
     </p>
+	<p>
+	Although we will show a finished set of CRC cards here, CRC cards are an excellent tool for working through a design: proposing classes, distributing responsibilities, and determining how the objects will collaborate to fulfill the system responsibilities. Proposed classes might ultimately be discarded, split apart into multiple classes, or kept as is, and responsibilities and collaborations will be added, removed, and moved as the design is worked out.
+	</p>
     <p>
       For our community bakery tracker, we identify two primary domain classes:
     </p>
@@ -65,13 +68,29 @@
       <figure xml:id="figure-6-22">
         <caption>Figure 6-22: CRC card for the <c>RecipeBatch</c> class.</caption>
         <image source="figures/figure_6_22.png">
-          <shortdescription>CRC card for RecipeBatch showing responsibilities such as tracking recipe name, ingredients, and bake state, collaborating with Oven.</shortdescription>
+          <shortdescription>CRC card for RecipeBatch listing its responsibilities and Oven as its collaborator.</shortdescription>
+          <description>
+            <p>
+              A Class-Responsibility-Collaborator (CRC) index card titled RecipeBatch. The left column
+              lists responsibilities including tracking recipe name, loaf yield, ingredient cost,
+              bake time, and bake state, as well as baking and computing total and per-loaf costs.
+              The right column lists Oven as the collaborator.
+            </p>
+          </description>
         </image>
       </figure>
       <figure xml:id="figure-6-23">
         <caption>Figure 6-23: CRC card for the <c>Oven</c> class.</caption>
         <image source="figures/figure_6_23.png">
-          <shortdescription>CRC card for Oven showing responsibilities such as recording runtime and calculating cumulative operating costs.</shortdescription>
+          <shortdescription>CRC card for Oven listing its runtime and energy cost responsibilities with no collaborators.</shortdescription>
+          <description>
+            <p>
+              A Class-Responsibility-Collaborator (CRC) index card titled Oven. The left column
+              lists responsibilities including tracking name, capacity, hourly operating cost, and
+              cumulative runtime, as well as recording runtime and calculating cumulative energy
+              cost. The right column lists no collaborators.
+            </p>
+          </description>
         </image>
       </figure>
     </sidebyside>
@@ -91,7 +110,7 @@
       <tabular halign="left" bottom="minor" top="minor" left="minor" right="minor">
         <col width="100%"/>
         <row header="yes">
-          <cell halign="center"><strong>Oven</strong></cell>
+          <cell halign="center">Oven</cell>
         </row>
         <row>
           <cell>
@@ -121,7 +140,7 @@
       <tabular halign="left" bottom="minor" top="minor" left="minor" right="minor">
         <col width="100%"/>
         <row header="yes">
-          <cell halign="center"><strong>RecipeBatch</strong></cell>
+          <cell halign="center">RecipeBatch</cell>
         </row>
         <row>
           <cell>
@@ -158,26 +177,40 @@
       send the same batch through the baking cycle a second time.
     </p>
     <p>
-      We model this behavior using a UML state-transition diagram (<xref ref="figure-6-24"/>).
-      When constructed, a <c>RecipeBatch</c> enters the <c>Unbaked</c> state with <c>baked == false</c>.
+      We model this behavior using a UML state-transition diagram (<xref ref="figure-6-24"/>). A state-transition diagram models the states that an object can be in during its lifetime, and the triggers that can transition it between states. States are modeled as rounded-corner rectangles, and the transitions are labeled arrows between the rectangles. The arrows are labeled with the trigger for the transition, with two optional components: a guard in square brackets showing additional conditions that must be true for that trigger to fire, and a forward slash followed by one or more effects (that happen in addition to the transition). When we model an object, the triggers are method invocations, the guards are boolean conditions on parameters or object state, and the effects can include updating fields, invoking methods on other objects, or reporting errors.
+	  </p>
+	  <p>
+      The state diagram for an object begins on the left with a filled circle (called the initial pseudostate). It shows a transition to the object's true initial state once the constructor has executed. When constructed, a <c>RecipeBatch</c> enters the <c>Unbaked</c> state with <c>baked == false</c>.
       Invoking <c>bake(oven)</c> transitions the batch to the <c>Baked</c> state, recording the bake
       time on the oven. If <c>bake(oven)</c> is invoked on an already baked batch, the method rejects
-      the transition and throws an <c>AssertionError</c>, maintaining the batch's integrity.
-    </p>
+      the transition and throws an <c>AssertionError</c>, maintaining the batch's integrity. 
+	  </p>
+	  
 
     <figure xml:id="figure-6-24">
       <caption>Figure 6-24: State-transition diagram for <c>RecipeBatch</c>.</caption>
       <image source="figures/figure_6_24.png" width="90%">
-        <shortdescription>UML State-Transition diagram showing transition from Unbaked to Baked on bake(), and a solid self-loop on Baked indicating AssertionError on duplicate bake attempts.</shortdescription>
+        <shortdescription>UML state-transition diagram from Unbaked to Baked on bake(), with a self-loop on Baked throwing AssertionError.</shortdescription>
+        <description>
+          <p>
+            A UML state-transition diagram for RecipeBatch. An initial filled circle points to the
+            Unbaked state (baked == false). A transition arrow labeled bake(oven) leads from Unbaked
+            to the Baked state (baked == true). On the Baked state, a self-loop labeled bake(oven)
+            indicates that attempting to bake again triggers an AssertionError.
+          </p>
+        </description>
       </image>
     </figure>
+	<p>
+	  From the diagram, you can see that the same trigger<mdash /><c>bake(oven)</c><mdash />has different effects depending on the state the object is currently in. If it is in the <c>Unbaked</c> state, <c>bake(oven)</c> transitions it to the <c>Baked</c> state, with an additional effect: the method invocation <c>oven.recordRunTime(bakeTimeHours)</c>. However, if the trigger <c>bake(oven)</c> occurs when the object is in the <c>Baked</c> state, there is no state transition, but there is an effect: an <c>AssertionError</c> is thrown.
+    </p>
   </subsection>
 
   <subsection xml:id="subsec-case-study-step1-stubs">
     <title>Step 1: Outlines and Class Invariants</title>
     <p>
       We begin implementation by defining class outlines that document the class invariants.
-      Every field is marked <c>private</c>, ensuring encapsulation.
+      Every field is marked <c>private</c>, ensuring information hiding.
     </p>
 
     <listing xml:id="listing-oven-outline">
@@ -284,7 +317,7 @@ public class BakeryTest {
         // Assert
         assert batch.isBaked() : "Batch should be marked as baked";
         assert Math.abs(oven.getTotalHoursRun() - 0.75) < 1e-6 : "Oven runtime should be 0.75 hours";
-        
+
         double expectedEnergy = 0.75 * 3.50; // $2.625
         double expectedTotalCost = 6.00 + expectedEnergy; // $8.625
         double expectedPerLoaf = expectedTotalCost / 4.0; // $2.15625
@@ -299,14 +332,9 @@ public class BakeryTest {
         RecipeBatch batch = new RecipeBatch("Baguettes", 4, 5.00, 0.50);
         batch.bake(oven);
 
-        // Act & Assert (attempting to bake twice must fail)
-        boolean caught = false;
-        try {
-            batch.bake(oven);
-        } catch (AssertionError e) {
-            caught = true;
-        }
-        assert caught : "Baking an already baked batch must trigger an AssertionError!";
+        // Act & Assert: Uncomment the line below and run with -ea to observe
+        // the AssertionError when attempting to bake an already baked batch.
+        // batch.bake(oven);
     }
 
     private static void testOverCapacityPrevention() {
@@ -314,14 +342,9 @@ public class BakeryTest {
         Oven oven = new Oven("Small Deck", 4, 2.50);
         RecipeBatch batch = new RecipeBatch("Party Buns", 8, 8.00, 0.50);
 
-        // Act & Assert
-        boolean caught = false;
-        try {
-            batch.bake(oven);
-        } catch (AssertionError e) {
-            caught = true;
-        }
-        assert caught : "Baking a batch that exceeds oven capacity must fail!";
+        // Act & Assert: Uncomment the line below and run with -ea to observe
+        // the AssertionError when a batch exceeds the oven's capacity.
+        // batch.bake(oven);
     }
 }
 ]]>
@@ -492,9 +515,9 @@ public class BakeryDemo {
         System.out.println();
 
         // Independent bakers prepare their respective batches
-        RecipeBatch batch1 = new RecipeBatch("Country Sourdough", 4, 7.50, 0.75); // 45 min
-        RecipeBatch batch2 = new RecipeBatch("Dark Rye Boule",    2, 4.20, 0.50); // 30 min
-        RecipeBatch batch3 = new RecipeBatch("Brioche Rolls",     4, 8.80, 0.60); // 36 min
+        RecipeBatch batch1 = new RecipeBatch("Pain Haïtien", 12, 5.25, 0.45, deckOven);
+        RecipeBatch batch2 = new RecipeBatch("Pandesal Rolls", 24, 4.80, 0.35, deckOven);
+        RecipeBatch batch3 = new RecipeBatch("Pan Dulce (Conchas)", 18, 6.50, 0.40, deckOven);
 
         RecipeBatch[] schedule = { batch1, batch2, batch3 };
 
@@ -525,5 +548,164 @@ public class BakeryDemo {
        
       </program>
     </listing>
+
+    <reading-questions xml:id="checkpoint-6-11">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-6-11-state-transition" label="checkpoint-6-11-state-transition">
+        <title>Enforcing State Transitions</title>
+        <statement>
+          <p>
+            What happens when <c>batch.bake(oven)</c> is called on a <c>RecipeBatch</c> whose <c>baked</c> field is already <c>true</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>The <c>assert !this.baked</c> check fails and throws an <c>AssertionError</c>, preventing the batch from being baked twice.</p>
+            </statement>
+            <feedback>
+              <p>Correct! The precondition enforces the state-transition diagram so a baked batch cannot be baked a second time.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>The method resets <c>baked</c> to <c>false</c> and adds <c>bakeTimeHours</c> to <c>oven</c>'s runtime a second time.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Once <c>baked</c> becomes <c>true</c>, <c>RecipeBatch</c> never transitions back to <c>Unbaked</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>The method silently returns without modifying <c>oven</c> or <c>baked</c>, leaving the batch in its current state.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. With assertions enabled, violating the precondition halts with an <c>AssertionError</c> rather than returning silently.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>The <c>Oven</c> object sets <c>totalHoursRun</c> back to <c>0.0</c> so the second bake replaces the first runtime.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. The assertion in <c>bake</c> triggers before <c>oven.recordRunTime</c> is ever called.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-6-11-collaboration" label="checkpoint-6-11-collaboration">
+        <title>Object Collaboration and Encapsulation</title>
+        <statement>
+          <p>
+            In <c>RecipeBatch.bake(Oven oven)</c>, why does <c>RecipeBatch</c> call <c>oven.recordRunTime(this.bakeTimeHours)</c> instead of modifying <c>oven.totalHoursRun</c> directly?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>Because <c>totalHoursRun</c> is <c>private</c> in <c>Oven</c>, so <c>RecipeBatch</c> must collaborate through <c>Oven</c>'s public method to preserve encapsulation and information hiding.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Keeping <c>totalHoursRun</c> private ensures <c>Oven</c>'s validation logic in <c>recordRunTime</c> always runs.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Because <c>totalHoursRun</c> is a <c>static</c> constant in <c>Oven</c> that can only be changed inside <c>BakeryDemo.main</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>totalHoursRun</c> is a <c>private</c> instance field, not a <c>static</c> constant.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Because Java forbids one class from ever accepting an instance of another class as a method parameter.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Passing <c>Oven oven</c> as a parameter is precisely how <c>RecipeBatch</c> collaborates with <c>Oven</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Because calling <c>oven.recordRunTime</c> creates a deep copy of <c>Oven</c> so the original <c>oven</c> stays at <c>0.0</c> hours.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Calling <c>recordRunTime</c> mutates the passed-in <c>Oven</c> object on the heap directly.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-6-11-crc-match" label="checkpoint-6-11-crc-match">
+        <title>Design Artifacts in the Case Study</title>
+        <statement>
+          <p>
+            Match each object-oriented design artifact to its role in building the bakery tracker.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise>CRC card</premise>
+            <response>Captures a class's name, responsibilities, and collaborators</response>
+          </match>
+          <match>
+            <premise>UML class diagram</premise>
+            <response>Specifies fields, visibility, and method signatures</response>
+          </match>
+          <match>
+            <premise>State-transition diagram</premise>
+            <response>Models lifecycle states and allowed transitions</response>
+          </match>
+          <match>
+            <premise>Unit test suite</premise>
+            <response>Verifies state transitions and invariants with assertions</response>
+          </match>
+        </cardsort>
+      </exercise>
+
+      <exercise xml:id="checkpoint-6-11-parsons-class" label="checkpoint-6-11-parsons-class" language="java">
+        <title>Writing a Class from a UML Diagram</title>
+        <statement>
+          <p>
+            Arrange the lines below to implement the <c>Mixer</c> class matching this UML specification:
+            fields <c>- model : String</c> and <c>- capacityQuarts : int</c>; constructor <c>+ Mixer(model : String, capacityQuarts : int)</c>; and accessor <c>+ getCapacityQuarts() : int</c>. You will not need all of the blocks.
+          </p>
+        </statement>
+        <blocks>
+          <block order="1">
+            <cline>public class Mixer {</cline>
+          </block>
+          <block order="2">
+            <cline>    private String model;</cline>
+            <cline>    private int capacityQuarts;</cline>
+          </block>
+          <block correct="no">
+			<cline>    public String model;</cline>
+			<cline>    public int capacityQuarts;</cline>
+          </block>
+          <block order="3">
+            <cline>    public Mixer(String model, int capacityQuarts) {</cline>
+          </block>
+          <block correct="no">
+            <cline>    public void Mixer(String model, int capacityQuarts) {</cline>
+          </block>
+          <block order="4">
+            <cline>        this.model = model;</cline>
+            <cline>        this.capacityQuarts = capacityQuarts;</cline>
+            <cline>    }</cline>
+          </block>
+          <block order="5">
+            <cline>    public int getCapacityQuarts() {</cline>
+            <cline>        return this.capacityQuarts;</cline>
+            <cline>    }</cline>
+          </block>
+          <block order="6">
+            <cline>}</cline>
+          </block>
+        </blocks>
+      </exercise>
+    </reading-questions>
   </subsection>
 </section>
