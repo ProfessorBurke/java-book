@@ -119,7 +119,7 @@ public class ReportHighest {
     </p>
 
     <p>
-      We then loop from the index of the next element (<c>1</c>) through the length of the array, compare, and replace the value in <c>maxIndex</c> if we find a larger AQI reading. The comparison code uses <c>maxIndex</c> and the loop control variable <c>i</c> to index into the <c>aqiReadings</c> array: <c>if (aqiReadings[i] &gt; aqiReadings[maxIndex])</c>. We compare the element at index <c>i</c> (the most-recent holder) with the element at index <c>maxIndex</c> (the most-wanted holder). If the value we’re currently examining is larger, we replace the index (<c>maxIndex = i;</c>).
+      We then loop from the index of the next element (<c>1</c>) up to the length of the array, compare, and replace the value in <c>maxIndex</c> if we find a larger AQI reading. The comparison code uses <c>maxIndex</c> and the loop control variable <c>i</c> to index into the <c>aqiReadings</c> array: <c>if (aqiReadings[i] &gt; aqiReadings[maxIndex])</c>. We compare the element at index <c>i</c> (the most-recent holder) with the element at index <c>maxIndex</c> (the most-wanted holder). If the value we’re currently examining is larger, we replace the index (<c>maxIndex = i;</c>).
     </p>
 
     <p>
@@ -187,7 +187,120 @@ public class ReportHighest {
     </p>
 
     <p>
-      For small, fixed lookup tables<mdash />like mapping month numbers to month names<mdash />parallel arrays are simple and effective. But whenever you need to sort, insert, delete, or pass complex records around a program, bundling related fields into a single class and creating an array of objects (which we will explore in an upcoming section) eliminates all three pitfalls.
+      For small, fixed lookup tables<mdash />like mapping month numbers to month names<mdash />parallel arrays are simple and effective. But whenever you need to sort, insert, delete, or pass complex records around a program, bundling related fields into a single class and creating an array of objects (which we will explore in <xref ref = "sec-7-8-arrays-of-objects" />) eliminates all three pitfalls.
     </p>
+
+    <reading-questions xml:id="checkpoint-7-5">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-7-5-most-wanted-index" label="checkpoint-7-5-most-wanted-index">
+        <title>Tracking the Index in Parallel Arrays</title>
+        <statement>
+          <p>
+            In <c>ReportHighest</c>, why does the most-wanted holder <c>maxIndex</c> store the index of the highest AQI reading instead of the reading itself?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>Storing the index lets the program retrieve both the highest reading from <c>aqiReadings[maxIndex]</c> and its matching day from <c>dayNames[maxIndex]</c>.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Because parallel arrays are linked by index, keeping <c>maxIndex</c> gives you access to every companion array at that position.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Storing the index is required because Java forbids saving an <c>int</c> element from an array into a separate local variable.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. You can store an <c>int</c> element in a local variable, but storing only the value loses which index it came from.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Storing the index automatically sorts both <c>aqiReadings</c> and <c>dayNames</c> in ascending order while the loop runs.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. The loop only searches for the maximum element and does not modify either array.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Storing the index prevents <c>ArrayIndexOutOfBoundsException</c> even when <c>dayNames</c> has fewer elements than <c>aqiReadings</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. If <c>maxIndex</c> is an index that does not exist in a shorter <c>dayNames</c> array, <c>dayNames[maxIndex]</c> will still crash.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-5-sorting-pitfall" label="checkpoint-7-5-sorting-pitfall">
+        <title>Out-of-Sync Parallel Arrays</title>
+        <statement>
+          <p>
+            What happens if you call <c>Arrays.sort(aqiReadings);</c> without applying the exact same swaps to <c>dayNames</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>The arrays fall out of alignment without any compiler or runtime error, causing <c>aqiReadings[i]</c> to pair with the wrong day in <c>dayNames[i]</c>.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Java has no way to know the two arrays belong together, so sorting only one produces silent data corruption.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>The JVM detects that <c>dayNames</c> is a parallel array and automatically rearranges <c>dayNames</c> to match <c>aqiReadings</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Java treats <c>aqiReadings</c> and <c>dayNames</c> as two completely independent arrays on the heap.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>The compiler rejects <c>Arrays.sort(aqiReadings);</c> until you pass <c>dayNames</c> as a second argument to <c>Arrays.sort</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>Arrays.sort(aqiReadings)</c> compiles and runs normally, which is why the mismatch causes silent bugs.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>The program throws an <c>ArrayIndexOutOfBoundsException</c> immediately on the line after <c>Arrays.sort(aqiReadings);</c> executes.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Sorting does not change the array's length, so no bounds exception occurs—only wrong pairings.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-5-pitfalls-match" label="checkpoint-7-5-pitfalls-match">
+        <title>Parallel Array Pitfalls</title>
+        <statement>
+          <p>
+            Match each parallel-array action to its consequence.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise>Sorting only <c>aqiReadings</c> without updating <c>dayNames</c></premise>
+            <response>Silent data corruption where readings pair with the wrong days</response>
+          </match>
+          <match>
+            <premise>Declaring <c>dayNames</c> shorter than <c>aqiReadings</c></premise>
+            <response>An <c>ArrayIndexOutOfBoundsException</c> when looping to <c>aqiReadings.length</c></response>
+          </match>
+          <match>
+            <premise>Adding more parallel attributes to a dataset</premise>
+            <response>Cluttered method signatures with many separate array parameters</response>
+          </match>
+        </cardsort>
+      </exercise>
+    </reading-questions>
   </subsection>
 </section>
