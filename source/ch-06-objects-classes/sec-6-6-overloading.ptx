@@ -296,7 +296,9 @@ The constructor StepTracker() is undefined.
       version of <c>addDailySteps</c> that accepts distance and stride length:
     </p>
 
-    <program language="java" line-numbers="yes">
+<listing xml:id="listing-add-daily-steps-overloaded">
+      <caption>The overloaded <c>addDailySteps</c> method delegating to the one-parameter version</caption>
+      <program language="java" line-numbers="yes">
     public void addDailySteps(double milesWalked, double strideLengthFeet) {
         assert milesWalked >= 0.0 &amp;&amp; strideLengthFeet > 0.0 : 
             "Distance and stride length must be positive";
@@ -308,7 +310,8 @@ The constructor StepTracker() is undefined.
         // Delegate to the primary 1-parameter method
         addDailySteps(calculatedSteps);
     }
-    </program>
+      </program>
+    </listing>
 
     <p>
       Notice how the overloaded method works. Instead of duplicating the state-updating code 

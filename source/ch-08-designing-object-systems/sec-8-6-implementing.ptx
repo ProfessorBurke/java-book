@@ -184,7 +184,7 @@
 
   <figure xml:id="fig-8-18-updated-associations">
     <caption>A class diagram showing the associations among the classes that fulfill the <em>Request stamp</em> use case.</caption>
-    <image source="figures/figure_8_18.png" width="90%">
+    <image source="figures/figure_8_20.png" width="90%">
       <shortdescription>Updated association diagram linking ReaderAccount, Passport, Stamp, and StampManager.</shortdescription>
       <description>
         <p>

@@ -1162,6 +1162,7 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="sec-8-5-sequence-diagrams.html#subsubsec-8-5-2-2-objects-in-roles" class="internal"><span class="codenumber">8.5.2.2</span> <span class="title">Objects in Roles</span></a></div></li>
 <li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="sec-8-5-sequence-diagrams.html#subsubsec-8-5-2-3-the-loop" class="internal"><span class="codenumber">8.5.2.3</span> <span class="title">The <code class="code-inline tex2jax_ignore">loop</code></span></a></div></li>
 <li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="sec-8-5-sequence-diagrams.html#subsubsec-8-5-2-4-alt-and-opt" class="internal"><span class="codenumber">8.5.2.4</span> <span class="title">The <code class="code-inline tex2jax_ignore">alt</code> and <code class="code-inline tex2jax_ignore">opt</code> Boxes</span></a></div></li>
+<li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="sec-8-5-sequence-diagrams.html#subsubsec-8-5-2-5-multiple-invocations" class="internal"><span class="codenumber">8.5.2.5</span> <span class="title">Multiple Method Invocations</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-subsection">
@@ -1169,6 +1170,7 @@ eBookConfig.enable_chatcodes =  false;
 <ul id="ptx-toc-group-subsec-8-5-3-designing" class="structural toc-item-list">
 <li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="sec-8-5-sequence-diagrams.html#subsubsec-8-5-3-1-proposed" class="internal"><span class="codenumber">8.5.3.1</span> <span class="title">Proposed <em class="emphasis">Request stamp</em> Sequence Diagram</span></a></div></li>
 <li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="sec-8-5-sequence-diagrams.html#subsubsec-8-5-3-2-inventing-class" class="internal"><span class="codenumber">8.5.3.2</span> <span class="title">Inventing a Class and Revising a Use Case</span></a></div></li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="sec-8-5-sequence-diagrams.html#checkpoint-8-5" class="internal"><span class="codenumber">8.5.3.3</span> <span class="title">Checkpoint</span></a></div></li>
 </ul>
 </li>
 </ul>
@@ -1358,7 +1360,7 @@ public StepTracker() {
 </code></pre></div>
 <div class="para" id="subsec-6-6-3-overloading-instance-methods-5">What if a user does not know their exact step count, but knows they walked 3.5 miles with an average stride length of 2.5 feet? Rather than forcing the client programmer to perform unit conversions in <code class="code-inline tex2jax_ignore">main</code> before calling our class, we can provide an overloaded version of <code class="code-inline tex2jax_ignore">addDailySteps</code> that accepts distance and stride length:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-6-6-3-overloading-instance-methods-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-java">public void addDailySteps(double milesWalked, double strideLengthFeet) {
+<figure class="listing figure-like" id="listing-add-daily-steps-overloaded"><figcaption><span class="type">Listing</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.16<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The overloaded <code class="code-inline tex2jax_ignore">addDailySteps</code> method delegating to the one-parameter version<div class="autopermalink" aria-hidden="true" data-description="Listing 6.16: The overloaded addDailySteps method delegating to the one-parameter version"><a tabindex="-1" href="#listing-add-daily-steps-overloaded" title="Copy heading and permalink for Listing 6.16: The overloaded addDailySteps method delegating to the one-parameter version" aria-label="Copy heading and permalink for Listing 6.16: The overloaded addDailySteps method delegating to the one-parameter version">🔗</a></div></figcaption><div class="listing__contents"><div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-java">public void addDailySteps(double milesWalked, double strideLengthFeet) {
     assert milesWalked &gt;= 0.0 &amp;&amp; strideLengthFeet &gt; 0.0 : 
         "Distance and stride length must be positive";
 
@@ -1369,7 +1371,8 @@ public StepTracker() {
     // Delegate to the primary 1-parameter method
     addDailySteps(calculatedSteps);
 }
-</code></pre></div>
+</code></pre></div></div>
+</figure>
 <div class="para" id="subsec-6-6-3-overloading-instance-methods-7">Notice how the overloaded method works. Instead of duplicating the state-updating code (<code class="code-inline tex2jax_ignore">this.steps += ...; this.days++;</code>), it converts its inputs into steps and immediately delegates to the primary one-parameter <code class="code-inline tex2jax_ignore">addDailySteps</code> method.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-6-6-3-overloading-instance-methods-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="subsec-6-6-3-overloading-instance-methods-8">This follows a core software engineering principle: Don’t Repeat Yourself (DRY):<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-6-6-3-overloading-instance-methods-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>

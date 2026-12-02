@@ -8,7 +8,7 @@
     </p>
 
     <p>
-      A sequence diagram shows the objects that are collaborating to fulfill a use case by showing the time ordering of the messages they send. A sequence diagram is a kind of interaction diagram, so you might see the names used interchangeably. Like many UML diagrams, sequence diagrams can be used during the design phase and they can be used to document the design.
+      A sequence diagram shows the objects that are collaborating to fulfill a use case by showing the time ordering of the methods they invoke. A sequence diagram is a kind of interaction diagram, so you might see the names used interchangeably. Like many UML diagrams, sequence diagrams can be used during the design phase and they can be used to document the design.
     </p>
 
     <p>
@@ -44,7 +44,7 @@
     </p>
 
     <p>
-      The <c>main</c> method in <c>PointDemo</c> has control for this entire sequence diagram, because that is what we’re modeling, so we will draw an activation bar over the <c>PointDemo</c> lifeline from the top of the bar to the bottom. This bar coincides with the lifeline<mdash />once the <c>main</c> method finishes executing, the program ends. The first line of code in <c>main</c> is a method invocation, which we model with an arrow:
+      The <c>main</c> method in <c>PointDemo</c> is active for this entire sequence diagram, because that is what we’re modeling, so we draw an activation bar over the <c>PointDemo</c> lifeline from the top of the lifeline to the bottom. This bar spans the entire execution of <c>main</c><mdash />once the <c>main</c> method finishes executing, the program ends. The first line of code in <c>main</c> is a method invocation, which we model with an arrow:
     </p>
 
     <program language="java"><![CDATA[Point p1 = new Point(3.0, 4.0);]]></program>
@@ -54,7 +54,7 @@
     </p>
 
     <p>
-      Now one note<mdash />the <c>Point</c> object <c>p1</c> comes into existence with the <c>new</c> keyword, and then the argument constructor is invoked. In some sequence diagrams, the rectangle labeled <c>p1 : Point</c> is placed here, and not at the top of the diagram, to accurately reflect the lifetime of <c>p1</c>. (It comes into existence after <c>PointDemo.main</c>.) Placement of the box is a trade-off between lifetime accuracy and readability. In this text, we’ll draw our sequence diagrams with all class and object boxes at the top, because you can then quickly see which objects are involved in a use case, and the object boxes aren’t cluttering the diagram. You may see diagrams drawn with lifetimes beginning and ending throughout the diagram. <xref ref="fig-8-9-pointdemo-first-call" /> is our diagram with this first method invocation added.
+      Now one note<mdash />the <c>Point</c> object <c>p1</c> comes into existence with the <c>new</c> keyword, and then the argument constructor is invoked. In some sequence diagrams, the rectangle labeled <c>p1 : Point</c> is placed here, and not at the top of the diagram, to accurately reflect the lifetime of <c>p1</c>. (It comes into existence after <c>PointDemo.main</c>.) Placement of the box is a trade-off between lifetime accuracy and readability. In this text, we’ll draw our sequence diagrams with all class and object boxes at the top, because you can then quickly see which objects are involved in a use case, and the object boxes aren’t cluttering the diagram. In your studies and career, you may see diagrams drawn with lifetimes beginning and ending throughout the diagram. <xref ref="fig-8-9-pointdemo-first-call" /> is our diagram with this first method invocation added.
     </p>
 
     <figure xml:id="fig-8-9-pointdemo-first-call">
@@ -114,7 +114,7 @@
     </figure>
 
     <p>
-      <xref ref="fig-8-12-pointdemo-complete" /> is a complete sequence diagram of <c>PointDemo.main</c>. See if you can match all of the method invocations to the method calls in the diagram:
+      All of the remaining method invocations are similar to what we've seen: either a method that is invoked, invokes no methods itself, and returns no values, or a method that is invoked and returns a value. <xref ref="fig-8-12-pointdemo-complete" /> is a complete sequence diagram of <c>PointDemo.main</c>. See if you can match all of the method invocations to the method calls in the diagram:
     </p>
 
     <figure xml:id="fig-8-12-pointdemo-complete">
@@ -152,11 +152,11 @@
     <introduction>
       <p>
         Now that you’re familiar with modeling a sequential series of method invocations with a sequence diagram, let’s look at modeling conditionals, loops, and objects in roles (rather than specific object instances). <xref ref="listing-8-2-find-site-index" /> is a sequential search method, <c>findSiteIndex</c>, that finds the index of a <c>Site</c>, given its name, in an <c>ArrayList</c> of <c>Site</c> objects. We saw the <c>Site</c> class in the Chapter 7 capstone project. To keep this section focused, this method does not include <c>assert</c> statements to check preconditions.
-    </p>
+      </p>
 
-    <listing xml:id="listing-8-2-find-site-index">
-      <caption>A sequential search of an <c>ArrayList</c> of <c>Site</c> objects.</caption>
-      <program language="java" line-numbers="yes"><![CDATA[/**
+      <listing xml:id="listing-8-2-find-site-index">
+        <caption>A sequential search of an <c>ArrayList</c> of <c>Site</c> objects.</caption>
+        <program language="java" line-numbers="yes"><![CDATA[/**
  * Searches an ArrayList of Site objects for a site with the given name
  * using sequential search.
  *
@@ -183,27 +183,27 @@ public static int findSiteIndex(ArrayList<Site> sites, String targetName) {
 
     return index;
 }]]></program>
-    </listing>
+      </listing>
 
-    <p>
-      The sequential search method takes the <c>ArrayList</c> of <c>Site</c> objects and the name of the <c>Site</c> we are searching for, a <c>String</c>. It will return the index of the object in the <c>ArrayList</c> or <c>-1</c> if it’s not found. In a sequential search, we loop through the collection, comparing each element to the target, and we quit when either we’ve found the target or reached the end of the collection.
-    </p>
+      <p>
+        The sequential search method takes the <c>ArrayList</c> of <c>Site</c> objects and the name of the <c>Site</c> we are searching for, a <c>String</c>. It will return the index of the object in the <c>ArrayList</c> or <c>-1</c> if it’s not found. In a sequential search, we loop through the collection, comparing each element to the target, and we quit when either we’ve found the target or reached the end of the collection.
+      </p>
 
-    <p>
-      <xref ref="fig-8-14-findsiteindex-sequence" /> is a sequence diagram of the <c>findSiteIndex</c> method. You are familiar with most of the diagram components<mdash />the class and object boxes at the top, their lifelines, the activation bars showing control, and the method invocations and return values. Compare the diagram to the code before you read the discussion of the new elements.
-    </p>
+      <p>
+        <xref ref="fig-8-14-findsiteindex-sequence" /> is a sequence diagram of the <c>findSiteIndex</c> method. You are familiar with most of the diagram components<mdash />the class and object boxes at the top, their lifelines, the activation bars showing control, and the method invocations and return values. Compare the diagram to the code before you read the discussion of the new elements.
+      </p>
 
-    <figure xml:id="fig-8-14-findsiteindex-sequence">
-      <caption>Sequence diagram of the <c>findSiteIndex</c> method.</caption>
-      <image source="figures/figure_8_14.png" width="95%">
-        <shortdescription>Sequence diagram for findSiteIndex with a found message, loop box, and nested opt box.</shortdescription>
-        <description>
-          <p>
-            A UML sequence diagram with four un-underlined boxes: TourMapGenerator, sites : ArrayList&lt;Site&gt;, current : Site, and name : String. A found message findSiteIndex(sites, targetName) enters from a filled circle on the left. Inside a loop box guarded by [i &lt; sites.size() &amp;&amp; index == -1], TourMapGenerator calls get(i) on sites returning current, getName() on current returning name, and equals(targetName) on name returning match. A nested opt box guarded by [match == true] shows index = i. After the loop, a dashed reply arrow returns index to the left margin.
-          </p>
-        </description>
-      </image>
-    </figure>
+      <figure xml:id="fig-8-14-findsiteindex-sequence">
+        <caption>Sequence diagram of the <c>findSiteIndex</c> method.</caption>
+        <image source="figures/figure_8_14.png" width="95%">
+          <shortdescription>Sequence diagram for findSiteIndex with a found message, loop box, and nested opt box.</shortdescription>
+          <description>
+            <p>
+              A UML sequence diagram with four un-underlined boxes: TourMapGenerator, sites : ArrayList&lt;Site&gt;, current : Site, and name : String. A found message findSiteIndex(sites, targetName) enters from a filled circle on the left. Inside a loop box guarded by [i &lt; sites.size() &amp;&amp; index == -1], TourMapGenerator calls get(i) on sites returning current, getName() on current returning name, and equals(targetName) on name returning match. A nested opt box guarded by [match == true] shows index = i. After the loop, a dashed reply arrow returns index to the left margin.
+            </p>
+          </description>
+        </image>
+      </figure>
     </introduction>
 
     <subsubsection xml:id="subsubsec-8-5-2-1-found-messages">
@@ -297,6 +297,54 @@ public static int findSiteIndex(ArrayList<Site> sites, String targetName) {
         </image>
       </figure>
     </subsubsection>
+
+    <subsubsection xml:id="subsubsec-8-5-2-5-multiple-invocations">
+      <title>Multiple Method Invocations</title>
+
+      <p>
+        In our diagrams so far, we have seen one method invoking several other methods that all immediately return without invoking any methods themselves (with or without a value). It is very common in an object-oriented system, however, for methods to invoke methods on other objects to fulfill their responsibilities.
+      </p>
+
+      <p>
+        For example, in <xref ref="listing-rectangle-demo" />, the <c>main</c> method of <c>RectangleDemo</c> invokes the <c>distanceFromOrigin</c> method on <c>rect1</c>. The <c>Rectangle</c> <c>distanceFromOrigin</c> method, in turn, invokes the <c>distanceFromOrigin</c> method on its <c>topLeft</c> field.
+      </p>
+
+      <p>
+        On the sequence diagram, this is shown as an arrow labeled <c>distanceFromOrigin()</c> from the activation bar on <c>RectangleDemo</c>’s lifeline to an activation bar on the lifeline of <c>rect1 : Rectangle</c>. Within that activation bar, an arrow labeled <c>distanceFromOrigin()</c> goes to an activation bar on the lifeline of <c>topLeft : Point</c>. The <c>Point</c> method returns its distance value with a dashed arrow at the end of its activation bar, and then the <c>Rectangle</c> method returns that value to <c>RectangleDemo</c> at the end of its activation bar.
+      </p>
+
+      <p>
+        When a method invokes a method on another object, its activation bar extends from the incoming call arrow until just below the return of the last method it invokes, showing that it is paused while waiting for control to return to it. <xref ref="fig-8-18-chained-invocations" /> shows a sequence diagram for the <c>distanceFromOrigin</c> method invocation in <c>RectangleDemo</c>.
+      </p>
+
+      <figure xml:id="fig-8-18-chained-invocations">
+        <caption>Sequence diagram for the <c>distanceFromOrigin</c> method invocation in <c>RectangleDemo</c>.</caption>
+        <image source="figures/figure_8_18.png" width="90%">
+          <shortdescription>UML sequence diagram showing RectangleDemo calling distanceFromOrigin() on rect1, which delegates to topLeft and returns distance.</shortdescription>
+          <description>
+            <p>
+              A UML sequence diagram with three lifelines from left to right: RectangleDemo (ununderlined), rect1 : Rectangle (underlined), and topLeft : Point (underlined). An activation bar spans RectangleDemo. An arrow labeled distanceFromOrigin() goes from RectangleDemo to an activation bar on rect1 : Rectangle. Inside that activation, a second arrow labeled distanceFromOrigin() goes to an activation bar on topLeft : Point. A dashed return arrow labeled distance returns from topLeft : Point to rect1 : Rectangle, followed by a dashed return arrow labeled distance from rect1 : Rectangle back to RectangleDemo.
+            </p>
+          </description>
+        </image>
+      </figure>
+
+      <p>
+        Occasionally, an object invokes one of its own methods from inside another method (a self-call). We have seen this in overloaded method delegation<mdash />for example, in <xref ref="listing-add-daily-steps-overloaded" />, when <c>StepTracker.addDailySteps(double, double)</c> invoked its own <c>addDailySteps(int)</c>. When an object invokes a method on itself, we stack a second activation bar slightly offset to the right over the existing activation bar, and draw an arrow looping out from the original bar into the top of the stacked bar, as in <xref ref="fig-8-19-self-call" />.
+      </p>
+
+      <figure xml:id="fig-8-19-self-call">
+        <caption>Sequence diagram showing a self-call when <c>addDailySteps(2.5, 2.5)</c> delegates to <c>addDailySteps(calculatedSteps)</c>.</caption>
+        <image source="figures/figure_8_19.png" width="90%">
+          <shortdescription>UML sequence diagram showing StepTrackerDemo calling addDailySteps(2.5, 2.5) on tracker, which makes a self-call to addDailySteps(calculatedSteps).</shortdescription>
+          <description>
+            <p>
+              A UML sequence diagram with two lifelines: StepTrackerDemo (ununderlined) on the left and tracker : StepTracker (underlined) on the right. An arrow labeled addDailySteps(2.5, 2.5) goes from StepTrackerDemo's activation bar to an activation bar on tracker : StepTracker. From the right side of tracker's activation bar, a self-call arrow labeled addDailySteps(calculatedSteps) loops out and points into a second, stacked activation bar offset slightly to the right. Because neither method returns a value, no return arrows are drawn.
+            </p>
+          </description>
+        </image>
+      </figure>
+    </subsubsection>
   </subsection>
 
   <subsection xml:id="subsec-8-5-3-designing">
@@ -352,7 +400,7 @@ public static int findSiteIndex(ArrayList<Site> sites, String targetName) {
       <title>Inventing a Class and Revising a Use Case</title>
 
       <p>
-        As we produce more sequence diagrams for use cases in our system, we realize that the <c>Stamp</c> objects would benefit from a manager object, a single object responsible for creating and maintaining the list of all <c>Stamp</c> objects. There is no <c>StampManager</c> in our description, but some system responsibilities do not seem to belong in any other object in our system, such as displaying the list of available stamps when the Reader chooses a stamp. There is a need for some organization of the <c>Stamp</c>s beyond a simple list, so we invent the <c>StampManager</c> object. The <c>StampManager</c> will also know the cost of a stamp and will maintain a special instance of a <c>Stamp</c> object to represent an empty slot in the reader’s passport. The single empty stamp instance will be special because it can be replaced by another stamp of the same cost.
+        As we produce more sequence diagrams for use cases in our system, we realize that the <c>Stamp</c> objects would benefit from a manager object, a single object responsible for creating and maintaining the list of all <c>Stamp</c> objects. There is no <c>StampManager</c> in our description, but some system responsibilities do not seem to belong in any other object in our system, such as displaying the list of available stamps when the Reader chooses a stamp. There is a need for some organization of the stamps beyond a simple list, so we invent the <c>StampManager</c> object. The <c>StampManager</c> will also know the cost of a stamp and will maintain a special instance of a <c>Stamp</c> object to represent an empty slot in the reader’s passport. The single empty stamp instance will be special because it can be replaced by another stamp of the same cost.
       </p>
 
       <p>
@@ -383,5 +431,221 @@ public static int findSiteIndex(ArrayList<Site> sites, String targetName) {
         Notice how drawing these sequence diagrams changed our design. In <xref ref="fig-8-16-request-stamp-opt" />, tracing the <em>Request stamp</em> use case step by step exposed a gap: <c>Passport</c> needed to know the cost of a stamp and obtain an empty stamp slot, yet storing the entire stamp catalog inside <c>Passport</c> didn’t fit its responsibilities. That realization led us to invent <c>StampManager</c>, update our class diagrams and associations (since <c>Passport</c> now collaborates with <c>StampManager</c>), and redraw the sequence diagram in <xref ref="fig-8-17-request-stamp-stampmanager" />. Object-oriented design is rarely a straight line from requirements to code<mdash />instead, you iterate back and forth between use cases, static class diagrams, and dynamic sequence diagrams, refining classes and redistributing responsibilities until every collaboration makes sense before you begin coding.
       </p>
     </subsubsection>
+
+    <reading-questions xml:id="checkpoint-8-5">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-8-5-lifelines-and-roles">
+        <title>Lifeline Labels: Instances vs. Roles</title>
+        <statement>
+          <p>
+            In a UML sequence diagram, when should the label in a lifeline’s top box be underlined, and when should it be left un-underlined?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                Underline the label when it represents a specific object instance (such as <c>p1 : Point</c>), and leave it un-underlined for a class or an object in a role (such as <c>current : Site</c>).
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct. Underlining marks a concrete object instance, while class boxes (for <c>static</c> methods) and role lifelines (such as a most-recent holder in a loop) are not underlined.
+              </p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>
+                Underline the label when the object returns a value from a method call, and leave it un-underlined when all of its methods are <c>void</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Underlining indicates whether the box represents a specific instance rather than a class or role; return values are shown with dashed return arrows instead.
+              </p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>
+                Underline the label when the object is passed as a parameter into a method, and leave it un-underlined when the object is instantiated with <c>new</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                That is reversed: objects instantiated as specific instances like <c>p1</c> are underlined, while parameter roles like <c>sites</c> in <c>findSiteIndex</c> are left un-underlined.
+              </p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>
+                Underline the label when the lifeline has nested activation bars on it, and leave it un-underlined when it only executes a single method.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Activation bars show when an object has control on the call stack, regardless of whether the lifeline represents a specific instance or a role.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-8-5-combined-fragments">
+        <title>Combined Fragments and Self-Calls</title>
+        <statement>
+          <p>
+            You are drawing a sequence diagram for a method that checks a <c>score</c> with an <c>if</c> / <c>else if</c> / <c>else</c> chain, and in one branch an object invokes a helper method on itself. How should you represent both features?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                Use an <c>alt</c> combined fragment partitioned by dashed lines with guards for each branch, and draw the self-call as an arrow into an offset activation bar stacked on the same lifeline.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct. Mutually exclusive branches use an <c>alt</c> fragment with dashed dividers, and a self-call is drawn with an arrow to a second activation bar offset over the first.
+              </p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>
+                Use an <c>opt</c> combined fragment partitioned by dashed lines with guards for each branch, and draw the self-call as a dashed return arrow pointing back to the same lifeline.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                An <c>opt</c> fragment is for a single optional <c>if</c> block without alternatives, and dashed arrows represent return values rather than method calls.
+              </p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>
+                Use a <c>loop</c> combined fragment with a guard for each branch, and draw a second lifeline box at the top of the diagram to receive the helper method call.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                A <c>loop</c> fragment models repetition rather than mutually exclusive branches, and a self-call stays on the same object’s lifeline using a stacked activation bar.
+              </p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>
+                Use three separate <c>opt</c> fragments stacked vertically, and omit the self-call from the diagram because only calls between two different objects appear on sequence diagrams.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                An <c>alt</c> fragment is designed specifically for mutually exclusive <c>if</c> / <c>else if</c> / <c>else</c> branches, and self-calls can be modeled with stacked activation bars.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-8-5-design-refinement">
+        <title>Refining Class Design with Sequence Diagrams</title>
+        <statement>
+          <p>
+            In the <em>Request stamp</em> design example, what did tracing the sequence diagram reveal about the static class design, and how is that reflected on <c>Passport</c>’s activation bar?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                Tracing the steps showed that <c>Passport</c> shouldn’t own the stamp catalog, leading to the new <c>StampManager</c> class; <c>Passport</c>’s activation bar stays active while waiting for calls to <c>ReaderAccount</c> and <c>StampManager</c> to return.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct. Sequence diagrams test whether responsibilities fit each class and show how a calling method’s activation bar remains paused on the call stack until the methods it invokes return.
+              </p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>
+                Tracing the steps showed that <c>ReaderAccount</c> should store all <c>Stamp</c> objects directly, so <c>Passport</c>’s activation bar ends immediately after calling <c>getFreeMinutes</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Instead of moving stamps into <c>ReaderAccount</c>, the authors introduced <c>StampManager</c>, and <c>Passport</c>’s activation bar remains extended until <c>requestStamp</c> returns <c>status</c>.
+              </p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>
+                Tracing the steps showed that <c>StampManager</c> should invoke <c>requestStamp</c> directly on <c>ReaderAccount</c>, removing the need for an <c>opt</c> fragment around <c>deductFreeMinutes</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                <c>ReaderAccount</c> still invokes <c>requestStamp</c> on <c>Passport</c>, and the <c>opt</c> fragment is still needed because stamps are only awarded when <c>freeMinutes &gt;= stampCost</c>.
+              </p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>
+                Tracing the steps showed that sequence diagrams only document finished code, so <c>Passport</c>’s activation bar is broken into separate pieces with gaps whenever another object runs.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Sequence diagrams are used iteratively during design as well as for documentation, and a waiting method’s activation bar stays continuous until its called methods return.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-8-5-notation-match">
+        <title>Sequence Diagram Notation</title>
+        <statement>
+          <p>
+            Match each UML sequence diagram element to what it represents.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise>Underlined box (<c>p1 : Point</c>)</premise>
+            <response>A specific object instance</response>
+          </match>
+          <match>
+            <premise>Un-underlined object box (<c>current : Site</c>)</premise>
+            <response>An object acting in a role across iterations</response>
+          </match>
+          <match>
+            <premise>Solid arrow with filled arrowhead</premise>
+            <response>A method invocation</response>
+          </match>
+          <match>
+            <premise>Dashed arrow with stick arrowhead</premise>
+            <response>A value returned from a method</response>
+          </match>
+          <match>
+            <premise>Arrow originating from a filled circle</premise>
+            <response>A found message from a caller outside the diagram</response>
+          </match>
+          <match>
+            <premise>Offset activation bar stacked on the same lifeline</premise>
+            <response>A self-call or nested callback on an active object</response>
+          </match>
+        </cardsort>
+      </exercise>
+    </reading-questions>
   </subsection>
 </section>

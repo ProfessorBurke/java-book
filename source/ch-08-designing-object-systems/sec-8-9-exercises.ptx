@@ -244,7 +244,7 @@
 
       <figure xml:id="fig-8-19-reserveclass-sequence">
         <caption>Sequence diagram for the <c>reserveClass</c> method.</caption>
-        <image source="figures/figure_8_19.png" width="90%">
+        <image source="figures/figure_8_21.png" width="90%">
           <shortdescription>Sequence diagram for reserveClass(fitnessClass) with hasOpenSpot(), opt block, and addMember().</shortdescription>
           <description>
             <p>
