@@ -58,7 +58,7 @@
     </p>
 
     <p>
-      We can now distribute the responsibilities among our class candidates. Sometimes elaborating responsibilities allows us to identify new classes. Once we’ve followed the process of identifying classes and responsibilities for all use cases, we distribute the responsibilities among the class candidates. This is not a linear process<mdash />our initial class candidates may eventually help us define classes in our system, but we might also combine classes, split classes apart, change class responsibilities, add classes, and remove classes from our list of candidates.
+      Sometimes elaborating responsibilities allows us to identify new classes. Once we’ve followed the process of identifying classes and responsibilities for all use cases, we distribute the responsibilities among the class candidates. This is not a linear process<mdash />our initial class candidates may eventually help us define classes in our system, but we might also combine classes, split classes apart, change class responsibilities, add classes, and remove classes from our list of candidates.
     </p>
 
     <p>
@@ -179,5 +179,118 @@
     <p>
       The design described here is not the only possible design. For example, we might have decided to model the relationship between the <c>Passport</c> and <c>Stamp</c> as a composition association (in which there would be many copies of the same <c>Stamp</c><mdash />one per <c>Passport</c> object), or we might not have separated <c>Passport</c> from <c>ReaderAccount</c> or <c>Stamp</c> from <c>Passport</c>. We will proceed with the design we have chosen but remain flexible to change as more of the system is designed.
     </p>
+
+    <reading-questions xml:id="checkpoint-8-4">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-8-4-candidate-classes" label="checkpoint-8-4-candidate-classes">
+        <title>Evaluating Candidate Classes</title>
+        <statement>
+          <p>
+            In the <em>Request stamp</em> use case, why is <q>unspent minutes</q> modeled as an <c>int</c> field inside <c>ReaderAccount</c> rather than its own class, whereas <c>Passport</c> becomes a separate class?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>Unspent minutes is a single numeric value, whereas <c>Passport</c> bundles data and coherent responsibilities of its own.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Not every noun in a use case needs a class—simple values fit built-in types, while cohesive state and behavior warrant a class.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Java forbids creating a class for any concept whose name contains a space or represents a countable quantity.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. You can name classes with CamelCase (like <c>ReaderAccount</c>); the choice depends on whether the concept has cohesive data and behavior.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Unspent minutes must be shared across every <c>ReaderAccount</c> as a <c>static</c> constant rather than stored per reader.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Each <c>ReaderAccount</c> tracks its own <c>freeMinutes</c> instance field, which changes as the reader logs minutes or requests stamps.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Every noun in a use case must become a separate class unless it is stored inside an <c>ArrayList</c> of strings.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Scanning nouns is only a starting point; designers decide which nouns belong as classes versus primitive fields.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-8-4-composition-vs-nav" label="checkpoint-8-4-composition-vs-nav">
+        <title>Choosing Associations in the Design</title>
+        <statement>
+          <p>
+            Why is <c>ReaderAccount</c>-to-<c>Passport</c> modeled as composition while <c>Passport</c>-to-<c>Stamp</c> is modeled as unidirectional navigation?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>Each <c>Passport</c> is owned exclusively by one <c>ReaderAccount</c> for its lifetime, whereas a <c>Stamp</c> can appear in many passports.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Composition applies when one container owns the part exclusively; shared <c>Stamp</c> objects use unidirectional navigation.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Each <c>Passport</c> can be shared by many <c>ReaderAccount</c> objects, whereas a <c>Stamp</c> is destroyed when one passport closes.</p>
+            </statement>
+            <feedback>
+              <p>Not quite—that reverses the two relationships. A <c>ReaderAccount</c> owns one <c>Passport</c>, while <c>Stamp</c>s can be shared across passports.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Java allows composition only for single-object fields and requires unidirectional navigation whenever an <c>ArrayList</c> is used.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Composition can have a <c>*</c> or <c>1..*</c> cardinality on the part side (such as <c>Site</c> owning <c>Point[]</c>).</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>Stamp</c> holds a private reference back to every <c>Passport</c> that displays it, making <c>Passport</c>-to-<c>Stamp</c> bidirectional.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>Stamp</c> has no reference to <c>Passport</c>; the navigation arrow points one way from <c>Passport</c> to <c>Stamp</c>.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-8-4-responsibilities-match" label="checkpoint-8-4-responsibilities-match">
+        <title>Distributing Class Responsibilities</title>
+        <statement>
+          <p>
+            Match each class in the library reading program design to its assigned data and responsibilities.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise><c>ReaderAccount</c></premise>
+            <response>Tracks <c>freeMinutes</c>, owns a <c>Passport</c>, and lets the Reader log minutes</response>
+          </match>
+          <match>
+            <premise><c>Passport</c></premise>
+            <response>Holds a list of <c>Stamp</c>s, processes stamp requests, and lets the Reader choose a stamp</response>
+          </match>
+          <match>
+            <premise><c>Stamp</c></premise>
+            <response>Stores a stamp's value and minute cost, and displays itself</response>
+          </match>
+        </cardsort>
+      </exercise>
+    </reading-questions>
   </subsection>
 </section>

@@ -1145,7 +1145,10 @@ eBookConfig.enable_chatcodes =  false;
 <ul class="structural toc-item-list active" id="ptx-toc-group-sec-8-4-collaborations">
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-8-4-collaborations.html#subsec-8-4-1-candidate-classes" class="internal"><span class="codenumber">8.4.1</span> <span class="title">Candidate Classes in the <em class="emphasis">Request stamp</em> Use Case</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-8-4-collaborations.html#subsec-8-4-2-identifying-responsibilities" class="internal"><span class="codenumber">8.4.2</span> <span class="title">Identifying Responsibilities in the <em class="emphasis">Request stamp</em> Use Case</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-8-4-collaborations.html#subsec-8-4-3-distributing-responsibilities" class="internal"><span class="codenumber">8.4.3</span> <span class="title">Distributing Responsibilities in the <em class="emphasis">Request stamp</em> Use Case</span></a></div></li>
+<li class="toc-item toc-subsection">
+<div class="toc-title-box"><a href="sec-8-4-collaborations.html#subsec-8-4-3-distributing-responsibilities" class="internal"><span class="codenumber">8.4.3</span> <span class="title">Distributing Responsibilities in the <em class="emphasis">Request stamp</em> Use Case</span></a></div>
+<ul id="ptx-toc-group-subsec-8-4-3-distributing-responsibilities" class="structural toc-item-list"><li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="sec-8-4-collaborations.html#checkpoint-8-4" class="internal"><span class="codenumber">8.4.3</span> <span class="title">Checkpoint</span></a></div></li></ul>
+</li>
 </ul>
 </li>
 <li class="toc-item toc-section">
@@ -1273,7 +1276,7 @@ eBookConfig.enable_chatcodes =  false;
 </ul>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-8-4-2-identifying-responsibilities-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="subsec-8-4-2-identifying-responsibilities-3">We can now distribute the responsibilities among our class candidates. Sometimes elaborating responsibilities allows us to identify new classes. Once we’ve followed the process of identifying classes and responsibilities for all use cases, we distribute the responsibilities among the class candidates. This is not a linear process—our initial class candidates may eventually help us define classes in our system, but we might also combine classes, split classes apart, change class responsibilities, add classes, and remove classes from our list of candidates.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-8-4-2-identifying-responsibilities-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-8-4-2-identifying-responsibilities-3">Sometimes elaborating responsibilities allows us to identify new classes. Once we’ve followed the process of identifying classes and responsibilities for all use cases, we distribute the responsibilities among the class candidates. This is not a linear process—our initial class candidates may eventually help us define classes in our system, but we might also combine classes, split classes apart, change class responsibilities, add classes, and remove classes from our list of candidates.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-8-4-2-identifying-responsibilities-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="subsec-8-4-2-identifying-responsibilities-4">There are several responsibilities related to interacting with the user, such as giving the Reader the choice to request a stamp, displaying an empty stamp slot in the passport, and informing the Reader if the stamp request was rejected. It is practical to separate the interface from the part of our program that models the library reading program, so we will factor out interface responsibilities from our discussion here.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-8-4-2-identifying-responsibilities-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1399,7 +1402,101 @@ eBookConfig.enable_chatcodes =  false;
 </figure>
 <div class="para" id="subsec-8-4-3-distributing-responsibilities-10">The design described here is not the only possible design. For example, we might have decided to model the relationship between the <code class="code-inline tex2jax_ignore">Passport</code> and <code class="code-inline tex2jax_ignore">Stamp</code> as a composition association (in which there would be many copies of the same <code class="code-inline tex2jax_ignore">Stamp</code>—one per <code class="code-inline tex2jax_ignore">Passport</code> object), or we might not have separated <code class="code-inline tex2jax_ignore">Passport</code> from <code class="code-inline tex2jax_ignore">ReaderAccount</code> or <code class="code-inline tex2jax_ignore">Stamp</code> from <code class="code-inline tex2jax_ignore">Passport</code>. We will proceed with the design we have chosen but remain flexible to change as more of the system is designed.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-8-4-3-distributing-responsibilities-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Subsection 8.4.3: Distributing Responsibilities in the Request stamp Use Case"><a tabindex="-1" href="#subsec-8-4-3-distributing-responsibilities" title="Copy heading and permalink for Subsection 8.4.3: Distributing Responsibilities in the Request stamp Use Case" aria-label="Copy heading and permalink for Subsection 8.4.3: Distributing Responsibilities in the Request stamp Use Case">🔗</a></div>
+<section class="reading-questions" id="checkpoint-8-4">
+<h3 class="heading hide-type">
+<span class="type">Reading Questions</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Checkpoint</span>
+</h3>
+<article class="exercise exercise-like" id="checkpoint-8-4-candidate-classes"><h4 class="heading">
+<span class="codenumber">1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Evaluating Candidate Classes.</span>
+</h4>
+<div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
+<div class="exercise-statement">
+<div class="para" id="checkpoint-8-4-candidate-classes-2-1">In the <em class="emphasis">Request stamp</em> use case, why is “unspent minutes” modeled as an <code class="code-inline tex2jax_ignore">int</code> field inside <code class="code-inline tex2jax_ignore">ReaderAccount</code> rather than its own class, whereas <code class="code-inline tex2jax_ignore">Passport</code> becomes a separate class?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-8-4-candidate-classes-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<ul data-component="multiplechoice" class="exercise-interactives" id="rs-checkpoint-8-4-candidate-classes" data-multipleanswers="false" data-random="">
+<li data-component="answer" id="rs-checkpoint-8-4-candidate-classes_opt_a" data-correct="">
+<div class="para" id="checkpoint-8-4-candidate-classes-3-1-1-1">Unspent minutes is a single numeric value, whereas <code class="code-inline tex2jax_ignore">Passport</code> bundles data and coherent responsibilities of its own.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-8-4-candidate-classes_opt_a">
+<div class="para" id="checkpoint-8-4-candidate-classes-3-1-2-1">Correct! Not every noun in a use case needs a class—simple values fit built-in types, while cohesive state and behavior warrant a class.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-8-4-candidate-classes_opt_b">
+<div class="para" id="checkpoint-8-4-candidate-classes-3-2-1-1">Java forbids creating a class for any concept whose name contains a space or represents a countable quantity.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-8-4-candidate-classes_opt_b">
+<div class="para" id="checkpoint-8-4-candidate-classes-3-2-2-1">Incorrect. You can name classes with CamelCase (like <code class="code-inline tex2jax_ignore">ReaderAccount</code>); the choice depends on whether the concept has cohesive data and behavior.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-8-4-candidate-classes_opt_c">
+<div class="para" id="checkpoint-8-4-candidate-classes-3-3-1-1">Unspent minutes must be shared across every <code class="code-inline tex2jax_ignore">ReaderAccount</code> as a <code class="code-inline tex2jax_ignore">static</code> constant rather than stored per reader.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-8-4-candidate-classes_opt_c">
+<div class="para" id="checkpoint-8-4-candidate-classes-3-3-2-1">Incorrect. Each <code class="code-inline tex2jax_ignore">ReaderAccount</code> tracks its own <code class="code-inline tex2jax_ignore">freeMinutes</code> instance field, which changes as the reader logs minutes or requests stamps.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-8-4-candidate-classes_opt_d">
+<div class="para" id="checkpoint-8-4-candidate-classes-3-4-1-1">Every noun in a use case must become a separate class unless it is stored inside an <code class="code-inline tex2jax_ignore">ArrayList</code> of strings.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-8-4-candidate-classes_opt_d">
+<div class="para" id="checkpoint-8-4-candidate-classes-3-4-2-1">Incorrect. Scanning nouns is only a starting point; designers decide which nouns belong as classes versus primitive fields.</div>
+</li>
+</ul>
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 8.4.3.1: Evaluating Candidate Classes"><a tabindex="-1" href="#checkpoint-8-4-candidate-classes" title="Copy heading and permalink for Reading Question 8.4.3.1: Evaluating Candidate Classes" aria-label="Copy heading and permalink for Reading Question 8.4.3.1: Evaluating Candidate Classes">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="checkpoint-8-4-composition-vs-nav"><h4 class="heading">
+<span class="codenumber">2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Choosing Associations in the Design.</span>
+</h4>
+<div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
+<div class="exercise-statement">
+<div class="para" id="checkpoint-8-4-composition-vs-nav-2-1">Why is <code class="code-inline tex2jax_ignore">ReaderAccount</code>-to-<code class="code-inline tex2jax_ignore">Passport</code> modeled as composition while <code class="code-inline tex2jax_ignore">Passport</code>-to-<code class="code-inline tex2jax_ignore">Stamp</code> is modeled as unidirectional navigation?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-8-4-composition-vs-nav-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<ul data-component="multiplechoice" class="exercise-interactives" id="rs-checkpoint-8-4-composition-vs-nav" data-multipleanswers="false" data-random="">
+<li data-component="answer" id="rs-checkpoint-8-4-composition-vs-nav_opt_a" data-correct="">
+<div class="para" id="checkpoint-8-4-composition-vs-nav-3-1-1-1">Each <code class="code-inline tex2jax_ignore">Passport</code> is owned exclusively by one <code class="code-inline tex2jax_ignore">ReaderAccount</code> for its lifetime, whereas a <code class="code-inline tex2jax_ignore">Stamp</code> can appear in many passports.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-8-4-composition-vs-nav_opt_a">
+<div class="para" id="checkpoint-8-4-composition-vs-nav-3-1-2-1">Correct! Composition applies when one container owns the part exclusively; shared <code class="code-inline tex2jax_ignore">Stamp</code> objects use unidirectional navigation.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-8-4-composition-vs-nav_opt_b">
+<div class="para" id="checkpoint-8-4-composition-vs-nav-3-2-1-1">Each <code class="code-inline tex2jax_ignore">Passport</code> can be shared by many <code class="code-inline tex2jax_ignore">ReaderAccount</code> objects, whereas a <code class="code-inline tex2jax_ignore">Stamp</code> is destroyed when one passport closes.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-8-4-composition-vs-nav_opt_b">
+<div class="para" id="checkpoint-8-4-composition-vs-nav-3-2-2-1">Not quite—that reverses the two relationships. A <code class="code-inline tex2jax_ignore">ReaderAccount</code> owns one <code class="code-inline tex2jax_ignore">Passport</code>, while <code class="code-inline tex2jax_ignore">Stamp</code>s can be shared across passports.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-8-4-composition-vs-nav_opt_c">
+<div class="para" id="checkpoint-8-4-composition-vs-nav-3-3-1-1">Java allows composition only for single-object fields and requires unidirectional navigation whenever an <code class="code-inline tex2jax_ignore">ArrayList</code> is used.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-8-4-composition-vs-nav_opt_c">
+<div class="para" id="checkpoint-8-4-composition-vs-nav-3-3-2-1">Incorrect. Composition can have a <code class="code-inline tex2jax_ignore">*</code> or <code class="code-inline tex2jax_ignore">1..*</code> cardinality on the part side (such as <code class="code-inline tex2jax_ignore">Site</code> owning <code class="code-inline tex2jax_ignore">Point[]</code>).</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-8-4-composition-vs-nav_opt_d">
+<div class="para" id="checkpoint-8-4-composition-vs-nav-3-4-1-1">
+<code class="code-inline tex2jax_ignore">Stamp</code> holds a private reference back to every <code class="code-inline tex2jax_ignore">Passport</code> that displays it, making <code class="code-inline tex2jax_ignore">Passport</code>-to-<code class="code-inline tex2jax_ignore">Stamp</code> bidirectional.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-8-4-composition-vs-nav_opt_d">
+<div class="para" id="checkpoint-8-4-composition-vs-nav-3-4-2-1">Incorrect. <code class="code-inline tex2jax_ignore">Stamp</code> has no reference to <code class="code-inline tex2jax_ignore">Passport</code>; the navigation arrow points one way from <code class="code-inline tex2jax_ignore">Passport</code> to <code class="code-inline tex2jax_ignore">Stamp</code>.</div>
+</li>
+</ul>
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 8.4.3.2: Choosing Associations in the Design"><a tabindex="-1" href="#checkpoint-8-4-composition-vs-nav" title="Copy heading and permalink for Reading Question 8.4.3.2: Choosing Associations in the Design" aria-label="Copy heading and permalink for Reading Question 8.4.3.2: Choosing Associations in the Design">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="checkpoint-8-4-responsibilities-match"><h4 class="heading">
+<span class="codenumber">3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Distributing Class Responsibilities.</span>
+</h4>
+<div class="ptx-runestone-container"><div class="runestone cardsort_section"><ul data-component="dragndrop" data-question_label="" style="visibility: hidden;" id="rs-checkpoint-8-4-responsibilities-match">
+<span data-subcomponent="question">
+<div class="para" id="checkpoint-8-4-responsibilities-match-2-1">Match each class in the library reading program design to its assigned data and responsibilities.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-8-4-responsibilities-match-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></span><li data-subcomponent="draggable" id="rs-checkpoint-8-4-responsibilities-match_drag1" data-category="1"><code class="code-inline tex2jax_ignore">ReaderAccount</code></li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-8-4-responsibilities-match_drag1" data-category="1">Tracks <code class="code-inline tex2jax_ignore">freeMinutes</code>, owns a <code class="code-inline tex2jax_ignore">Passport</code>, and lets the Reader log minutes</li>
+<li data-subcomponent="draggable" id="rs-checkpoint-8-4-responsibilities-match_drag2" data-category="2"><code class="code-inline tex2jax_ignore">Passport</code></li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-8-4-responsibilities-match_drag2" data-category="2">Holds a list of <code class="code-inline tex2jax_ignore">Stamp</code>s, processes stamp requests, and lets the Reader choose</li>
+<li data-subcomponent="draggable" id="rs-checkpoint-8-4-responsibilities-match_drag3" data-category="3"><code class="code-inline tex2jax_ignore">Stamp</code></li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-8-4-responsibilities-match_drag3" data-category="3">Stores a stamp’s value and minute cost, and displays itself</li>
+</ul></div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 8.4.3.3: Distributing Class Responsibilities"><a tabindex="-1" href="#checkpoint-8-4-responsibilities-match" title="Copy heading and permalink for Reading Question 8.4.3.3: Distributing Class Responsibilities" aria-label="Copy heading and permalink for Reading Question 8.4.3.3: Distributing Class Responsibilities">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Reading Questions 8.4.3: Checkpoint"><a tabindex="-1" href="#checkpoint-8-4" title="Copy heading and permalink for Reading Questions 8.4.3: Checkpoint" aria-label="Copy heading and permalink for Reading Questions 8.4.3: Checkpoint">🔗</a></div>
+</section><div class="autopermalink" aria-hidden="true" data-description="Subsection 8.4.3: Distributing Responsibilities in the Request stamp Use Case"><a tabindex="-1" href="#subsec-8-4-3-distributing-responsibilities" title="Copy heading and permalink for Subsection 8.4.3: Distributing Responsibilities in the Request stamp Use Case" aria-label="Copy heading and permalink for Subsection 8.4.3: Distributing Responsibilities in the Request stamp Use Case">🔗</a></div>
 </section><div class="autopermalink" aria-hidden="true" data-description="Section 8.4: Collaborations and Responsibilities"><a tabindex="-1" href="#sec-8-4-collaborations" title="Copy heading and permalink for Section 8.4: Collaborations and Responsibilities" aria-label="Copy heading and permalink for Section 8.4: Collaborations and Responsibilities">🔗</a></div>
 </section>
 </div>
