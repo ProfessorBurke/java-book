@@ -184,5 +184,217 @@ public class ReaderClient {
         </li>
       </ul>
     </p>
+
+    <reading-questions xml:id="checkpoint-8-7">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-8-7-unit-vs-integration">
+        <title>Unit Testing vs. Integration Testing</title>
+        <statement>
+          <p>
+            Why do we write integration tests from use cases even after unit tests confirm that each individual class works on its own?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                Integration tests verify that collaborating objects pass the right values, update each other’s state, and preserve invariants across class boundaries.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct. Individual classes can pass unit tests while still failing to coordinate properly when they collaborate to fulfill an end-to-end use case.
+              </p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>
+                Integration tests replace the need for class invariants by letting callers modify <c>private</c> fields directly during <c>main</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Integration tests still rely on public methods and <c>private</c> fields; they verify end-to-end collaboration rather than bypassing encapsulation.
+              </p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>
+                Integration tests compile the program with assertions disabled so that <c>assert</c> statements are skipped during normal execution.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Integration tests in <c>ReaderClient</c> must be run with <c>-ea</c> enabled so that every <c>assert</c> check in the test plan executes.
+              </p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>
+                Integration tests print raw object fields to the console so a programmer can inspect every variable by eye instead of writing assertions.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                In <c>ReaderClient</c>, tests use <c>assert</c> statements to check both return values and object state automatically rather than relying on manual inspection.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-8-7-boundary-and-exceptional">
+        <title>Boundary Cases and Exceptional Flows</title>
+        <statement>
+          <p>
+            In <c>ReaderClient.java</c>, Test 3 checks an exceptional flow (<c>60</c> minutes when a stamp costs <c>90</c>) with live <c>assert</c> statements, while the <c>null StampManager</c> test is commented out. Why are they handled differently?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                A use-case exceptional flow is handled normally by returning <c>false</c> without changing state, whereas passing <c>null</c> violates a method precondition and halts execution with an <c>AssertionError</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct. Not having enough minutes is an expected failure path of <em>Request stamp</em>, while a <c>null</c> <c>StampManager</c> violates the constructor’s precondition.
+              </p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>
+                A use-case exceptional flow is only checked at compile time, whereas passing <c>null</c> returns <c>false</c> from the constructor so the remaining tests can continue.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Constructors do not return <c>boolean</c> values, and Test 3 runs at runtime with <c>-ea</c> to verify that <c>requestStamp()</c> returns <c>false</c>.
+              </p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>
+                A use-case exceptional flow tests off-by-one boundary conditions like <c>90 == 90</c>, whereas passing <c>null</c> tests the main happy path of the <em>Request stamp</em> use case.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Test 2 (<c>90</c> minutes) checks the boundary case, while Test 3 (<c>60</c> minutes) checks the exceptional flow; passing <c>null</c> is an invalid precondition test.
+              </p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>
+                A use-case exceptional flow skips the <c>Passport</c> class altogether, whereas passing <c>null</c> exercises all four classes in the system simultaneously.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Test 3 still calls <c>Passport.requestStamp</c> and <c>StampManager.getStampCost</c> before returning <c>false</c>, whereas passing <c>null</c> triggers an immediate <c>assert</c> failure in the constructor.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-8-7-encapsulation-coupling">
+        <title>Information Hiding and Loose Coupling</title>
+        <statement>
+          <p>
+            Suppose you later change <c>StampManager</c>’s internal <c>Stamp[]</c> array to an <c>ArrayList&lt;Stamp&gt;</c> while keeping <c>getStampCost()</c> and <c>getEmptyStamp()</c> unchanged. Why do <c>Passport</c> and <c>ReaderAccount</c> continue to work without edits?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                Information hiding keeps <c>StampManager</c>’s fields <c>private</c>, so collaborating classes depend only on its public interface rather than its internal data representation.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct. Because <c>Passport</c> only calls <c>getStampCost()</c> and <c>getEmptyStamp()</c>, changing how <c>StampManager</c> stores stamps internally does not affect callers.
+              </p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>
+                Java automatically converts <c>Stamp[]</c> fields into <c>ArrayList&lt;Stamp&gt;</c> objects whenever another class accesses them through <c>this</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Java does not auto-convert arrays to <c>ArrayList</c>s; <c>Passport</c> is unaffected simply because it never accesses <c>StampManager</c>’s private <c>stamps</c> field.
+              </p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>
+                <c>ReaderAccount</c> stores its own copy of the <c>Stamp[]</c> array in its constructor, so it never needs to communicate with <c>StampManager</c> at runtime.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                <c>ReaderAccount</c> passes <c>stampManager</c> to <c>Passport</c> and does not store a <c>Stamp[]</c> field; <c>Passport</c> queries <c>StampManager</c> via public methods.
+              </p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>
+                Tight coupling links <c>Passport</c> directly to <c>StampManager</c>’s array indices, which forces every <c>Passport</c> method to recompile automatically.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Tight coupling would make <c>Passport</c> break when <c>StampManager</c>’s representation changes; loose coupling and information hiding prevent that dependency.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-8-7-test-categories">
+        <title>Classifying Integration Test Cases and Design Principles</title>
+        <statement>
+          <p>
+            Match each test scenario or software-engineering concept to its description.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise>Testing <c>freeMinutes == 90</c> when <c>stampCost == 90</c></premise>
+            <response>Boundary case</response>
+          </match>
+          <match>
+            <premise>Testing <c>freeMinutes == 60</c> returning <c>false</c> with unchanged state</premise>
+            <response>Exceptional flow</response>
+          </match>
+          <match>
+            <premise>Testing <c>freeMinutes == 120</c> succeeding and leaving <c>30</c> minutes</premise>
+            <response>Main flow</response>
+          </match>
+          <match>
+            <premise>Keeping fields <c>private</c> behind a public method interface</premise>
+            <response>Information hiding</response>
+          </match>
+          <match>
+            <premise>Minimizing how much one class depends on another’s internals</premise>
+            <response>Loose coupling</response>
+          </match>
+        </cardsort>
+      </exercise>
+    </reading-questions>
   </subsection>
 </section>
