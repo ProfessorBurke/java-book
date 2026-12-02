@@ -436,7 +436,7 @@ public static int findSiteIndex(ArrayList<Site> sites, String targetName) {
       <title>Checkpoint</title>
 
       <exercise xml:id="checkpoint-8-5-lifelines-and-roles">
-        <title>Lifeline Labels: Instances vs. Roles</title>
+        <title>Lifeline Labels</title>
         <statement>
           <p>
             In a UML sequence diagram, when should the label in a lifeline’s top box be underlined, and when should it be left un-underlined?

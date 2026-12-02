@@ -34,7 +34,7 @@
       <row>
         <cell>
           <p>Class invariants:</p>
-                    <p>• <c>value != null &amp;&amp; !value.isBlank()</c></p>
+          <p>• <c>value != null &amp;&amp; !value.isBlank()</c></p>
           <p>• <c>cost &gt; 0</c></p>
         </cell>
       </row>
@@ -69,7 +69,7 @@
       <row>
         <cell>
           <p>Class invariants:</p>
-                    <p>• <c>stamps != null</c> and no <c>null</c> elements</p>
+          <p>• <c>stamps != null</c> and no <c>null</c> elements</p>
           <p>• <c>stampManager != null</c></p>
         </cell>
       </row>
@@ -117,7 +117,7 @@
       <row>
         <cell>
           <p>Class invariants:</p>
-                    <p>• <c>readerId &gt; 0</c></p>
+          <p>• <c>readerId &gt; 0</c></p>
           <p>• <c>name != null &amp;&amp; !name.isBlank()</c></p>
           <p>• <c>freeMinutes &gt;= 0</c></p>
           <p>• <c>passport != null</c> (exclusively owned by this <c>ReaderAccount</c>)</p>
@@ -158,7 +158,7 @@
       <row>
         <cell>
           <p>Class invariants:</p>
-                    <p>• <c>stampCost &gt; 0</c></p>
+          <p>• <c>stampCost &gt; 0</c></p>
           <p>• <c>emptyStamp != null &amp;&amp; emptyStamp.getCost() == stampCost</c></p>
           <p>• <c>stamps != null &amp;&amp; stamps.length &gt; 0</c> (no <c>null</c> elements)</p>
         </cell>
@@ -316,4 +316,216 @@ public boolean requestStamp(ReaderAccount readerAccount) {
   <p>
     Within the <c>opt</c> combined fragment there are two more method invocations. Before adding the empty stamp to the list of stamps, we check that it’s non-null, to enforce the class invariant that all objects in the <c>stamps</c> list are non-null. We set the <c>success</c> flag to <c>true</c>, and at the end of the method, we return the flag.
   </p>
+
+  <reading-questions xml:id="checkpoint-8-6">
+    <title>Checkpoint</title>
+
+    <exercise xml:id="checkpoint-8-6-class-invariants">
+      <title>Enforcing Class Invariants</title>
+      <statement>
+        <p>
+          How does <c>Passport</c> enforce its class invariant that <c>stamps != null</c> and contains no <c>null</c> elements?
+        </p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement>
+            <p>
+              The constructor initializes <c>stamps</c> to an empty <c>ArrayList</c>, and <c>requestStamp</c> asserts that <c>emptyStamp != null</c> before adding it to <c>stamps</c>.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Correct. Establishing the non-null list in the constructor and checking every added element in <c>requestStamp</c> guarantees the invariant holds after every method call.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              The constructor loops through <c>stamps</c> to remove any <c>null</c> entries, and <c>getStampCount</c> asserts that the list size is greater than zero.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              A newly created <c>Passport</c> starts with zero stamps, so <c>getStampCount</c> does not require a non-empty list, and <c>Passport</c> prevents <c>null</c> elements before they are ever added.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              The <c>ReaderAccount</c> constructor creates the <c>stamps</c> list directly and passes it into <c>Passport</c> after checking each element with an <c>assert</c>.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              <c>ReaderAccount</c> passes <c>stampManager</c> to the <c>Passport</c> constructor, and <c>Passport</c> is responsible for creating and managing its own <c>stamps</c> list.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              The <c>StampManager</c> constructor validates every <c>Passport</c>’s <c>stamps</c> list before returning <c>emptyStamp</c> from <c>getEmptyStamp</c>.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              In the updated association diagram, <c>StampManager</c> has a unidirectional association to <c>Stamp</c> only and holds no references back to <c>Passport</c>.
+            </p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="checkpoint-8-6-passing-this">
+      <title>Passing <c>this</c> to a Collaborator</title>
+      <statement>
+        <p>
+          In <c>ReaderAccount</c>, the <c>requestStamp()</c> method executes <c>return this.passport.requestStamp(this);</c>. What does the <c>this</c> argument represent?
+        </p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement>
+            <p>
+              A reference to the specific <c>ReaderAccount</c> object on which <c>requestStamp()</c> was invoked, allowing <c>Passport</c> to call <c>getFreeMinutes()</c> and <c>deductFreeMinutes(stampCost)</c> on it.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Correct. Passing <c>this</c> gives <c>Passport</c> a temporary parameter reference back to the calling <c>ReaderAccount</c> without storing a permanent field reference.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              A reference to the <c>Passport</c> object owned by the account, allowing <c>Passport</c> to compare its own <c>stamps</c> list against the <c>StampManager</c>.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Inside <c>ReaderAccount.requestStamp()</c>, <c>this</c> refers to the <c>ReaderAccount</c> instance, whereas <c>this.passport</c> refers to its owned <c>Passport</c>.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              A reference to the shared <c>StampManager</c> object, allowing <c>Passport</c> to retrieve <c>stampCost</c> without storing a <c>stampManager</c> field.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              <c>ReaderAccount</c> does not store a <c>StampManager</c> field; instead, <c>Passport</c> stores <c>this.stampManager</c> and receives the <c>ReaderAccount</c> as a parameter.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              A copy of the <c>freeMinutes</c> integer value, allowing <c>Passport</c> to deduct the stamp cost locally without invoking any methods on <c>ReaderAccount</c>.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              <c>this</c> is an object reference, not an <c>int</c>, and <c>Passport</c> must call <c>getFreeMinutes()</c> and <c>deductFreeMinutes(stampCost)</c> on <c>readerAccount</c>.
+            </p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="checkpoint-8-6-associations-and-design">
+      <title>Associations in the Updated Design</title>
+      <statement>
+        <p>
+          Which statement accurately describes the object associations in the implemented <em>Request stamp</em> design?
+        </p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement>
+            <p>
+              <c>ReaderAccount</c> exclusively owns one <c>Passport</c> through composition, while many <c>Passport</c> objects can hold unidirectional references to one shared <c>StampManager</c>.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Correct. <c>ReaderAccount</c> constructs and owns its <c>Passport</c> (1-to-1 composition), and <c>Passport</c> navigates one-way to the shared <c>StampManager</c> and to <c>Stamp</c> objects.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              <c>ReaderAccount</c> and <c>Passport</c> share a bidirectional association so <c>Passport</c> can store a permanent <c>readerAccount</c> field alongside <c>stampManager</c>.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              <c>Passport</c> has no <c>ReaderAccount</c> field; it receives <c>readerAccount</c> only as a method parameter during <c>requestStamp</c>.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              <c>StampManager</c> owns each <c>Passport</c> through composition, while each <c>ReaderAccount</c> holds a permanent field reference to <c>StampManager</c>.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              <c>ReaderAccount</c> passes <c>stampManager</c> straight to <c>new Passport(stampManager)</c> without keeping a field, and <c>StampManager</c> has no reference to <c>Passport</c>.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              <c>Stamp</c> holds a unidirectional reference back to <c>StampManager</c>, while <c>Passport</c> accesses <c>Stamp</c> objects only through <c>ReaderAccount</c>.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              <c>Stamp</c> has no reference to <c>StampManager</c> or <c>Passport</c>; instead, both <c>StampManager</c> and <c>Passport</c> hold unidirectional references to <c>Stamp</c>.
+            </p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="checkpoint-8-6-code-to-uml">
+      <title>Connecting UML and Code</title>
+      <statement>
+        <p>
+          Match each UML design concept to how it is implemented in the library reading program code.
+        </p>
+      </statement>
+      <cardsort>
+        <match>
+          <premise>1-to-1 composition between <c>ReaderAccount</c> and <c>Passport</c></premise>
+          <response><c>this.passport = new Passport(stampManager);</c> in <c>ReaderAccount</c></response>
+        </match>
+        <match>
+          <premise>Unidirectional navigation from <c>Passport</c> to <c>StampManager</c></premise>
+          <response><c>this.stampManager.getStampCost()</c> in <c>Passport</c></response>
+        </match>
+        <match>
+          <premise><c>opt</c> fragment <c>[freeMinutes &gt;= stampCost]</c></premise>
+          <response><c>if (freeMinutes &gt;= stampCost)</c> in <c>Passport.requestStamp</c></response>
+        </match>
+        <match>
+          <premise>Class invariant <c>readerId &gt; 0</c></premise>
+          <response><c>assert readerId &gt; 0</c> in the <c>ReaderAccount</c> constructor</response>
+        </match>
+        <match>
+          <premise>Temporary parameter collaboration without a field</premise>
+          <response><c>this.passport.requestStamp(this)</c> in <c>ReaderAccount</c></response>
+        </match>
+      </cardsort>
+    </exercise>
+  </reading-questions>
 </section>
