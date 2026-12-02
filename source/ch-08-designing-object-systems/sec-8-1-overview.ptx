@@ -41,32 +41,32 @@
       <ul>
         <li>
           <p>
-            <strong>8.2 Object Associations and Ownership</strong><mdash />Unidirectional and bidirectional navigation, composition, association classes, and how Java references and defensive copying enforce ownership.
+            <xref ref="sec-8-2-associations" /> Object Associations and Ownership<mdash />Unidirectional and bidirectional navigation, composition, association classes, and how Java enforces ownership with references and defensive copying.
           </p>
         </li>
         <li>
           <p>
-            <strong>8.3 Specifying Requirements with Use Cases</strong><mdash />Identifying actors and system boundaries, writing main and exceptional flows, factoring shared behavior, and drawing UML use case diagrams.
+            <xref ref="sec-8-3-use-cases" /> Specifying Requirements with Use Cases<mdash />Identifying actors and system boundaries, factoring shared behavior, and drawing UML use case diagrams.
           </p>
         </li>
         <li>
           <p>
-            <strong>8.4 Object Collaborations and Responsibilities</strong><mdash />Revisiting CRC cards to extract candidate classes and responsibilities from use cases, and sketching preliminary class designs.
+            <xref ref="sec-8-4-collaborations" /> Object Collaborations and Responsibilities<mdash />Revisiting CRC cards to extract candidate classes and responsibilities from use cases, and sketching preliminary class designs.
           </p>
         </li>
         <li>
           <p>
-            <strong>8.5 Sequence Diagrams</strong><mdash />Tracing dynamic method invocations with UML sequence diagrams, including found messages, reply arrows, and <c>loop</c>, <c>opt</c>, and <c>alt</c> blocks.
+            <xref ref="sec-8-5-sequence-diagrams" /> Sequence Diagrams<mdash />Tracing dynamic method invocations with UML sequence diagrams, including found messages, reply arrows, and <c>loop</c>, <c>opt</c>, and <c>alt</c> blocks.
           </p>
         </li>
         <li>
           <p>
-            <strong>8.6 Implementing the Design</strong><mdash />Completing four-row class diagrams with invariants, updating associations, and translating sequence diagrams into collaborating Java classes.
+             <xref ref="sec-8-6-implementing" /> Implementing the Design<mdash />Completing four-row class diagrams with invariants, updating associations, and translating sequence diagrams into collaborating Java classes.
           </p>
         </li>
         <li>
           <p>
-            <strong>8.7 Integration Testing from Use Cases</strong><mdash />Deriving Arrange–Act–Assert integration test plans from a use case’s main, boundary, and exceptional flows to verify multi-class behavior.
+             <xref ref="sec-8-7-integration-testing" />  Integration Testing from Use Cases<mdash />Deriving Arrange–Act–Assert integration test plans from a use case’s main, boundary, and exceptional flows to verify multi-class behavior.
           </p>
         </li>
       </ul>
