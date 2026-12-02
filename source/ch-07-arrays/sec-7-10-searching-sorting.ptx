@@ -302,7 +302,7 @@ public static void selectionSort(int[] arr) {
     <title>Other Sorting Algorithms</title>
 
     <p>
-      Selection sort is straightforward to trace, but computer scientists have developed many sorting algorithms because different algorithms shine in different situations:
+      Selection sort is straightforward to trace, but it is not fast. Computer scientists have developed many sorting algorithms because different algorithms shine in different situations:
     </p>
 
     <ul>
@@ -327,7 +327,7 @@ public static void selectionSort(int[] arr) {
     </ul>
 
     <p>
-      In your own Java programs, you rarely need to write a sorting method from scratch. Java’s standard library provides <c>Arrays.sort(arr)</c> (for arrays, in <c>java.util.Arrays</c>) and <c>Collections.sort(list)</c> (for <c>ArrayList</c>s, in <c>java.util.Collections</c>), both of which use highly tuned <m>O(n \log n)</m> algorithms.
+      In your own Java programs, you rarely need to write a sorting method from scratch. Java’s standard library provides <c>Arrays.sort(arr)</c> (for arrays, in <c>java.util.Arrays</c>) and <c>Collections.sort(list)</c> (for <c>ArrayLists</c>, in <c>java.util.Collections</c>), both of which use highly tuned <m>O(n \log n)</m> algorithms.
     </p>
   </subsection>
 
@@ -372,12 +372,12 @@ public static void selectionSort(int[] arr) {
             </li>
             <li>
               <p>
-                If <c>target &lt; arr[mid]</c>, <c>target</c> can only be in the left half, so discard the right half by setting <c>high = mid - 1</c>.
+                If <c>target &lt; arr[mid]</c>, <c>target</c> can only be in the left half, so disregard the right half by setting <c>high = mid - 1</c>.
               </p>
             </li>
             <li>
               <p>
-                Otherwise (<c>target &gt; arr[mid]</c>), <c>target</c> can only be in the right half, so discard the left half by setting <c>low = mid + 1</c>.
+                Otherwise (<c>target &gt; arr[mid]</c>), <c>target</c> can only be in the right half, so disregard the left half by setting <c>low = mid + 1</c>.
               </p>
             </li>
           </ul>
@@ -622,5 +622,165 @@ public static int sequentialSearch(Point[] pointArray, Point target) {
         One last memory insight: when you sort an array of <c>String</c> (or any object), Java only swaps the references stored in the array slots. The objects themselves stay right where they are on the heap. And just as with primitive arrays, <c>Arrays.sort(names)</c> and <c>Arrays.binarySearch(names, target)</c> work out of the box on <c>String[]</c> arrays.
       </p>
     </subsubsection>
+
+    <reading-questions xml:id="checkpoint-7-10">
+      <title>Checkpoint</title>
+
+<exercise xml:id="checkpoint-7-10-binary-search-precondition" label="checkpoint-7-10-binary-search-precondition">
+        <title>Binary Search Requirements</title>
+        <statement>
+          <p>
+            What happens if you call <c>binarySearch</c> on an unsorted array such as <c>{29, 37, 14, 10, 13}</c> to search for <c>10</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>It checks <c>14</c>, and because <c>10 &lt; 14</c>, discards the right half of the array that actually holds <c>10</c>, returning <c>-1</c>.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Binary search assumes the array is sorted in ascending order; here, discarding the right half misses <c>10</c> at index <c>3</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>It automatically sorts the array using <c>selectionSort</c> on the first pass and then returns index <c>0</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Binary search never sorts the array; sorting first is the caller's responsibility.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>It falls back to <c>sequentialSearch</c> as soon as <c>arr[mid]</c> fails to match the target value.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Binary search always updates <c>low</c> or <c>high</c> to cut the search range in half.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>It throws an <c>ArrayIndexOutOfBoundsException</c> because <c>mid</c> becomes negative when the array is unsorted.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>mid</c> stays within <c>0</c> to <c>arr.length - 1</c>; the failure is a wrong search result (<c>-1</c>), not a crash.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-10-selection-sort-trace" label="checkpoint-7-10-selection-sort-trace">
+        <title>Tracing Selection Sort</title>
+        <statement>
+          <p>
+            Suppose you run <c>selectionSort</c> on <c>{29, 10, 14, 37, 13}</c>. What does the array look like after the first two passes (<c>i = 0</c> and <c>i = 1</c>)?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p><c>{10, 13, 14, 37, 29}</c>, because <c>10</c> swaps into index <c>0</c> on pass <c>0</c> and <c>13</c> swaps into index <c>1</c> on pass <c>1</c>.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Each pass finds the smallest element in the unsorted partition and swaps it to the front of that partition.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>{10, 14, 29, 13, 37}</c>, because adjacent pairs swap whenever the left element is larger than the right element.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Comparing and swapping adjacent pairs describes bubble sort, not selection sort.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>{10, 29, 14, 13, 37}</c>, because selection sort places the largest element at the end of the array on each pass.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Our <c>selectionSort</c> scans for the smallest element and places it at index <c>i</c> on the left.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>{10, 13, 14, 29, 37}</c>, because two passes of selection sort are always enough to sort a five-element array.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>29</c> and <c>37</c> are not swapped until pass <c>i = 3</c>.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-10-object-search" label="checkpoint-7-10-object-search">
+        <title>Searching and Sorting Objects</title>
+        <statement>
+          <p>
+            When writing <c>sequentialSearch(Point[] pointArray, Point target)</c>, why do we write <c>pointArray[index] != null &amp;&amp; pointArray[index].equals(target)</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>Short-circuiting prevents a <c>NullPointerException</c> on <c>null</c> slots, and <c>.equals()</c> compares coordinates rather than heap addresses.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Checking <c>!= null</c> first guards the <c>.equals(target)</c> call, and <c>.equals</c> checks logical equality.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Using <c>.equals()</c> automatically sorts <c>pointArray</c> by distance from the origin before comparing each element.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>.equals()</c> tests equality between two <c>Point</c> objects and does not sort the array.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Using <c>!= null</c> is required so that <c>pointArray[index] == target</c> can compare <c>x</c> and <c>y</c> coordinates directly.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Even for non-null references, <c>==</c> compares heap memory addresses rather than field values.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Short-circuiting causes Java to skip <c>pointArray[0]</c> whenever the first element in the array is a non-null <c>Point</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. When <c>pointArray[0] != null</c> is <c>true</c>, Java immediately evaluates <c>pointArray[0].equals(target)</c>.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-10-complexity-match" label="checkpoint-7-10-complexity-match">
+        <title>Matching Algorithms to Big-O Complexity</title>
+        <statement>
+          <p>
+            Match each operation or algorithm to its worst-case Big-O time complexity.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise>Reading <c>arr[index]</c></premise>
+            <response><m>O(1)</m> (Constant time)</response>
+          </match>
+          <match>
+            <premise>Binary search on a sorted array</premise>
+            <response><m>O(\log n)</m> (Logarithmic time)</response>
+          </match>
+          <match>
+            <premise>Sequential search on an unsorted array</premise>
+            <response><m>O(n)</m> (Linear time)</response>
+          </match>
+          <match>
+            <premise>Selection sort</premise>
+            <response><m>O(n^2)</m> (Quadratic time)</response>
+          </match>
+        </cardsort>
+      </exercise>
+    </reading-questions>
   </subsection>
 </section>

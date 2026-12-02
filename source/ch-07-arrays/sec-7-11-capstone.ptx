@@ -36,7 +36,7 @@
 470 690]]></program>
 
     <p>
-      This site is a landmark and is therefore represented by only one coordinate. The output HTML is boilerplate, except for three insertions that your program will make from the chosen site. The name as the title and heading of the page:
+      This site is a landmark and is therefore represented by only one coordinate. The output HTML that your program will produce is boilerplate, except for three insertions that your program will make from the chosen site. The name as the title and heading of the page:
     </p>
 
     <program language="html"><![CDATA[<title>African Meeting House</title>
@@ -67,7 +67,7 @@
     </figure>
 
     <p>
-      A trail record consists of a name and the number of points, followed by that number of lines of point data:
+      A trail record consists of a name and the number of points, followed by that number of lines of point data (e.g. 17 lines of point data for the Black Heritage Trail):
     </p>
 
     <program><![CDATA[Black Heritage Trail
@@ -177,7 +177,7 @@
     </p>
 
     <p>
-      A <c>Site</c> class allows us to encapsulate together a name and any non-zero number of <c>Point</c> objects (one to many) into a single object that we can store in a collection of <c>Site</c> objects. Here is a class diagram for <c>Site</c>:
+      A <c>Site</c> class allows us to encapsulate a name and any non-zero number of <c>Point</c> objects (one to many) into a single object that we can store in a collection of <c>Site</c> objects. Here is a class diagram for <c>Site</c>:
     </p>
 
     <table xml:id="table-site-uml">
@@ -426,9 +426,7 @@ public class TourMapGenerator {
  * each record of location data and stores in the returned ArrayList.
  *
  * Preconditions:  fileName != null and fileName is a text file of records formatted as
- *                 location name 
- number of points 
- number of points lines of x y
+ *                 location name \n number of points \n number of points lines of x y
  * Postconditions: If the file exists, returns an ArrayList of Site objects -- one
  *                 for each record in the file. If it doesn't, returns an empty ArrayList.
  *
@@ -791,5 +789,156 @@ writer.println("    <h1>" + site.getName() + "</h1>");]]></program>
     <p>
       To smooth the development process, we broke the problem into manageable methods with a well-structured class design for the data and programmed stubs, initially, so we could develop incrementally. We precisely specified the contract for each method, ensuring that the methods, once developed and tested, would work together without throwing run-time exceptions or producing garbage output.
     </p>
+
+    <reading-questions xml:id="checkpoint-7-11">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-7-11-deep-copy-site" label="checkpoint-7-11-deep-copy-site">
+        <title>Protecting <c>Site</c> Invariants</title>
+        <statement>
+          <p>
+            Why do both the <c>Site</c> constructor and <c>getPoints()</c> create a deep copy of the <c>Point[]</c> array instead of returning or storing <c>this.points</c> directly?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>Deep copying prevents external code from mutating <c>Point</c> objects or setting slots to <c>null</c> and breaking <c>Site</c>'s invariants.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Encapsulating both the array and its <c>Point</c> elements ensures outside code cannot alter a <c>Site</c>'s coordinates.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Deep copying converts each <c>Point</c> object into a primitive <c>double</c> so the <c>Site</c> occupies less memory on the stack.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. The deep copy still allocates <c>Point</c> objects on the heap; its purpose is encapsulation and invariant protection.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Deep copying is required because Java forbids a <c>public</c> method from returning an array reference from the heap.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Java allows returning <c>this.points</c> directly, but doing so exposes the internal array to outside modification.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Deep copying sorts the <c>Point</c> coordinates alphabetically so that <c>compareTo</c> can compare two <c>Site</c> objects faster.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>Site.compareTo</c> compares only the <c>name</c> strings, and deep copying preserves the original order of points.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-11-binary-search-site" label="checkpoint-7-11-binary-search-site">
+        <title>Searching Sorted <c>Site</c> Objects</title>
+        <statement>
+          <p>
+            In <c>getUserChoice</c>, why must <c>sortList(sites)</c> run before <c>getUserChoice(sites)</c> executes?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p><c>getUserChoice</c> uses binary search, which requires <c>sites</c> to be sorted in ascending order by name to locate the user's choice.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Binary search eliminates half the list based on <c>compareTo</c>, which only works when <c>sites</c> is already sorted.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>getUserChoice</c> uses <c>Arrays.copyOf</c>, which throws an exception if the <c>Site</c> names are not in alphabetical order.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>getUserChoice</c> uses binary search rather than <c>Arrays.copyOf</c>, and unsorted input causes wrong search results.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>sortList</c> removes any <c>null</c> <c>Point</c> objects from each <c>Site</c> so <c>writeHTMLFile</c> will not crash later.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>Site</c>'s constructor already forbids <c>null</c> points; <c>sortList</c> only orders the <c>Site</c> list by name.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>sortList</c> closes the <c>Scanner</c> opened in <c>readSites</c> so <c>getUserChoice</c> can read from <c>System.in</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>readSites</c> closes its own file <c>Scanner</c>; <c>sortList</c> performs selection sort on <c>sites</c>.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-11-methods-match" label="checkpoint-7-11-methods-match">
+        <title>Capstone Method Responsibilities</title>
+        <statement>
+          <p>
+            Match each method in <c>TourMapGenerator</c> to its role in the program.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise><c>readSites</c></premise>
+            <response>Parses site records from a text file into an <c>ArrayList&lt;Site&gt;</c></response>
+          </match>
+          <match>
+            <premise><c>sortList</c></premise>
+            <response>Orders <c>sites</c> alphabetically using selection sort and <c>compareTo</c></response>
+          </match>
+          <match>
+            <premise><c>getUserChoice</c></premise>
+            <response>Displays names and locates the chosen site via binary search</response>
+          </match>
+          <match>
+            <premise><c>writeHTMLFile</c></premise>
+            <response>Writes the HTML and JavaScript overlay for the selected <c>Site</c></response>
+          </match>
+        </cardsort>
+      </exercise>
+
+      <exercise xml:id="checkpoint-7-11-parsons-deep-copy" label="checkpoint-7-11-parsons-deep-copy" language="java">
+        <title>Deep-Copying Points in the <c>Site</c> Constructor</title>
+        <statement>
+          <p>
+            Arrange the lines below to complete the <c>Site</c> constructor so that <c>this.points</c> stores a deep copy of the non-null <c>points</c> array. You won't need all of the blocks.
+          </p>
+        </statement>
+        <blocks>
+          <block order="1">
+            <cline>public Site(String name, Point[] points) {</cline>
+          </block>
+          <block order="2">
+            <cline>    this.name = name;</cline>
+            <cline>    this.points = new Point[points.length];</cline>
+          </block>
+          <block correct="no">
+            <cline>    this.points = points;</cline>
+          </block>
+          <block order="3">
+            <cline>    for (int i = 0; i &lt; points.length; i++) {</cline>
+          </block>
+          <block order="4">
+            <cline>        this.points[i] = new Point(points[i]);</cline>
+          </block>
+          <block correct="no">
+            <cline>        this.points[i] = points[i];</cline>
+          </block>
+          <block order="5">
+            <cline>    }</cline>
+            <cline>}</cline>
+          </block>
+        </blocks>
+      </exercise>
+    </reading-questions>
   </subsection>
 </section>
