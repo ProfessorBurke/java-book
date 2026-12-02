@@ -1136,7 +1136,10 @@ eBookConfig.enable_chatcodes =  false;
 </li>
 </ul>
 </li>
-<li class="toc-item toc-section active"><div class="toc-title-box"><a href="sec-8-3-use-cases.html" class="internal"><span class="codenumber">8.3</span> <span class="title">Use Cases</span></a></div></li>
+<li class="toc-item toc-section contains-active">
+<div class="toc-title-box"><a href="sec-8-3-use-cases.html" class="internal"><span class="codenumber">8.3</span> <span class="title">Use Cases</span></a></div>
+<ul class="structural toc-item-list active" id="ptx-toc-group-sec-8-3-use-cases"><li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="sec-8-3-use-cases.html#checkpoint-8-3" class="internal"><span class="codenumber">8.3</span> <span class="title">Checkpoint</span></a></div></li></ul>
+</li>
 <li class="toc-item toc-section">
 <div class="toc-title-box"><a href="sec-8-4-collaborations.html" class="internal"><span class="codenumber">8.4</span> <span class="title">Collaborations and Responsibilities</span></a></div>
 <ul id="ptx-toc-group-sec-8-4-collaborations" class="structural toc-item-list">
@@ -1185,7 +1188,7 @@ eBookConfig.enable_chatcodes =  false;
 <h1 class="heading hide-type">
 <span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Use Cases</span>
 </h1>
-<div class="para" id="sec-8-3-use-cases-2">In Chapter 6, we looked at the Class-Responsibility-Collaborator (CRC) card method of finding classes and defining their data and behavior, given software requirements. In this section, we’ll look at one way of finding and specifying software requirements: use cases.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-8-3-use-cases-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-8-3-use-cases-2">In Chapter 6, we looked at the Class-Responsibility-Collaborator (CRC) card method of finding classes and defining their data and behavior, given software requirements. In this section, we’ll take a step back and look at one way of finding and specifying software requirements: use cases.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-8-3-use-cases-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="sec-8-3-use-cases-3">Use cases are the UML method for specifying software requirements. Use cases capture the functional requirements of a system by describing sequences of actions, with variations, between an actor outside of the system and the system itself. One use case describes one sequence of actions. The complete functionality of a system will usually be described by a set of use cases.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-8-3-use-cases-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1269,7 +1272,7 @@ eBookConfig.enable_chatcodes =  false;
 </div>
 <div class="para" id="sec-8-3-use-cases-17">An important function of the complete set of use cases is to confirm the requirements with the client. We can show the use cases to our client, to learn if we have accurately specified the behavior of the system (and to discuss the changes we must make if we have not).<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-8-3-use-cases-17" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="sec-8-3-use-cases-18">A use case diagram shows the actors and use cases that specify the behavior of a system or subsystem. <a href="sec-8-3-use-cases.html#fig-8-6-use-case-stamp-requests" class="xref" data-knowl="./knowl/xref/fig-8-6-use-case-stamp-requests.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 8.11">Figure 8.11</a> is a use case diagram of only the library reading program software requirements that relate to stamp requests.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-8-3-use-cases-18" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-8-3-use-cases-18">A use case diagram shows the actors and use cases that specify the behavior of a system or subsystem. <a href="sec-8-3-use-cases.html#fig-8-6-use-case-stamp-requests" class="xref" data-knowl="./knowl/xref/fig-8-6-use-case-stamp-requests.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 8.11">Figure 8.11</a> is a use case diagram of only the software requirements that relate to stamp requests in the library reading program software.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-8-3-use-cases-18" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <figure class="figure figure-like" id="fig-8-6-use-case-stamp-requests"><div class="image-box" style="width: 85%; margin-left: 7.5%; margin-right: 7.5%;">
 <img src="external/figures/figure_8_6.png" class="contained" alt="UML use case diagram with Librarian and Reader actors connected to stamp request use cases."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-8-6-use-case-stamp-requests-2-description" style="width: 94.12%; margin-left: 2.94%;">
@@ -1281,7 +1284,104 @@ eBookConfig.enable_chatcodes =  false;
 </figure>
 <div class="para" id="sec-8-3-use-cases-20">In a use case diagram, we depict the system as a box. Actors are depicted as labeled stick figures outside of the system. (Despite that they are depicted as stick figures, it is important to remember that actors are roles that are not necessarily enacted by people; for example, an actor could be an external payment service, a sensor, or a scheduled timer.) Use cases are labeled ovals within the system, and actors are connected to use cases by lines.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-8-3-use-cases-20" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Section 8.3: Use Cases"><a tabindex="-1" href="#sec-8-3-use-cases" title="Copy heading and permalink for Section 8.3: Use Cases" aria-label="Copy heading and permalink for Section 8.3: Use Cases">🔗</a></div>
+<div class="para" id="sec-8-3-use-cases-21">In this diagram, we see two use cases associated with the Reader actor: <em class="emphasis">Request stamp</em> and <em class="emphasis">Choose stamp</em>. We see one use case associated with the Librarian actor: <em class="emphasis">Set stamp minutes cost</em>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-8-3-use-cases-21" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<section class="reading-questions" id="checkpoint-8-3">
+<h2 class="heading hide-type">
+<span class="type">Reading Questions</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Checkpoint</span>
+</h2>
+<article class="exercise exercise-like" id="checkpoint-8-3-actors-roles"><h3 class="heading">
+<span class="codenumber">1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Actors as Roles.</span>
+</h3>
+<div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
+<div class="exercise-statement">
+<div class="para" id="checkpoint-8-3-actors-roles-2-1">In a UML use case model, what does an actor represent?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-8-3-actors-roles-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<ul data-component="multiplechoice" class="exercise-interactives" id="rs-checkpoint-8-3-actors-roles" data-multipleanswers="false" data-random="">
+<li data-component="answer" id="rs-checkpoint-8-3-actors-roles_opt_a" data-correct="">
+<div class="para" id="checkpoint-8-3-actors-roles-3-1-1-1">A role outside the system boundary that a person or external system takes when interacting with the software.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-8-3-actors-roles_opt_a">
+<div class="para" id="checkpoint-8-3-actors-roles-3-1-2-1">Correct! An actor represents a role (such as Reader, Librarian, or an external timer) rather than one specific individual.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-8-3-actors-roles_opt_b">
+<div class="para" id="checkpoint-8-3-actors-roles-3-2-1-1">A single named human user whose personal account is stored inside the software’s main class.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-8-3-actors-roles_opt_b">
+<div class="para" id="checkpoint-8-3-actors-roles-3-2-2-1">Incorrect. Multiple people can share the same role, and one person can act in multiple roles at different times.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-8-3-actors-roles_opt_c">
+<div class="para" id="checkpoint-8-3-actors-roles-3-3-1-1">An internal Java class or helper method that performs calculations inside the system boundary.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-8-3-actors-roles_opt_c">
+<div class="para" id="checkpoint-8-3-actors-roles-3-3-2-1">Incorrect. Actors sit outside the system boundary and interact with it from the outside.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-8-3-actors-roles_opt_d">
+<div class="para" id="checkpoint-8-3-actors-roles-3-4-1-1">A database table that stores the fields and methods needed by every user interface screen.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-8-3-actors-roles_opt_d">
+<div class="para" id="checkpoint-8-3-actors-roles-3-4-2-1">Incorrect. Use cases specify functional requirements and boundaries before implementation details such as tables are chosen.</div>
+</li>
+</ul>
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 8.3.1: Actors as Roles"><a tabindex="-1" href="#checkpoint-8-3-actors-roles" title="Copy heading and permalink for Reading Question 8.3.1: Actors as Roles" aria-label="Copy heading and permalink for Reading Question 8.3.1: Actors as Roles">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="checkpoint-8-3-exceptional-flow"><h3 class="heading">
+<span class="codenumber">2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Main vs. Exceptional Flows.</span>
+</h3>
+<div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
+<div class="exercise-statement">
+<div class="para" id="checkpoint-8-3-exceptional-flow-2-1">In the <em class="emphasis">Request stamp</em> use case, why do we document an exceptional flow of events in addition to the main flow?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-8-3-exceptional-flow-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<ul data-component="multiplechoice" class="exercise-interactives" id="rs-checkpoint-8-3-exceptional-flow" data-multipleanswers="false" data-random="">
+<li data-component="answer" id="rs-checkpoint-8-3-exceptional-flow_opt_a" data-correct="">
+<div class="para" id="checkpoint-8-3-exceptional-flow-3-1-1-1">To specify how the system should behave when a condition is not met, such as when the Reader lacks enough minutes.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-8-3-exceptional-flow_opt_a">
+<div class="para" id="checkpoint-8-3-exceptional-flow-3-1-2-1">Correct! Documenting exceptional flows makes sure edge cases and error responses are agreed upon with the client.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-8-3-exceptional-flow_opt_b">
+<div class="para" id="checkpoint-8-3-exceptional-flow-3-2-1-1">To list the Java <code class="code-inline tex2jax_ignore">assert</code> statements and <code class="code-inline tex2jax_ignore">try/catch</code> blocks that will be written inside the constructor.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-8-3-exceptional-flow_opt_b">
+<div class="para" id="checkpoint-8-3-exceptional-flow-3-2-2-1">Incorrect. Use cases describe system behavior for clients in plain language, independent of Java syntax.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-8-3-exceptional-flow_opt_c">
+<div class="para" id="checkpoint-8-3-exceptional-flow-3-3-1-1">To combine unrelated Librarian and Reader tasks into a single oval inside the use case diagram.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-8-3-exceptional-flow_opt_c">
+<div class="para" id="checkpoint-8-3-exceptional-flow-3-3-2-1">Incorrect. Each use case describes one sequence of actions and its variations rather than combining unrelated tasks.</div>
+</li>
+<li data-component="answer" id="rs-checkpoint-8-3-exceptional-flow_opt_d">
+<div class="para" id="checkpoint-8-3-exceptional-flow-3-4-1-1">To replace the need for confirming requirements with the client before beginning class design.</div>
+</li>
+<li data-component="feedback" id="rs-checkpoint-8-3-exceptional-flow_opt_d">
+<div class="para" id="checkpoint-8-3-exceptional-flow-3-4-2-1">Incorrect. A major goal of writing complete use cases—including exceptional flows—is to confirm requirements with the client.</div>
+</li>
+</ul>
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 8.3.2: Main vs. Exceptional Flows"><a tabindex="-1" href="#checkpoint-8-3-exceptional-flow" title="Copy heading and permalink for Reading Question 8.3.2: Main vs. Exceptional Flows" aria-label="Copy heading and permalink for Reading Question 8.3.2: Main vs. Exceptional Flows">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="checkpoint-8-3-diagram-match"><h3 class="heading">
+<span class="codenumber">3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Use Case Diagram Elements.</span>
+</h3>
+<div class="ptx-runestone-container"><div class="runestone cardsort_section"><ul data-component="dragndrop" data-question_label="" style="visibility: hidden;" id="rs-checkpoint-8-3-diagram-match">
+<span data-subcomponent="question">
+<div class="para" id="checkpoint-8-3-diagram-match-2-1">Match each element in a UML use case diagram to what it represents.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#checkpoint-8-3-diagram-match-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></span><li data-subcomponent="draggable" id="rs-checkpoint-8-3-diagram-match_drag1" data-category="1">Rectangular boundary box</li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-8-3-diagram-match_drag1" data-category="1">The software system or subsystem being specified</li>
+<li data-subcomponent="draggable" id="rs-checkpoint-8-3-diagram-match_drag2" data-category="2">Stick figure outside the box</li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-8-3-diagram-match_drag2" data-category="2">An actor role (person or external system) interacting with the software</li>
+<li data-subcomponent="draggable" id="rs-checkpoint-8-3-diagram-match_drag3" data-category="3">Labeled oval inside the box</li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-8-3-diagram-match_drag3" data-category="3">A single use case representing a system behavior</li>
+<li data-subcomponent="draggable" id="rs-checkpoint-8-3-diagram-match_drag4" data-category="4">Line between stick figure and oval</li>
+<li data-subcomponent="dropzone" for="rs-checkpoint-8-3-diagram-match_drag4" data-category="4">An association showing which actor initiates or participates in that use case</li>
+</ul></div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Reading Question 8.3.3: Use Case Diagram Elements"><a tabindex="-1" href="#checkpoint-8-3-diagram-match" title="Copy heading and permalink for Reading Question 8.3.3: Use Case Diagram Elements" aria-label="Copy heading and permalink for Reading Question 8.3.3: Use Case Diagram Elements">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Reading Questions 8.3: Checkpoint"><a tabindex="-1" href="#checkpoint-8-3" title="Copy heading and permalink for Reading Questions 8.3: Checkpoint" aria-label="Copy heading and permalink for Reading Questions 8.3: Checkpoint">🔗</a></div>
+</section><div class="autopermalink" aria-hidden="true" data-description="Section 8.3: Use Cases"><a tabindex="-1" href="#sec-8-3-use-cases" title="Copy heading and permalink for Section 8.3: Use Cases" aria-label="Copy heading and permalink for Section 8.3: Use Cases">🔗</a></div>
 </section>
 </div>
 <div id="ptx-content-footer" class="ptx-content-footer">

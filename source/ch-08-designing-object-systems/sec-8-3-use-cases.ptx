@@ -3,7 +3,7 @@
   <title>Use Cases</title>
 
   <p>
-    In Chapter 6, we looked at the Class-Responsibility-Collaborator (CRC) card method of finding classes and defining their data and behavior, given software requirements. In this section, we’ll look at one way of finding and specifying software requirements: use cases.
+    In Chapter 6, we looked at the Class-Responsibility-Collaborator (CRC) card method of finding classes and defining their data and behavior, given software requirements. In this section, we’ll take a step back and look at one way of finding and specifying software requirements: use cases.
   </p>
 
   <p>
@@ -99,7 +99,7 @@
   </p>
 
   <p>
-    A use case diagram shows the actors and use cases that specify the behavior of a system or subsystem. <xref ref="fig-8-6-use-case-stamp-requests" /> is a use case diagram of only the library reading program software requirements that relate to stamp requests.
+    A use case diagram shows the actors and use cases that specify the behavior of a system or subsystem. <xref ref="fig-8-6-use-case-stamp-requests" /> is a use case diagram of only the software requirements that relate to stamp requests in the library reading program software.
   </p>
 
   <figure xml:id="fig-8-6-use-case-stamp-requests">
@@ -117,4 +117,125 @@
   <p>
     In a use case diagram, we depict the system as a box. Actors are depicted as labeled stick figures outside of the system. (Despite that they are depicted as stick figures, it is important to remember that actors are roles that are not necessarily enacted by people; for example, an actor could be an external payment service, a sensor, or a scheduled timer.) Use cases are labeled ovals within the system, and actors are connected to use cases by lines.
   </p>
+  
+  <p>
+  In this diagram, we see two use cases associated with the Reader actor: <em>Request stamp</em> and <em>Choose stamp</em>. We see one use case associated with the Librarian actor: <em>Set stamp minutes cost</em>.
+  </p>
+
+  <reading-questions xml:id="checkpoint-8-3">
+    <title>Checkpoint</title>
+
+    <exercise xml:id="checkpoint-8-3-actors-roles" label="checkpoint-8-3-actors-roles">
+      <title>Actors as Roles</title>
+      <statement>
+        <p>
+          In a UML use case model, what does an actor represent?
+        </p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement>
+            <p>A role outside the system boundary that a person or external system takes when interacting with the software.</p>
+          </statement>
+          <feedback>
+            <p>Correct! An actor represents a role (such as Reader, Librarian, or an external timer) rather than one specific individual.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>A single named human user whose personal account is stored inside the software's main class.</p>
+          </statement>
+          <feedback>
+            <p>Incorrect. Multiple people can share the same role, and one person can act in multiple roles at different times.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>An internal Java class or helper method that performs calculations inside the system boundary.</p>
+          </statement>
+          <feedback>
+            <p>Incorrect. Actors sit outside the system boundary and interact with it from the outside.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>A database table that stores the fields and methods needed by every user interface screen.</p>
+          </statement>
+          <feedback>
+            <p>Incorrect. Use cases specify functional requirements and boundaries before implementation details such as tables are chosen.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="checkpoint-8-3-exceptional-flow" label="checkpoint-8-3-exceptional-flow">
+      <title>Main vs. Exceptional Flows</title>
+      <statement>
+        <p>
+          In the <em>Request stamp</em> use case, why do we document an exceptional flow of events in addition to the main flow?
+        </p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement>
+            <p>To specify how the system should behave when a condition is not met, such as when the Reader lacks enough minutes.</p>
+          </statement>
+          <feedback>
+            <p>Correct! Documenting exceptional flows makes sure edge cases and error responses are agreed upon with the client.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>To list the Java <c>assert</c> statements and <c>try/catch</c> blocks that will be written inside the constructor.</p>
+          </statement>
+          <feedback>
+            <p>Incorrect. Use cases describe system behavior for clients in plain language, independent of Java syntax.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>To combine unrelated Librarian and Reader tasks into a single oval inside the use case diagram.</p>
+          </statement>
+          <feedback>
+            <p>Incorrect. Each use case describes one sequence of actions and its variations rather than combining unrelated tasks.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>To replace the need for confirming requirements with the client before beginning class design.</p>
+          </statement>
+          <feedback>
+            <p>Incorrect. A major goal of writing complete use cases—including exceptional flows—is to confirm requirements with the client.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="checkpoint-8-3-diagram-match" label="checkpoint-8-3-diagram-match">
+      <title>Use Case Diagram Elements</title>
+      <statement>
+        <p>
+          Match each element in a UML use case diagram to what it represents.
+        </p>
+      </statement>
+      <cardsort>
+        <match>
+          <premise>Rectangular boundary box</premise>
+          <response>The software system or subsystem being specified</response>
+        </match>
+        <match>
+          <premise>Stick figure outside the box</premise>
+          <response>An actor role (person or external system) interacting with the software</response>
+        </match>
+        <match>
+          <premise>Labeled oval inside the box</premise>
+          <response>A single use case representing a system behavior</response>
+        </match>
+        <match>
+          <premise>Line between stick figure and oval</premise>
+          <response>An association showing which actor initiates or participates in that use case</response>
+        </match>
+      </cardsort>
+    </exercise>
+  </reading-questions>
 </section>
