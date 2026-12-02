@@ -26,7 +26,7 @@
     <title>Unidirectional Navigation Association</title>
 
     <p>
-      In a unidirectional navigation association, an object of one class will have a reference to an object of another class, but there is no reciprocal reference. It is therefore unidirectional<mdash />one-way. You’ve seen an example of a unidirectional navigation association in the capstone project in Chapter 6: the <c>RecipeBatch</c> class has an <c>oven</c> field that references an object of the <c>Oven</c> class, but an <c>Oven</c> class has no equivalent field referencing <c>RecipeBatch</c> objects.
+      In a unidirectional navigation association, an object of one class will have a reference to an object of another class, but there is no reciprocal reference. It is therefore unidirectional<mdash />one-way. You’ve seen an example of a unidirectional navigation association in the capstone project in Chapter 6: the <c>RecipeBatch</c> class has an <c>oven</c> field that references an object of the <c>Oven</c> class, but an <c>Oven</c> class has no equivalent field referencing a <c>RecipeBatch</c> object.
     </p>
 
     <p>
@@ -182,7 +182,7 @@
     </figure>
 
     <p>
-      We can design a very simple version of the <c>Book</c>, <c>Reader</c>, <c>Review</c> classes to illustrate how a structural association is implemented. Here are detailed class diagrams of the three classes in the design:
+      We can design a very simple version of the <c>Book</c>, <c>Reader</c>, and <c>Review</c> classes to illustrate how a structural association is implemented. Here are detailed class diagrams of the three classes in the design:
     </p>
 
     <table xml:id="table-8-1-book-uml">
@@ -254,7 +254,7 @@
     </table>
 
     <p>
-      The <c>Book</c> and <c>Reader</c> classes are extremely bare bones for the sake of our example<mdash />each consists of two fields, a constructor, and a <c>toString</c> method. Note that neither of these classes has a reference to the other. When a <c>Reader</c> reviews a <c>Book</c>, an instance of the <c>Review</c> association class is created. The <c>Review</c> class has private references to one <c>Reader</c> object (called <c>reviewer</c>) and one <c>Book</c> object (called <c>book</c>), as well as the data that’s specific to the association: a rating and the review text. Like the other classes, it has constructor and <c>toString</c> methods.
+      The <c>Book</c> and <c>Reader</c> classes are extremely bare bones for the sake of our example<mdash />each consists of two fields, a constructor, and a <c>toString</c> method. Note that neither of these classes has a reference to the other. When a <c>Reader</c> reviews a <c>Book</c>, an instance of the <c>Review</c> association class is created. The <c>Review</c> class has private references to one <c>Reader</c> object (called <c>reviewer</c>) and one <c>Book</c> object (called <c>book</c>), as well as the data that’s specific to the association: a rating and the review text. Like the other classes, it has a constructor and a <c>toString</c> method.
     </p>
 
     <p>
@@ -386,5 +386,165 @@ Review:        Book was twice as long as I expected.]]></output>
         </description>
       </image>
     </figure>
+
+    <reading-questions xml:id="checkpoint-8-2">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-8-2-bidirectional-sync" label="checkpoint-8-2-bidirectional-sync">
+        <title>Synchronizing Bidirectional Associations</title>
+        <statement>
+          <p>
+            In a bidirectional association between <c>Student</c> and <c>Advisor</c>, why does <c>setAdvisor(Advisor newAdvisor)</c> check <c>if (this.advisor != newAdvisor)</c> before calling <c>newAdvisor.addAdvisee(this);</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>To prevent an infinite loop of reciprocal method calls between <c>setAdvisor</c> and <c>addAdvisee</c> while keeping both sides synchronized.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Checking whether the link is already set stops <c>setAdvisor</c> and <c>addAdvisee</c> from calling each other endlessly.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>To delete the <c>Student</c> object from the heap automatically whenever the <c>Advisor</c> object is replaced or updated.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. In a bidirectional association, <c>Student</c> and <c>Advisor</c> are independent objects rather than a composition.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>To ensure the <c>Advisor</c> class holds a deep copy of every <c>Student</c> object instead of a reference to the original <c>Student</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Both sides hold references to the same objects so they can collaborate and invoke methods on each other.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>To convert a bidirectional association into a unidirectional association that removes the <c>advisees</c> list from <c>Advisor</c>.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. The guard maintains both directions of the bidirectional relationship rather than removing one side.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-8-2-composition-vs-aggregation" label="checkpoint-8-2-composition-vs-aggregation">
+        <title>Composition vs. Aggregation</title>
+        <statement>
+          <p>
+            What makes the relationship between <c>Site</c> and <c>Point</c> a composition association rather than an aggregation?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p><c>Site</c> creates its own deep-copied <c>Point</c> objects and keeps sole ownership, so no external object holds a reference to them.</p>
+            </statement>
+            <feedback>
+              <p>Correct! Composition requires the container to create its parts and hold the exclusive references so their lifetimes are tied together.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>Site</c> shares its <c>Point</c> objects with multiple other <c>Site</c> objects so that moving one point updates every site.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Sharing parts across multiple containers violates composition; that would be an aggregation or general association.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>Point</c> holds a private reciprocal reference back to its owning <c>Site</c> object so either class can delete the other.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>Point</c> has no reference to <c>Site</c>; ownership in <c>Site</c> is enforced via deep copying in the constructor and <c>getPoints</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p><c>Site</c> stores only primitive <c>int</c> coordinates directly on the stack instead of allocating <c>Point</c> objects on the heap.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. <c>Site</c> stores a <c>Point[]</c> array of <c>Point</c> objects on the heap.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-8-2-association-class" label="checkpoint-8-2-association-class">
+        <title>Why Use an Association Class?</title>
+        <statement>
+          <p>
+            In the library example, why do we introduce <c>Review</c> as an association class instead of putting <c>rating</c> and <c>review</c> directly inside <c>Book</c> or <c>Reader</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>Because the rating and review text belong to the specific pairing of one <c>Reader</c> and one <c>Book</c>, not to either class alone.</p>
+            </statement>
+            <feedback>
+              <p>Correct! An association class captures data and behavior that belong to the relationship itself while keeping <c>Book</c> and <c>Reader</c> decoupled.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Because Java forbids <c>Book</c> and <c>Reader</c> from having <c>String</c> fields or a <c>toString</c> method of their own.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Both <c>Book</c> and <c>Reader</c> already have <c>String</c> fields and <c>toString</c> methods.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Because a <c>Book</c> can only ever receive a single <c>Review</c> across all library patrons during its lifetime.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Multiple <c>Review</c> objects (such as Priya's and Mateo's) can link different <c>Reader</c>s to the same <c>Book</c>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>Because an association class automatically copies all <c>Book</c> and <c>Reader</c> fields into static memory for faster access.</p>
+            </statement>
+            <feedback>
+              <p>Incorrect. Each <c>Review</c> object lives on the heap and holds references to a <c>Reader</c> and a <c>Book</c>.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-8-2-uml-match" label="checkpoint-8-2-uml-match">
+        <title>UML Association Notations</title>
+        <statement>
+          <p>
+            Match each UML notation to the relationship it represents.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise>Solid line with an open arrowhead</premise>
+            <response>Unidirectional navigation association</response>
+          </match>
+          <match>
+            <premise>Plain solid line with no arrowheads</premise>
+            <response>Bidirectional navigation association</response>
+          </match>
+          <match>
+            <premise>Solid line with a filled black diamond</premise>
+            <response>Composition association (exclusive ownership)</response>
+          </match>
+          <match>
+            <premise>Box connected by a dashed line to an association</premise>
+            <response>Association class with its own properties</response>
+          </match>
+        </cardsort>
+      </exercise>
+    </reading-questions>
   </subsection>
 </section>
