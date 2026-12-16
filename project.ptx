@@ -34,9 +34,8 @@
 
 <project ptx-version="2" output-dir=".">
   <targets>
-    <!-- <target name="web" format="html" platform="runestone" /> -->
-    <target name="web" format="html" />
-    <target name="print" format="pdf" />
+    <target name="web" format="html" output-dir="output/web" />
+    <target name="print" format="pdf" output-dir="output/print" />
     <target name="runestone" format="html" publication="runestone.ptx" output-dir="published/msbjavacore" />
   </targets>
 </project>
