@@ -1,0 +1,1213 @@
+INFO    : Building target runestone
+INFO    : XSL conversion of D:\CCRI\__Java book rewrite\cs1-java-textbook\source\main.ptx by C:\Users\Maggie\.ptx\2.56.2\core\xsl\utilities\pretext-enhanced-source.xsl
+INFO    : successful application of C:\Users\Maggie\.ptx\2.56.2\core\xsl\utilities\pretext-enhanced-source.xsl
+INFO    : discovering source file's directory name: D:\CCRI\__Java book rewrite\cs1-java-textbook\source
+INFO    : verifying and expanding input directory: D:\CCRI\__Java book rewrite\cs1-java-textbook\source\../assets
+INFO    : input directory expanded to absolute path: D:\CCRI\__Java book rewrite\cs1-java-textbook\assets
+INFO    : Generating any needed assets.
+WARNING : Now generating QR codes
+WARNING : You are trying to generate qrcodes, but the publication file does not have a base URL. This will result in qrcodes that do not point to anything meaningful.
+INFO    : XSL conversion of D:\CCRI\__Java book rewrite\cs1-java-textbook\source\main.ptx by C:\Users\Maggie\.ptx\2.56.2\core\xsl\utilities\report-publisher-variables.xsl
+INFO    : successful application of C:\Users\Maggie\.ptx\2.56.2\core\xsl\utilities\report-publisher-variables.xsl
+INFO    : discovering source file's directory name: D:\CCRI\__Java book rewrite\cs1-java-textbook\source
+INFO    : verifying and expanding input directory: D:\CCRI\__Java book rewrite\cs1-java-textbook\source\../assets
+INFO    : input directory expanded to absolute path: D:\CCRI\__Java book rewrite\cs1-java-textbook\assets
+INFO    : manufacturing QR codes from D:\CCRI\__Java book rewrite\cs1-java-textbook\source\main.ptx for placement in D:\CCRI\__Java book rewrite\cs1-java-textbook\generated-assets\qrcode
+INFO    : XSL conversion of D:\CCRI\__Java book rewrite\cs1-java-textbook\source\main.ptx by C:\Users\Maggie\.ptx\2.56.2\core\xsl\extract-qrcode.xsl
+INFO    : successful application of C:\Users\Maggie\.ptx\2.56.2\core\xsl\extract-qrcode.xsl
+INFO    : QR code creation complete
+INFO    : Removing temporary directory C:\Users\Maggie\AppData\Local\Temp\ptx-rh28yhju
+INFO    : Finished generating assets.
+
+INFO    : Preparing to build into D:\CCRI\__Java book rewrite\cs1-java-textbook\output\published\msbjavacore.
+WARNING : Node.js must be installed to build CSS files.  Please install node.js and npm.
+ Will try to use prebuilt CSS files instead.
+WARNING : Cannot find npm.  Will try to use prebuilt CSS files instead.
+WARNING : Unable to install npm packages to build css files.  Non-default CSS themes require node.js and npm to be installed.  See https://pretextbook.org/doc/guide/html/node-and-npm.html
+WARNING : 
+INFO    : discovering source file's directory name: D:\CCRI\__Java book rewrite\cs1-java-textbook\source
+INFO    : verifying and expanding input directory: D:\CCRI\__Java book rewrite\cs1-java-textbook\source\../assets
+INFO    : input directory expanded to absolute path: D:\CCRI\__Java book rewrite\cs1-java-textbook\assets
+INFO    : discovering source file's directory name: D:\CCRI\__Java book rewrite\cs1-java-textbook\source
+INFO    : XSL conversion of D:\CCRI\__Java book rewrite\cs1-java-textbook\source\main.ptx by C:\Users\Maggie\.ptx\2.56.2\core\xsl\utilities\report-publisher-variables.xsl
+INFO    : successful application of C:\Users\Maggie\.ptx\2.56.2\core\xsl\utilities\report-publisher-variables.xsl
+INFO    : Downloading rs services file from https://runestone.academy/cdn/runestone/latest/webpack_static_imports.xml.
+INFO    : Runestone Services via online CDN query: version 8.4.6
+INFO    : Downloading Runestone Services, version 8.4.6
+INFO    : Extracting Runestone Services from archive file
+INFO    : Node.js not available. Relying on prebuilt default-modern.
+INFO    : Using prebuilt CSS theme: default-modern with options: {'options': {'primary-color': '#195684', 'secondary-color': '#932c1c'}, 'contrast-checks': {'primary-color': '#fff', 'secondary-color': '#fff', 'primary-color-dark': '#23241f'}}
+INFO    : converting D:\CCRI\__Java book rewrite\cs1-java-textbook\source\main.ptx to HTML in C:\Users\Maggie\AppData\Local\Temp\ptx-gztiuy7y
+INFO    : XSL conversion of D:\CCRI\__Java book rewrite\cs1-java-textbook\source\main.ptx by C:\Users\Maggie\.ptx\2.56.2\core\xsl\pretext-html.xsl
+INFO    : messages from the log for XSL processing (prefaced with a *):
+INFO    : * PTX:INFO:   checking all deprecated elements.
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "chapter" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter
+INFO    : *              located within: "ch-01-computing-foundation" (xml:id), "Foundations" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-1-1-overview" (xml:id), "Chapter Overview" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-1-2-hardware-cycle" (xml:id), "Computer Organization and the Fetch and Execute Cycle" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-1-3-jvm" (xml:id), "The Java Virtual Machine" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-1-4-memory-management" (xml:id), "Memory Management" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-1-5-programming-environments" (xml:id), "Programming Environments" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "chapter" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter
+INFO    : *              located within: "ch-02-getting-started" (xml:id), "Getting Started with Java" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-2-1-overview" (xml:id), "Chapter Overview" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-2-2-app-overview" (xml:id), "Java Application Overview" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-2-3-class-structure" (xml:id), "Class Structure" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-2-4-variables-types" (xml:id), "Data: Variables, Literals, and Types" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-2-5-arithmetic" (xml:id), "Arithmetic" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-2-6-strings" (xml:id), "Manipulating Text: Working with Strings" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-2-7-output-system-out" (xml:id), "Output: Displaying Text with System.out" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-2-8-input-scanner" (xml:id), "Input: Reading from the Console" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-2-9-case-study-drone" (xml:id), "Putting It All Together: Writing an Input-Processing-Output Program" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-2-10-moving-on" (xml:id), "Moving On!" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercises" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/exercises
+INFO    : *              located within: "sec-2-11-exercises" (xml:id), "Programming Projects" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "chapter" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter
+INFO    : *              located within: "ch-03-selection" (xml:id), "Selection Statements" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-3-1-overview" (xml:id), "Chapter Overview" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-3-2-forming-conditions" (xml:id), "if Statements, Relational Operators, and Boolean Expressions" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-3-3-two-way-decisions" (xml:id), "Two-Way Decisions: if-else and Complements" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-3-4-multi-way-branching" (xml:id), "Multi-Way Branching (Series and Nested if Statements)" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-3-5-compound-conditions" (xml:id), "Compound Conditions: Logical Operators & De Morgan’s Laws" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-3-6-comparing-strings" (xml:id), "Comparing Strings and Other Objects" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-3-7-specialized-branching" (xml:id), "Specialized Branching: The switch Statement and Conditional Operator" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-3-8-assertions" (xml:id), "Writing Defensive Code with Assertions" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-3-9-design-verification" (xml:id), "Design and Verification: Choosing Constructs and Testing Branches" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-3-10-putting-it-together" (xml:id), "Putting It All Together" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-3-11-moving-on" (xml:id), "Moving On!" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercises" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/exercises
+INFO    : *              located within: "sec-3-12-exercises" (xml:id), "Programming Projects" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "chapter" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter
+INFO    : *              located within: "ch-04-loops" (xml:id), "Repetition Statements and File Processing" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-4-1-overview" (xml:id), "Chapter Overview" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-4-2-conditional-loops" (xml:id), "Conditional Loops: while and do-while" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-4-3-variable-roles" (xml:id), "Common Loop Variable Roles: Steppers, Gatherers, and Holders" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-4-4-counting-loops-for" (xml:id), "Counting Loops: for" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-4-5-sentinel-loops" (xml:id), "Sentinel-Controlled Loops" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-4-6-nested-loops" (xml:id), "Nested Loops" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-4-7-designing-loops" (xml:id), "Designing Loops: Finding the Patterns" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-4-8-loop-invariants" (xml:id), "Verifying Loop State: Invariants and Assertions" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-4-9-loop-errors-testing" (xml:id), "Common Loop Errors and Designing Test Cases" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-4-10-reading-files-scanner" (xml:id), "Reading Text Files with Scanner" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-4-11-writing-files-printwriter" (xml:id), "Writing Text Files with PrintWriter" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-4-12-moving-on" (xml:id), "Moving On!" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercises" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/exercises
+INFO    : *              located within: "sec-4-13-exercises" (xml:id), "Programming Projects" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "chapter" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter
+INFO    : *              located within: "ch-05-methods" (xml:id), "Methods and Functional Decomposition" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-5-1-overview" (xml:id), "Methods and Functional Decomposition" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-5-2-procedural-abstraction" (xml:id), "Procedural Abstraction and Functional Decomposition" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-5-3-anatomy-static-method" (xml:id), "Anatomy of a Static Method" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-5-4-parameters-arguments" (xml:id), "Passing Information: Parameters and Arguments" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-5-5-call-stack" (xml:id), "Memory in Action: The Call Stack" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-5-6-value-returning-methods" (xml:id), "Value-Returning Methods" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-5-7-boolean-methods" (xml:id), "Boolean (Predicate) Methods" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-5-8-scope-lifetime" (xml:id), "Variable Scope and Lifetime" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-5-9-method-overloading" (xml:id), "Method Overloading" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-5-10-javadoc" (xml:id), "Documenting Methods with Javadoc Comments" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-5-11-testing-methods" (xml:id), "Testing Methods" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-5-12-debugging-methods" (xml:id), "Debugging Methods" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-5-13-putting-it-together" (xml:id), "Putting It All Together: A Complete Case Study" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-5-14-moving-on" (xml:id), "Moving On!" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercises" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/exercises
+INFO    : *              located within: "sec-5-15-exercises" (xml:id), "Programming Projects" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "chapter" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter
+INFO    : *              located within: "ch-objects-classes" (xml:id), "Objects and Classes" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-6-1-overview" (xml:id), "Chapter Overview" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-6-2-oop-intro" (xml:id), "What is Object-Oriented Programming?" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-6-3-structure" (xml:id), "Structure of an Object-Oriented Solution" (title)
+ERROR   : * PTX:ERROR:  While building for a Runestone server, a PreTeXt "program" element
+has been encountered without a @label attribute and without a @xml:id attribute.
+This will cause this Runestone component to fail to perform and there will be no
+identification of this component in the Runestone database.  You must add a
+@label attribute with a unique value.  (It is not necessary to add a @xml:id, 
+it is consulted as part of a backward-compatibility arrangement you do not need).
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/listing/program
+INFO    : *              located within: "listing-point-demo" (xml:id), "Class with a main method that uses Point" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-6-4-defining-class" (xml:id), "Defining a Class: State and Behavior" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-6-5-static-instance" (xml:id), "Static vs. Instance Members" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-6-6-overloading" (xml:id), "Overloading Methods and Constructors" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-6-7-memory-model" (xml:id), "Objects in Memory: The Stack and the Heap" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-6-8-tostring-equals" (xml:id), "Printing and Comparing Objects: toString and equals" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-6-9-javadoc" (xml:id), "Documenting Classes with Javadoc" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-6-10-unit-testing" (xml:id), "Unit Testing Classes: The Arrange–Act–Assert Pattern" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-6-11-case-study" (xml:id), "Case Study: A Community Kitchen Bakery Tracker" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-6-12-moving-on" (xml:id), "Moving On!" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercises" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/exercises
+INFO    : *              located within: "sec-6-12-exercises" (xml:id), "Programming Projects" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "chapter" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter
+INFO    : *              located within: "ch-07-arrays" (xml:id), "Arrays and Algorithms" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-7-1-overview" (xml:id), "Overview: Managing Collections of Data" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-7-2-array-fundamentals" (xml:id), "Array Fundamentals & The Memory Model" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-7-3-array-algorithms" (xml:id), "Array Algorithms & Sajaniemi’s Variable Roles" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-7-4-arrays-and-methods" (xml:id), "Arrays and Methods" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-7-5-parallel-arrays" (xml:id), "Parallel Arrays" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-7-6-partially-filled-arrays" (xml:id), "Partially Filled Arrays & File Input" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-7-7-arraylist" (xml:id), "Dynamic Arrays: The ArrayList Class & Wrapper Types" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-7-8-arrays-of-objects" (xml:id), "Arrays of Objects" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-7-9-two-dimensional-arrays" (xml:id), "Two-Dimensional Arrays" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-7-10-searching-sorting" (xml:id), "Searching, Sorting, and Time Complexity" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-7-11-capstone" (xml:id), "Putting It Together: Capstone Case Study" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-7-12-moving-on" (xml:id), "Moving On!" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercises" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/exercises
+INFO    : *              located within: "sec-7-13-exercises" (xml:id), "Programming Projects" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "chapter" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter
+INFO    : *              located within: "ch-08-designing-object-systems" (xml:id), "Designing Object Systems" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-8-1-overview" (xml:id), "Chapter Overview" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-8-2-associations" (xml:id), "Object Associations and Ownership" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-8-3-use-cases" (xml:id), "Use Cases" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-8-4-collaborations" (xml:id), "Collaborations and Responsibilities" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-8-5-sequence-diagrams" (xml:id), "Sequence Diagrams" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-5-lifelines-and-roles" (xml:id), "Lifeline Labels" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-5-lifelines-and-roles" (xml:id), "Lifeline Labels" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-5-combined-fragments" (xml:id), "Combined Fragments and Self-Calls" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-5-combined-fragments" (xml:id), "Combined Fragments and Self-Calls" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-5-design-refinement" (xml:id), "Refining Class Design with Sequence Diagrams" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-5-design-refinement" (xml:id), "Refining Class Design with Sequence Diagrams" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-5-notation-match" (xml:id), "Sequence Diagram Notation" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-5-notation-match" (xml:id), "Sequence Diagram Notation" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-8-6-implementing" (xml:id), "Implementing the Library Reading Program Classes" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-6-class-invariants" (xml:id), "Enforcing Class Invariants" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-6-class-invariants" (xml:id), "Enforcing Class Invariants" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-6-passing-this" (xml:id), "Passing this to a Collaborator" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-6-passing-this" (xml:id), "Passing this to a Collaborator" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-6-associations-and-design" (xml:id), "Associations in the Updated Design" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-6-associations-and-design" (xml:id), "Associations in the Updated Design" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-6-code-to-uml" (xml:id), "Connecting UML and Code" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-6-code-to-uml" (xml:id), "Connecting UML and Code" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-8-7-integration-testing" (xml:id), "Integration Testing from Use Cases" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-7-unit-vs-integration" (xml:id), "Unit Testing vs. Integration Testing" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-7-unit-vs-integration" (xml:id), "Unit Testing vs. Integration Testing" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-7-boundary-and-exceptional" (xml:id), "Boundary Cases and Exceptional Flows" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-7-boundary-and-exceptional" (xml:id), "Boundary Cases and Exceptional Flows" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-7-encapsulation-coupling" (xml:id), "Information Hiding and Loose Coupling" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-7-encapsulation-coupling" (xml:id), "Information Hiding and Loose Coupling" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-7-test-categories" (xml:id), "Classifying Integration Test Cases and Design Principles" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-7-test-categories" (xml:id), "Classifying Integration Test Cases and Design Principles" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "section" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/section
+INFO    : *              located within: "sec-8-8-moving-on" (xml:id), "Moving On!" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercises" element
+has been encountered without a @label attribute.  Runestone records this division
+as a chapter or subchapter, and we have used the value of an @xml:id as its ID.
+You can copy the @xml:id value exactly into a new @label attribute and this message
+will stop, with the ID unchanged.
+INFO    : *              located at: pretext/book/chapter/exercises
+INFO    : *              located within: "sec-8-9-exercises" (xml:id), "Programming Projects" (title)
+ERROR   : * PTX:ERROR:  While building for a Runestone server, a PreTeXt "program" element
+has been encountered without a @label attribute and without a @xml:id attribute.
+This will cause this Runestone component to fail to perform and there will be no
+identification of this component in the Runestone database.  You must add a
+@label attribute with a unique value.  (It is not necessary to add a @xml:id, 
+it is consulted as part of a backward-compatibility arrangement you do not need).
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/listing/program
+INFO    : *              located within: "listing-point-demo" (xml:id), "Class with a main method that uses Point" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-5-lifelines-and-roles" (xml:id), "Lifeline Labels" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-5-lifelines-and-roles" (xml:id), "Lifeline Labels" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-5-combined-fragments" (xml:id), "Combined Fragments and Self-Calls" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-5-combined-fragments" (xml:id), "Combined Fragments and Self-Calls" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-5-design-refinement" (xml:id), "Refining Class Design with Sequence Diagrams" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-5-design-refinement" (xml:id), "Refining Class Design with Sequence Diagrams" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-5-notation-match" (xml:id), "Sequence Diagram Notation" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-5-notation-match" (xml:id), "Sequence Diagram Notation" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-6-class-invariants" (xml:id), "Enforcing Class Invariants" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-6-class-invariants" (xml:id), "Enforcing Class Invariants" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-6-passing-this" (xml:id), "Passing this to a Collaborator" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-6-passing-this" (xml:id), "Passing this to a Collaborator" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-6-associations-and-design" (xml:id), "Associations in the Updated Design" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-6-associations-and-design" (xml:id), "Associations in the Updated Design" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-6-code-to-uml" (xml:id), "Connecting UML and Code" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-6-code-to-uml" (xml:id), "Connecting UML and Code" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-7-unit-vs-integration" (xml:id), "Unit Testing vs. Integration Testing" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-7-unit-vs-integration" (xml:id), "Unit Testing vs. Integration Testing" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-7-boundary-and-exceptional" (xml:id), "Boundary Cases and Exceptional Flows" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-7-boundary-and-exceptional" (xml:id), "Boundary Cases and Exceptional Flows" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-7-encapsulation-coupling" (xml:id), "Information Hiding and Loose Coupling" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-7-encapsulation-coupling" (xml:id), "Information Hiding and Loose Coupling" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-7-test-categories" (xml:id), "Classifying Integration Test Cases and Design Principles" (title)
+FALLBACK: * PTX:FALLBACK:  While building for a Runestone server, a PreTeXt "exercise" element
+has been encountered without a @label attribute.  For reasons of backward-compatibility 
+we have used the value of an @xml:id.  This may not be what you want, and as of 2024-02-15 
+is no longer best practice.  You can copy the @xml:id value exactly into a new @label 
+attribute and this message will stop AND your project's entries in any Runestone database 
+will be preserved and function exactly as before.
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/reading-questions/exercise
+INFO    : *              located within: "checkpoint-8-7-test-categories" (xml:id), "Classifying Integration Test Cases and Design Principles" (title)
+ERROR   : * PTX:ERROR:  While building for a Runestone server, a PreTeXt "program" element
+has been encountered without a @label attribute and without a @xml:id attribute.
+This will cause this Runestone component to fail to perform and there will be no
+identification of this component in the Runestone database.  You must add a
+@label attribute with a unique value.  (It is not necessary to add a @xml:id, 
+it is consulted as part of a backward-compatibility arrangement you do not need).
+[You may get more than one message about this instance.]
+INFO    : *              located at: pretext/book/chapter/section/subsection/listing/program
+INFO    : *              located within: "listing-point-demo" (xml:id), "Class with a main method that uses Point" (title)
+INFO    : successful application of C:\Users\Maggie\.ptx\2.56.2\core\xsl\pretext-html.xsl
+INFO    : building Runestone page template for D:\CCRI\__Java book rewrite\cs1-java-textbook\source\main.ptx in C:\Users\Maggie\AppData\Local\Temp\ptx-gztiuy7y
+INFO    : XSL conversion of D:\CCRI\__Java book rewrite\cs1-java-textbook\source\main.ptx by C:\Users\Maggie\.ptx\2.56.2\core\xsl\extract-runestone-page-template.xsl
+INFO    : successful application of C:\Users\Maggie\.ptx\2.56.2\core\xsl\extract-runestone-page-template.xsl
+INFO    : Removing temporary directory C:\Users\Maggie\AppData\Local\Temp\ptx-gztiuy7y
+INFO    : Removing temporary directory C:\Users\Maggie\AppData\Local\Temp\ptx-qrz64ah6
+INFO    : 
+Finished build for target runestone. Run `pretext view runestone` to see the results.
+
+FATAL   : There were errors during the build.  See above.
+INFO    : ------------------------
+exit    : Failed to build without errors.  Exiting...
+INFO    : 
+----------------------------------------------------
+INFO    : While running pretext, the following errors occurred:
+
+INFO    : (see log messages above or in the 'logs' folder for more information)
+INFO    : ----------------------------------------------------

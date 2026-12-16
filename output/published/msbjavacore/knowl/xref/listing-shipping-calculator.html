@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: default-modern                 *-->
+<!--*  Palette:                              *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<figure class="listing figure-like"><figcaption><span class="type">Listing</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.14<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>ShippingCalculator.java<div class="autopermalink" aria-hidden="true" data-description="Listing 5.14: ShippingCalculator.java"><a tabindex="-1" href="#listing-shipping-calculator" title="Copy heading and permalink for Listing 5.14: ShippingCalculator.java" aria-label="Copy heading and permalink for Listing 5.14: ShippingCalculator.java">🔗</a></div></figcaption><div class="listing__contents"><div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-java">/**
+ * Demonstrates method invocation and debugger stepping controls.
+ */
+public class ShippingCalculator {
+
+    public static void main(String[] args) {
+        double weightLbs = 12.5;
+        int distanceMiles = 350;
+        boolean isExpedited = true;
+
+        System.out.println("Calculating shipping quote...");
+        double totalCost = calculateShipping(weightLbs, distanceMiles, isExpedited);
+        System.out.printf("Total Shipping Cost: $%.2f%n", totalCost);
+    }
+
+    public static double calculateShipping(double weight, int distance, boolean expedited) {
+        double baseFee = calculateBaseFee(weight);
+        double distanceFee = calculateDistanceSurcharge(distance);
+        double subtotal = baseFee + distanceFee;
+
+        if (expedited) {
+            subtotal = subtotal * 1.50; // 50% surcharge for expedited shipping
+        }
+        return subtotal;
+    }
+
+    public static double calculateBaseFee(double weight) {
+        double flatRate = 5.00;
+        double perPound = 1.25;
+        return flatRate + (weight * perPound);
+    }
+
+    public static double calculateDistanceSurcharge(int distance) {
+        if (distance &gt; 250) {
+            return (distance - 250) * 0.08;
+        }
+        return 0.0;
+    }
+}
+</code></pre></div></div>
+</figure><span class="incontext"><a class="internal" href="sec-5-12-debugging-methods.html#listing-shipping-calculator">In Context</a></span>
+</body>
+</html>
