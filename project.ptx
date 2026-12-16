@@ -17,9 +17,10 @@
 </project>
 -->
 
+<!--
 <project ptx-version="2">
   <targets>
-   <!--  <target name="web" format="html" platform="runestone" /> -->
+   
 	<target name="web" format="html" />
     <target name="print" format="pdf" />
 	<target name="runestone" format="html">
@@ -29,7 +30,16 @@
 	</target>
   </targets>
 </project>
+-->
 
+<project ptx-version="2">
+  <targets>
+    <!-- <target name="web" format="html" platform="runestone" /> -->
+    <target name="web" format="html" />
+    <target name="print" format="pdf" />
+    <target name="runestone" format="html" publication="runestone.ptx" output-dir="published/msbjavacore" />
+  </targets>
+</project>
 
 <!-- SAMPLE MANIFEST illustrating all options. Defaults are given (mostly).              -->
 
