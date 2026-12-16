@@ -22,6 +22,11 @@
    <!--  <target name="web" format="html" platform="runestone" /> -->
 	<target name="web" format="html" />
     <target name="print" format="pdf" />
+	<target name="runestone" format="html">
+		<source>source/main.ptx</source>
+		<publication>publication/runestone.ptx</publication>
+		<output-dir>published/msbjavacore</output-dir>
+	</target>
   </targets>
 </project>
 
