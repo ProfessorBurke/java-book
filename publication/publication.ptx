@@ -91,6 +91,8 @@
     <!-- Path to the folder holding generated assets, relative to -->
     <!-- your main source file.                                   -->
     <directories  generated="../generated-assets" />
+	
+    <version include="" />
 
     <!-- Set which marked elements are included in this version.  The value -->
     <!-- is a space-separated list of component names of your own choosing. -->
