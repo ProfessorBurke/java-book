@@ -381,7 +381,7 @@ public class MulchCalculator {
       <c>Scanner</c> and prints <c>Hello, [name]!</c> on a single line.
     </p>
   </statement>
-  <program interactive="activecode" language="java">
+  <program interactive="activecode" language="java" codelens="no">
     <code><![CDATA[
 import java.util.Scanner;
 
