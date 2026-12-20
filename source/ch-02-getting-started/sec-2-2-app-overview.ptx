@@ -372,5 +372,37 @@ public class MulchCalculator {
         </block>
       </blocks>
     </exercise>
+	
+	<exercise xml:id="ex-hello-greeting" label="ex-hello-greeting" component="runestone-only">
+  <title>Personalized Greeting</title>
+  <statement>
+    <p>
+      Write a Java program that reads a name from standard input using a
+      <c>Scanner</c> and prints <c>Hello, [name]!</c> on a single line.
+    </p>
+  </statement>
+  <program interactive="activecode" language="java">
+    <code><![CDATA[
+import java.util.Scanner;
+
+public class Greeting {
+    public static void main(String[] args) {
+        Scanner stdin = new Scanner(System.in);
+        // TODO: Read the name and print the greeting
+    }
+}
+    ]]></code>
+    <tests>
+      <iotest>
+        <input>Priya</input>
+        <output>Hello, Priya!</output>
+      </iotest>
+      <iotest>
+        <input>Mateo</input>
+        <output>Hello, Mateo!</output>
+      </iotest>
+    </tests>
+  </program>
+</exercise>
   </reading-questions>
 </section>
