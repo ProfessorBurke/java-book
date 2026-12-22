@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<section xml:id="sec-8-7-integration-testing" xmlns:xi="http://www.w3.org/2001/XInclude">
+<section xml:id="sec-8-7-integration-testing" label="sec-8-7-integration-testing" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>Integration Testing from Use Cases</title>
 
   <introduction>
@@ -188,7 +188,7 @@ public class ReaderClient {
     <reading-questions xml:id="checkpoint-8-7">
       <title>Checkpoint</title>
 
-      <exercise xml:id="checkpoint-8-7-unit-vs-integration">
+      <exercise xml:id="checkpoint-8-7-unit-vs-integration" label="checkpoint-8-7-unit-vs-integration">
         <title>Unit Testing vs. Integration Testing</title>
         <statement>
           <p>
@@ -247,7 +247,7 @@ public class ReaderClient {
         </choices>
       </exercise>
 
-      <exercise xml:id="checkpoint-8-7-boundary-and-exceptional">
+      <exercise xml:id="checkpoint-8-7-boundary-and-exceptional" label="checkpoint-8-7-boundary-and-exceptional">
         <title>Boundary Cases and Exceptional Flows</title>
         <statement>
           <p>
@@ -306,7 +306,7 @@ public class ReaderClient {
         </choices>
       </exercise>
 
-      <exercise xml:id="checkpoint-8-7-encapsulation-coupling">
+      <exercise xml:id="checkpoint-8-7-encapsulation-coupling" label="checkpoint-8-7-encapsulation-coupling">
         <title>Information Hiding and Loose Coupling</title>
         <statement>
           <p>
@@ -365,7 +365,7 @@ public class ReaderClient {
         </choices>
       </exercise>
 
-      <exercise xml:id="checkpoint-8-7-test-categories">
+      <exercise xml:id="checkpoint-8-7-test-categories" label="checkpoint-8-7-test-categories">
         <title>Classifying Integration Test Cases and Design Principles</title>
         <statement>
           <p>

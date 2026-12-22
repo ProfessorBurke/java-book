@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<section xml:id="sec-3-3-two-way-decisions" xmlns:xi="http://www.w3.org/2001/XInclude">
+<section xml:id="sec-3-3-two-way-decisions" label="sec-3-3-two-way-decisions" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>Two-Way Decisions: <c>if-else</c> and Complements</title>
 
   <!-- ============================================================ -->

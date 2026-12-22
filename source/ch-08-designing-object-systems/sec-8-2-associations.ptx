@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<section xml:id="sec-8-2-associations" xmlns:xi="http://www.w3.org/2001/XInclude">
+<section xml:id="sec-8-2-associations" label="sec-8-2-associations" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>Object Associations and Ownership</title>
 
   <introduction>

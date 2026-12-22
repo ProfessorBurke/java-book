@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<exercises xml:id="sec-7-13-exercises" xmlns:xi="http://www.w3.org/2001/XInclude">
+<exercises xml:id="sec-7-13-exercises" label="sec-7-13-exercises" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>Programming Projects</title>
 
   <introduction>
@@ -11,7 +11,7 @@
   <!-- ============================================================ -->
   <!-- Project 1: Bakery Batch Hydration Analyzer                   -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-hydration-analyzer-7">
+  <exercise xml:id="project-hydration-analyzer-7" label="project-hydration-analyzer-7">
     <title>Bakery Batch Hydration Analyzer</title>
     <statement>
       <p>
@@ -66,7 +66,7 @@
   <!-- ============================================================ -->
   <!-- Project 2: Daily Air Quality Log & Threshold Lookup          -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-air-quality-log-7">
+  <exercise xml:id="project-air-quality-log-7" label="project-air-quality-log-7">
     <title>Daily Air Quality Log &amp; Threshold Lookup</title>
     <statement>
       <p>
@@ -121,7 +121,7 @@
   <!-- ============================================================ -->
   <!-- Project 3: Hiking Pace & Elevation Logger                    -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-elevation-logger-7">
+  <exercise xml:id="project-elevation-logger-7" label="project-elevation-logger-7">
     <title>Hiking Pace &amp; Elevation Logger</title>
     <statement>
       <p>
@@ -176,7 +176,7 @@
   <!-- ============================================================ -->
   <!-- Project 4: Tabletop RPG Inventory Manager                    -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-rpg-inventory-7">
+  <exercise xml:id="project-rpg-inventory-7" label="project-rpg-inventory-7">
     <title>Tabletop RPG Inventory Manager</title>
     <statement>
       <p>
@@ -236,7 +236,7 @@
   <!-- ============================================================ -->
   <!-- Project 5: Multi-Room Renovation Estimator                   -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-floor-plan-estimator-7">
+  <exercise xml:id="project-floor-plan-estimator-7" label="project-floor-plan-estimator-7">
     <title>Multi-Room Renovation Estimator</title>
     <statement>
       <p>
@@ -290,7 +290,7 @@
   <!-- ============================================================ -->
   <!-- Project 6: Solar Panel Array Weekly Output Grid              -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-solar-grid-7">
+  <exercise xml:id="project-solar-grid-7" label="project-solar-grid-7">
     <title>Solar Panel Array Weekly Output Grid</title>
     <statement>
       <p>

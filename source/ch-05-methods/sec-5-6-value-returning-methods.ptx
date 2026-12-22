@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<section xml:id="sec-5-6-value-returning-methods" xmlns:xi="http://www.w3.org/2001/XInclude">
+<section xml:id="sec-5-6-value-returning-methods" label="sec-5-6-value-returning-methods" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>Value-Returning Methods</title>
 
   <introduction>
@@ -560,6 +560,43 @@ getRecommendation(aqi);]]>
           </choice>
         </choices>
       </exercise>
+	  
+	  <exercise xml:id="ex-codelens-score-demo" label="ex-codelens-score-demo" component="runestone-only">
+  <title>CodeLens Demo: Tracing a Method and Loop</title>
+  <statement>
+    <p>Step through the program below and answer each question as execution pauses.</p>
+  </statement>
+  <program interactive="codelens" language="java">
+    <code>
+public class ScoreDemo {
+    public static int doubleIt(int n) {
+        n = n * 2;
+        return n;
+    }
+
+    public static void main(String[] args) {
+        int score = 3;
+        while (score &lt; 12) {
+            score = doubleIt(score);
+        }
+        System.out.println(score);
+    }
+}
+    </code>
+    <checkpoint line="8" answer="3">
+      <prompt>What value is assigned to <c>score</c> before the loop starts?</prompt>
+      <feedback>Check the literal on the right-hand side of the assignment.</feedback>
+    </checkpoint>
+    <checkpoint line="4" answer-variable="current_frame.n">
+      <prompt>What value will <c>doubleIt</c> return on this call?</prompt>
+      <feedback>Look at the current value of <c>n</c> in the <c>doubleIt</c> frame.</feedback>
+    </checkpoint>
+    <checkpoint line="12" answer="12">
+      <prompt>What value will be printed after the loop ends?</prompt>
+      <feedback>The loop stops as soon as <c>score &lt; 12</c> is false.</feedback>
+    </checkpoint>
+  </program>
+</exercise>
     </reading-questions>
   </subsection>
 

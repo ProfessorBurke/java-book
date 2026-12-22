@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<chapter xml:id="ch-08-designing-object-systems" xmlns:xi="http://www.w3.org/2001/XInclude">
+<chapter xml:id="ch-08-designing-object-systems" label="ch-08-designing-object-systems" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>Designing Object Systems</title>
 
   <xi:include href="sec-8-1-overview.ptx" />

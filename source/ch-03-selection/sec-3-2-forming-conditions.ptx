@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<section xml:id="sec-3-2-forming-conditions" xmlns:xi="http://www.w3.org/2001/XInclude">
+<section xml:id="sec-3-2-forming-conditions" label="sec-3-2-forming-conditions" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title><c>if</c> Statements, Relational Operators, and Boolean Expressions</title>
 
   

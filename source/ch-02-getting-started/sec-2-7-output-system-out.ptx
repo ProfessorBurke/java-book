@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<section xml:id="sec-2-7-output-system-out" xmlns:xi="http://www.w3.org/2001/XInclude">
+<section xml:id="sec-2-7-output-system-out" label="sec-2-7-output-system-out" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>Output: Displaying Text with <c>System.out</c></title>
 
   

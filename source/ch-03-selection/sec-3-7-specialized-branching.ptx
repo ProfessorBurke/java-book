@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<section xml:id="sec-3-7-specialized-branching" xmlns:xi="http://www.w3.org/2001/XInclude">
+<section xml:id="sec-3-7-specialized-branching" label="sec-3-7-specialized-branching" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>Specialized Branching: The <c>switch</c> Statement and Conditional Operator</title>
 
   

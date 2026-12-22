@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter xml:id="ch-07-arrays" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Arrays and Algorithms</title>
+
+  <xi:include href="sec-7-1-overview.ptx" />
+  <xi:include href="sec-7-2-array-fundamentals.ptx" />
+  <xi:include href="sec-7-3-array-algorithms.ptx" />
+  <xi:include href="sec-7-4-arrays-methods.ptx" />
+  <xi:include href="sec-7-5-parallel-arrays.ptx" />
+  <xi:include href="sec-7-6-partially-filled-arrays.ptx" />
+  <xi:include href="sec-7-7-arraylist.ptx" />
+  <xi:include href="sec-7-8-arrays-of-objects.ptx" />
+  <xi:include href="sec-7-9-two-dimensional-arrays.ptx" />
+  <xi:include href="sec-7-10-searching-sorting.ptx" />
+  <xi:include href="sec-7-11-capstone.ptx" />
+  <xi:include href="sec-7-12-moving-on.ptx" />
+  <xi:include href="sec-7-13-exercises.ptx" /> 
+</chapter>

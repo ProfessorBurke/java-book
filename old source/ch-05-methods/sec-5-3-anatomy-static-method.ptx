@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-5-3-anatomy-static-method" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Anatomy of a Static Method</title>
+
+  <introduction>
+    <p>
+      Now that we have explored the architectural benefits of decomposing problems into smaller tasks, let’s look at Java’s method syntax. Methods are always declared inside the body of a class<mdash />just as we have declared <c>main</c> from the very beginning.
+    </p>
+  </introduction>
+
+  <!-- ============================================================ -->
+  <!-- 5.3.1 Defining a method                                      -->
+  <!-- ============================================================ -->
+  <subsection xml:id="subsec-5-3-1-defining-method">
+    <title>Defining a Method</title>
+
+    <p>
+      A method declaration consists of a method header followed by a method body enclosed in curly braces:
+    </p>
+
+    <program language="java">
+<![CDATA[public static void greetUser() {
+    System.out.println("Hello, user!");
+}]]>
+    </program>
+
+    <p>
+      This method header begins with two modifiers (<c>public static</c>), followed by the return type (<c>void</c>), the method name (<c>greetUser</c>), and a pair of parentheses <c>()</c>. The method body consists of Java statements enclosed in curly braces and indented four spaces.
+    </p>
+
+    <p>
+      This code defines a method called <c>greetUser</c> that displays <q>Hello, user!</q> in the console when invoked. Importantly, a method definition does not execute the code. A definition merely associates a block of statements with an identifier (a name) so that Java knows what instructions to run whenever that method name is called.
+    </p>
+
+    <p>
+      Let's break down each component of the method header:
+    </p>
+
+    <ol>
+      <li>
+        <p>
+          The Modifiers (<c>public static</c>): In this chapter, all our helper methods will begin with the modifiers <c>public static</c>:
+        </p>
+        <ul>
+          <li>
+            <p>
+              <c>public</c> (Visibility / Access Modifier): Controls which parts of a program may invoke this method. A <c>public</c> method can be called from within any class. Other modifiers include <c>private</c> and <c>protected</c>. (If you omit <c>public</c>, the method defaults to <q>package-private</q> access). We will explore access control in Chapter 6.
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>static</c>: Means the method belongs to the class itself, allowing it to be called directly without creating an instance (object) of that class. Because program execution begins inside the static method <c>main</c>, any helper method <c>main</c> calls directly within the same class must also be declared <c>static</c>.
+            </p>
+            <p>
+              You have already used both static and instance methods throughout this book:
+            </p>
+            <ul>
+              <li>
+                <p><strong>Static Methods:</strong> All methods in the <c>Math</c> library (<c>Math.sqrt()</c>, <c>Math.sin()</c>, <c>Math.abs()</c>), as well as <c>Integer.parseInt()</c> and <c>Double.parseDouble()</c>, are static. You do not create an object with <c>new Math()</c>; you call them directly on the class itself.</p>
+              </li>
+              <li>
+                <p><strong>Instance Methods:</strong> Methods on <c>Scanner</c> (<c>nextInt()</c>, <c>nextLine()</c>) and <c>File</c> (<c>exists()</c>) are instance methods. You must first create an object instance using <c>new</c> before calling methods on that instance.</p>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>
+          The Return Type (<c>void</c>): The return type specifies what kind of value the method hands back to the caller when it finishes. If a method performs an action without producing a value, its return type is <c>void</c>. In this section, we focus on <c>void</c> methods; we will explore value-returning methods in <xref ref="sec-5-6-value-returning-methods" />.
+        </p>
+      </li>
+      <li>
+        <p>
+          The Method Name and Conventions: Method names follow the same rules as variable names: they may contain letters, digits, underscores, and dollar signs, but cannot begin with a digit. By convention, method names use camelCase (starting with a lowercase letter and capitalizing each subsequent word).
+        </p>
+        <p>
+          Because a method represents an action<mdash />it does something<mdash />the convention is to name a method with a verb or verb phrase, such as:
+        </p>
+        <ul>
+          <li><p><c>calculateAverage</c></p></li>
+          <li><p><c>printReport</c></p></li>
+          <li><p><c>validateInput</c></p></li>
+        </ul>
+      </li>
+      <li>
+        <p>
+          The Parameter Parentheses <c>()</c>: Parentheses are required after the method name. In <xref ref="sec-5-4-parameters-arguments" />, we will use these parentheses to declare parameters<mdash />inputs that the caller passes into the method. Even if a method requires zero inputs (as with <c>greetUser()</c>), the parentheses must still be present in the header.
+        </p>
+      </li>
+    </ol>
+  </subsection>
+
+  <!-- ============================================================ -->
+  <!-- 5.3.2 Invoking a method                                      -->
+  <!-- ============================================================ -->
+  <subsection xml:id="subsec-5-3-2-invoking-method">
+    <title>Invoking a Method</title>
+
+    <p>
+      To invoke (call) a method, write the method’s name followed by parentheses and a semicolon. <xref ref="listing-basic-method-demo" /> demonstrates a complete program where <c>main</c> invokes <c>greetUser()</c>.
+    </p>
+
+    <listing xml:id="listing-basic-method-demo">
+      <caption>BasicMethodDemo.java</caption>
+<program language="java" line-numbers="yes"><![CDATA[public class BasicMethodDemo {
+    public static void main(String[] args) {
+        System.out.println("Starting in main...");
+        greetUser(); // Method call!
+        System.out.println("Back in main!");
+    }
+
+    public static void greetUser() {
+        System.out.println("Hello, user!");
+    }
+}]]>
+      </program>
+    </listing>
+
+    <p>
+      When we run this code, we see in the console:
+    </p>
+
+    <console>
+      <output>Starting in main...
+Hello, user!
+Back in main!</output>
+    </console>
+
+    <p>
+      Look at the order of execution in <xref ref="listing-basic-method-demo" />:
+    </p>
+
+    <ol>
+      <li>
+        <p>Execution begins at the top of <c>main</c> on line 3, printing <c>"Starting in main..."</c>.</p>
+      </li>
+      <li>
+        <p>On line 5, Java encounters the method call <c>greetUser()</c>. Execution temporarily pauses inside <c>main</c>, and control jumps to line 8 (the header of <c>greetUser</c>).</p>
+      </li>
+      <li>
+        <p>Line 9 executes, printing <c>"Hello, user!"</c>.</p>
+      </li>
+      <li>
+        <p>Execution hits the closing curly brace of <c>greetUser()</c> on line 10. Because this is a <c>void</c> method, hitting the closing brace causes control to return immediately to the caller.</p>
+      </li>
+      <li>
+        <p>Control resumes inside <c>main</c> on line 5<mdash />the very next statement following the method call<mdash />printing <c>"Back in main!"</c>.</p>
+      </li>
+    </ol>
+
+    <p>
+      In languages like C and C++, functions historically had to be declared in a file before they were called. In Java, the compiler makes multiple passes over your code, meaning methods can be declared in any order within a class. In this textbook, we follow standard software engineering practice by placing <c>main</c> at the top like a newspaper headline, followed by subordinate helper methods below in descending order of abstraction.
+    </p>
+  </subsection>
+
+  <!-- ============================================================ -->
+  <!-- 5.3.3 Local variables in a method body                       -->
+  <!-- ============================================================ -->
+  <subsection xml:id="subsec-5-3-3-local-variables-method-body">
+    <title>Local Variables in a Method Body</title>
+
+    <p>
+      A method body can contain far more than <c>System.out.println</c> statements. Just like <c>main</c>, any helper method can declare variables to store intermediate results, perform calculations, or manage decisions.
+    </p>
+
+    <p>
+      Variables declared inside the body of a method are called local variables. In fact, every variable you created in Chapters 2, 3, and 4<mdash />from calculation variables in Chapter 2 to loop counters and sentinel flags in Chapter 4<mdash />was a local variable declared inside the body of <c>main</c>.
+    </p>
+
+    <p>
+      Suppose we expand our <c>greetUser</c> method to use a local variable:
+    </p>
+
+    <program language="java">
+<![CDATA[public static void greetUser() {
+    String greeting = "Hello, user! Welcome back.";
+    System.out.println(greeting);
+}]]>
+    </program>
+
+    <p>
+      Two key rules govern local variables:
+    </p>
+
+    <ol>
+      <li>
+        <p>
+          <strong>They must be initialized before use:</strong> Java enforces definite assignment: the compiler will refuse to compile your program if you attempt to read the value of a local variable before assigning it a value.
+        </p>
+      </li>
+      <li>
+        <p>
+          <strong>They are completely private to their method:</strong> A local variable exists only inside the method that declared it. Code inside <c>main</c> cannot read or modify the <c>greeting</c> variable declared in <c>greetUser()</c>, and <c>greetUser()</c> cannot read or modify variables declared inside <c>main</c>.
+        </p>
+      </li>
+    </ol>
+
+    <p>
+      Because local variables are private to their own method, different methods can use the same variable names without conflict. You could declare a variable named <c>count</c> inside <c>main</c> and another variable named <c>count</c> inside <c>greetUser()</c>. To Java, these are two entirely separate storage locations that happen to share a name, like two people in different towns who share the same street address.
+    </p>
+
+    <p>
+      In the next section, we will see how a method receives data from other parts of the program using a special kind of variable: the parameter.
+    </p>
+
+    <reading-questions xml:id="checkpoint-5-3">
+      <title>Checkpoint</title>
+
+      <exercise xml:id="checkpoint-5-3-header-match" label="checkpoint-5-3-header-match">
+        <title>Parts of a Method Header</title>
+        <statement>
+          <p>
+            Match each part of the method header <c>public static void greetUser()</c> to its role.
+          </p>
+        </statement>
+        <cardsort>
+          <match>
+            <premise order="3"><c>public</c></premise>
+            <response>Access modifier allowing any class to call the method</response>
+          </match>
+          <match>
+            <premise order="1"><c>static</c></premise>
+            <response>Means the method belongs to the class rather than an object instance</response>
+          </match>
+          <match>
+            <premise order="4"><c>void</c></premise>
+            <response>Return type indicating the method produces no value</response>
+          </match>
+          <match>
+            <premise order="2"><c>()</c></premise>
+            <response>Required parameter parentheses, even when no inputs are needed</response>
+          </match>
+        </cardsort>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-3-execution-trace" label="checkpoint-5-3-execution-trace">
+        <title>Tracing Method Calls</title>
+        <statement>
+          <p>
+            What does the following program print to the console?
+          </p>
+          <program language="java"><![CDATA[public class TraceDemo {
+    public static void main(String[] args) {
+        printBanner();
+        System.out.println("Middle");
+        printBanner();
+    }
+
+    public static void printBanner() {
+        System.out.println("---");
+    }
+}]]></program>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                <c>---</c>, then <c>Middle</c>, then <c>---</c>
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Each call to <c>printBanner()</c> runs its body and returns control to the very next line in <c>main</c>.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                <c>Middle</c>, then <c>---</c>
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. <c>main</c> calls <c>printBanner()</c> both before and after printing <c>Middle</c>.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                <c>---</c> once, then <c>Middle</c>
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. A method executes every time it is called, so calling <c>printBanner()</c> twice prints <c>---</c> twice.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Nothing; it causes a compiler error because <c>printBanner</c> is defined after <c>main</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Unlike older C/C++ rules, the Java compiler allows methods to be declared in any order within a class.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-3-static-modifier" label="checkpoint-5-3-static-modifier">
+        <title>Why Helper Methods Use <c>static</c></title>
+        <statement>
+          <p>
+            Why must a helper method called directly from <c>main</c> inside the same class be declared <c>static</c>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                Because <c>main</c> is <c>static</c> and runs without an object instance, any method it calls directly on the class must also belong to the class itself (<c>static</c>).
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Instance methods require creating an object with <c>new</c> first, whereas <c>static</c> methods can be called directly.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Because <c>static</c> means the method cannot contain any local variables.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Static methods (including <c>main</c>) can declare as many local variables as they need.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Because <c>static</c> means the method can only be called once per program run.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. A <c>static</c> method can be called as many times as needed.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                Because <c>static</c> is required for every method whose return type is <c>void</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Instance methods can also have a <c>void</c> return type; <c>static</c> determines whether the method belongs to the class or an instance.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise xml:id="checkpoint-5-3-local-variables" label="checkpoint-5-3-local-variables">
+        <title>Local Variables in Separate Methods</title>
+        <statement>
+          <p>
+            Suppose <c>main</c> declares <c>int count = 10;</c> and calls <c>helper()</c>, which declares <c>int count = 3;</c> and prints <c>count</c>. Then <c>main</c> prints <c>count</c>. What happens?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement>
+              <p>
+                It compiles and prints <c>3</c>, then <c>10</c>, because each method’s local variable <c>count</c> is private to that method.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Correct! Local variables in different methods occupy separate storage locations, so reusing the same name causes no conflict.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                It causes a compiler error for declaring a duplicate local variable <c>count</c>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Duplicate-variable errors happen within nested blocks of the same method, not across separate methods.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                It prints <c>3</c>, then <c>3</c>, because <c>helper()</c> overwrites <c>main</c>’s variable.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. A helper method cannot read or modify local variables declared inside <c>main</c>.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="no">
+            <statement>
+              <p>
+                It prints <c>10</c>, then <c>10</c>, because <c>main</c>’s variable takes precedence.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Not quite. Inside <c>helper()</c>, <c>count</c> refers to <c>helper()</c>’s own local variable (<c>3</c>).
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+    </reading-questions>
+  </subsection>
+
+</section>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<section xml:id="sec-6-3-structure">
+<section xml:id="sec-6-3-structure" label="sec-6-3-structure">
   <title>Structure of an Object-Oriented Solution</title>
 
   <introduction>
@@ -147,7 +147,7 @@ public class Point {
 
     <listing xml:id="listing-point-demo">
       <caption>Class with a <c>main</c> method that uses <c>Point</c></caption>
-      <program interactive="activecode" language="java" line-numbers="yes">
+      <program label="listing-point-demo" interactive="activecode" language="java" line-numbers="yes">
         <code>
 public class PointDemo {
     

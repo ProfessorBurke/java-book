@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<section xml:id="sec-8-6-implementing" xmlns:xi="http://www.w3.org/2001/XInclude">
+<section xml:id="sec-8-6-implementing" label="sec-8-6-implementing" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>Implementing the Library Reading Program Classes</title>
 
   <p>
@@ -320,7 +320,7 @@ public boolean requestStamp(ReaderAccount readerAccount) {
   <reading-questions xml:id="checkpoint-8-6">
     <title>Checkpoint</title>
 
-    <exercise xml:id="checkpoint-8-6-class-invariants">
+    <exercise xml:id="checkpoint-8-6-class-invariants" label="checkpoint-8-6-class-invariants">
       <title>Enforcing Class Invariants</title>
       <statement>
         <p>
@@ -379,7 +379,7 @@ public boolean requestStamp(ReaderAccount readerAccount) {
       </choices>
     </exercise>
 
-    <exercise xml:id="checkpoint-8-6-passing-this">
+    <exercise xml:id="checkpoint-8-6-passing-this" label="checkpoint-8-6-passing-this">
       <title>Passing <c>this</c> to a Collaborator</title>
       <statement>
         <p>
@@ -438,7 +438,7 @@ public boolean requestStamp(ReaderAccount readerAccount) {
       </choices>
     </exercise>
 
-    <exercise xml:id="checkpoint-8-6-associations-and-design">
+    <exercise xml:id="checkpoint-8-6-associations-and-design" label="checkpoint-8-6-associations-and-design">
       <title>Associations in the Updated Design</title>
       <statement>
         <p>
@@ -497,7 +497,7 @@ public boolean requestStamp(ReaderAccount readerAccount) {
       </choices>
     </exercise>
 
-    <exercise xml:id="checkpoint-8-6-code-to-uml">
+    <exercise xml:id="checkpoint-8-6-code-to-uml" label="checkpoint-8-6-code-to-uml">
       <title>Connecting UML and Code</title>
       <statement>
         <p>

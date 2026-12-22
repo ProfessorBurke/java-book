@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<exercises xml:id="sec-2-11-exercises" xmlns:xi="http://www.w3.org/2001/XInclude">
+<exercises xml:id="sec-2-11-exercises" label="sec-2-11-exercises" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>Programming Projects</title>
 
   <introduction>
@@ -11,7 +11,7 @@
   <!-- ============================================================ -->
   <!-- Project 1: Dough Scaler                                      -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-dough-scaler">
+  <exercise xml:id="project-dough-scaler" label="project-dough-scaler">
     <title>Dough Scaler</title>
     <statement>
       <p>
@@ -46,7 +46,7 @@ Total Batch Weight:               1800.0 g</output>
   <!-- ============================================================ -->
   <!-- Project 2: Tabletop RPG Character Generator                 -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-rpg-character">
+  <exercise xml:id="project-rpg-character" label="project-rpg-character">
     <title>Tabletop RPG Character Generator</title>
     <statement>
       <p>
@@ -88,7 +88,7 @@ Max Drag / Lift   : 510 lbs
   <!-- ============================================================ -->
   <!-- Project 3: DIY Estimator                                    -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-diy-estimator">
+  <exercise xml:id="project-diy-estimator" label="project-diy-estimator">
     <title>DIY Estimator</title>
     <statement>
       <p>
@@ -124,7 +124,7 @@ Total Paint Surface   :   906.00 sq ft (2 coats)
   <!-- ============================================================ -->
   <!-- Project 4: Solar Shadow and Solar Panel Performance         -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-solar-shadow">
+  <exercise xml:id="project-solar-shadow" label="project-solar-shadow">
     <title>Solar Shadow and Solar Panel Performance</title>
     <statement>
       <p>
@@ -154,7 +154,7 @@ Afternoon        35.0°        17.85            21.79        55.0°         57.4
   <!-- ============================================================ -->
   <!-- Project 5: Distance to the Earth’s Horizon                  -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-earth-horizon">
+  <exercise xml:id="project-earth-horizon" label="project-earth-horizon">
     <title>Distance to the Earth’s Horizon</title>
     <statement>
       <p>
@@ -182,7 +182,7 @@ Cruising Jet                   35,000.00            229.23          368.91</outp
   <!-- ============================================================ -->
   <!-- Project 6: Exoplanet Orbit and Speed Calculator             -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-exoplanet-orbit">
+  <exercise xml:id="project-exoplanet-orbit" label="project-exoplanet-orbit">
     <title>Exoplanet Orbit and Speed Calculator</title>
     <statement>
       <p>
@@ -220,7 +220,7 @@ Average Orbital Speed  : 31.87 km/s</output>
   <!-- ============================================================ -->
   <!-- Project 7: Pilot’s Cloud Base and Dew Point Estimator       -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-cloud-base-estimator">
+  <exercise xml:id="project-cloud-base-estimator" label="project-cloud-base-estimator">
     <title>Pilot’s Cloud Base and Dew Point Estimator</title>
     <statement>
       <p>
@@ -262,7 +262,7 @@ Estimated Cloud Base  : 3,273 feet above ground level</output>
   <!-- ============================================================ -->
   <!-- Project 8: Thunderstorm Distance and Speed of Sound         -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-thunderstorm-distance">
+  <exercise xml:id="project-thunderstorm-distance" label="project-thunderstorm-distance">
     <title>Thunderstorm Distance and Speed of Sound</title>
     <statement>
       <p>

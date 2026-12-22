@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<exercises xml:id="sec-6-12-exercises" xmlns:xi="http://www.w3.org/2001/XInclude">
+<exercises xml:id="sec-6-12-exercises" label="sec-6-12-exercises" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>Programming Projects</title>
 
   <introduction>
@@ -14,7 +14,7 @@
   <!-- ============================================================ -->
   <!-- Project 1: DoughBatch                                        -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-dough-batch">
+  <exercise xml:id="project-dough-batch" label="project-dough-batch">
     <title>Artisan Dough Batch Tracker</title>
     <statement>
       <p>
@@ -98,7 +98,7 @@
   <!-- ============================================================ -->
   <!-- Project 2: CharacterAttribute                                -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-character-attribute">
+  <exercise xml:id="project-character-attribute" label="project-character-attribute">
     <title>Role-Playing Game Character Attribute</title>
     <statement>
       <p>
@@ -178,7 +178,7 @@
   <!-- ============================================================ -->
   <!-- Project 3: RoomRenovation                                    -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-room-renovation">
+  <exercise xml:id="project-room-renovation" label="project-room-renovation">
     <title>Room Renovation and Flooring Estimator</title>
     <statement>
       <p>
@@ -245,7 +245,7 @@
   <!-- ============================================================ -->
   <!-- Project 4: RoofObstruction                                   -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-roof-obstruction">
+  <exercise xml:id="project-roof-obstruction" label="project-roof-obstruction">
     <title>Rooftop Solar Shading and Setback Calculator</title>
     <statement>
       <p>
@@ -323,7 +323,7 @@
   <!-- ============================================================ -->
   <!-- Project 5: MaritimeHorizon                                   -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-maritime-horizon">
+  <exercise xml:id="project-maritime-horizon" label="project-maritime-horizon">
     <title>Maritime Horizon and Lighthouse Range Calculator</title>
     <statement>
       <p>
@@ -396,7 +396,7 @@
   <!-- ============================================================ -->
   <!-- Project 6: Star and Exoplanet                                -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-star-exoplanet">
+  <exercise xml:id="project-star-exoplanet" label="project-star-exoplanet">
     <title>Exoplanet Orbital Period and Habitable Zone Model</title>
     <statement>
       <p>
@@ -499,7 +499,7 @@
   <!-- ============================================================ -->
   <!-- Project 7: WeatherObservation and FlightSafetyAdvisor        -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-flight-safety">
+  <exercise xml:id="project-flight-safety" label="project-flight-safety">
     <title>Aviation Flight Category and Crosswind Safety Advisor</title>
     <statement>
       <p>
@@ -600,7 +600,7 @@
   <!-- ============================================================ -->
   <!-- Project 8: StormTracker                                      -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-storm-tracker">
+  <exercise xml:id="project-storm-tracker" label="project-storm-tracker">
     <title>Tropical Cyclone Lifecycle and Saffir-Simpson Tracker</title>
     <statement>
       <p>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<exercises xml:id="sec-4-13-exercises" xmlns:xi="http://www.w3.org/2001/XInclude">
+<exercises xml:id="sec-4-13-exercises" label="sec-4-13-exercises" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>Programming Projects</title>
 
   <introduction>
@@ -11,7 +11,7 @@
   <!-- ============================================================ -->
   <!-- Project 1: Multi-Batch Bakery Production Log & Dough Scaler  -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-multi-batch-bakery">
+  <exercise xml:id="project-multi-batch-bakery" label="project-multi-batch-bakery">
     <title>Multi-Batch Bakery Production Log &amp; Dough Scaler</title>
     <statement>
       <p>
@@ -94,7 +94,7 @@ Report successfully saved to 'daily_bake_report.txt'.</output>
   <!-- ============================================================ -->
   <!-- Project 2: Tabletop RPG Party Roster & Encumbrance Audit     -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-rpg-party-roster">
+  <exercise xml:id="project-rpg-party-roster" label="project-rpg-party-roster">
     <title>Tabletop RPG Party Roster &amp; Encumbrance Audit</title>
     <statement>
       <p>
@@ -172,7 +172,7 @@ Heavy Lifter Present? : Yes</output>
   <!-- ============================================================ -->
   <!-- Project 3: Multi-Room Contractor Bid & Materials Invoice     -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-contractor-bid-invoice">
+  <exercise xml:id="project-contractor-bid-invoice" label="project-contractor-bid-invoice">
     <title>Multi-Room Contractor Bid &amp; Materials Invoice Generator</title>
     <statement>
       <p>
@@ -253,7 +253,7 @@ Invoice saved to 'contractor_bid.txt'.</output>
   <!-- ============================================================ -->
   <!-- Project 4: Solar Farm Diurnal Tracking & Shading Array       -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-solar-farm-tracking">
+  <exercise xml:id="project-solar-farm-tracking" label="project-solar-farm-tracking">
     <title>Solar Farm Diurnal Tracking &amp; Shading Array Matrix</title>
     <statement>
       <p>
@@ -331,7 +331,7 @@ Height \ Angle     15°       30°       45°      60°
   <!-- ============================================================ -->
   <!-- Project 5: Coastal Lookout Network & Earth Horizon Table     -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-coastal-lookout-network">
+  <exercise xml:id="project-coastal-lookout-network" label="project-coastal-lookout-network">
     <title>Coastal Lookout Network &amp; Earth Horizon Range Table</title>
     <statement>
       <p>
@@ -395,7 +395,7 @@ Beyond 30 NM Horizon : True</output>
   <!-- ============================================================ -->
   <!-- Project 6: Multi-Exoplanet Solar System Survey & Census      -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-exoplanet-system-survey">
+  <exercise xml:id="project-exoplanet-system-survey" label="project-exoplanet-system-survey">
     <title>Multi-Exoplanet Solar System Survey &amp; Planetary Audit</title>
     <statement>
       <p>
@@ -475,7 +475,7 @@ Report exported to 'system_census.txt'.</output>
   <!-- ============================================================ -->
   <!-- Project 7: Regional Weather Station Network & FAA Monitor    -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-regional-weather-monitor">
+  <exercise xml:id="project-regional-weather-monitor" label="project-regional-weather-monitor">
     <title>Regional Weather Station Network &amp; FAA Ceiling Monitor</title>
     <statement>
       <p>
@@ -557,7 +557,7 @@ Hazard alert exported to 'flight_hazards.txt'.</output>
   <!-- ============================================================ -->
   <!-- Project 8: Thunderstorm Front & Trajectory Tracker          -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-thunderstorm-trajectory">
+  <exercise xml:id="project-thunderstorm-trajectory" label="project-thunderstorm-trajectory">
     <title>Severe Thunderstorm Front Proximity &amp; Trajectory Tracker</title>
     <statement>
       <p>

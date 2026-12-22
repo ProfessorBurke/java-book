@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-1-3-jvm" label="sec-1-3-jvm" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>The Java Virtual Machine</title>
+
+  <p>
+    Before Java was created in the mid-1990s, programming languages generally fell into
+    one of two distinct camps: they were either compiled or interpreted. Understanding
+    how these two approaches work—and their respective drawbacks—makes it clear why
+    Java’s architecture was so revolutionary.
+  </p>
+
+  <p>
+    In traditionally compiled languages like C, C++, and Rust, a compiler takes the
+    programmer's human-readable source code and translates the entire program directly
+    into native machine language before the program is ever run:
+  </p>
+
+  <figure xml:id="figure-compiled-pipeline">
+    <caption>Traditional ahead-of-time compilation pipeline</caption>
+    <image source="figures/figure_1_3_compiled.png" width="95%">
+      <shortdescription>Pipeline diagram showing Source Code (.cpp) compiled ahead-of-time into Native Machine Code (.exe) that runs on the CPU.</shortdescription>
+      <description>
+        <p>
+          A horizontal four-stage pipeline diagram illustrating ahead-of-time compilation. From left to right, arrows connect <c>Source Code (.cpp)</c> to a <c>Compiler (ahead-of-time)</c> block, which outputs <c>Native Machine Code (.exe)</c>, which then <c>Runs Directly on CPU</c>.
+        </p>
+      </description>
+    </image>
+  </figure>
+
+  <ul>
+    <li>
+      <p>
+        The Advantage (Speed): Because the resulting executable file consists strictly of
+        the CPU's native binary instructions, the computer executes it at maximum hardware
+        speed with zero translation overhead.
+      </p>
+    </li>
+    <li>
+      <p>
+        The Drawback (Platform Dependence): The generated machine code is permanently
+        locked to one specific type of CPU architecture (such as Intel/AMD x86-64 or Apple
+        Silicon ARM64) and a specific operating system (Windows, macOS, or Linux). An
+        <c>.exe</c> file compiled on an Intel Windows PC is completely unintelligible to an
+        ARM-based Mac or a Linux server.
+      </p>
+    </li>
+  </ul>
+
+  <p>
+    Historically, software companies had to maintain separate codebases and recompile
+    their software independently for every single hardware and operating system
+    combination they wanted to support.
+  </p>
+
+  <p>
+    At the opposite end of the spectrum are interpreted languages (such as Python,
+    Ruby, and JavaScript).
+  </p>
+
+  <p>
+    In a purely interpreted system, there is no separate ahead-of-time compilation step
+    that creates a standalone binary file. Instead, another program called an interpreter
+    reads the source code and carries out the instructions on the fly:
+  </p>
+
+  <figure xml:id="figure-interpreted-pipeline">
+    <caption>Purely interpreted execution pipeline</caption>
+    <image source="figures/figure_1_3_interpreted.png" width="90%">
+      <shortdescription>Pipeline diagram showing Source Code (.py) read by an Interpreter Program that translates and executes line by line.</shortdescription>
+      <description>
+        <p>
+          A horizontal three-stage pipeline diagram illustrating interpreted execution. From left to right, arrows connect <c>Source Code (.py)</c> to an <c>Interpreter Program (on-the-fly)</c> block, which then <c>Translates &amp; Executes line by line</c>.
+        </p>
+      </description>
+    </image>
+  </figure>
+
+  <ul>
+    <li>
+      <p>
+        The Advantage (Portability): Because source files remain plain text, they are
+        completely portable. You can write a Python script on Windows and run the exact same
+        file on a Mac or a Linux server, provided that machine has a Python interpreter
+        installed.
+      </p>
+    </li>
+    <li>
+      <p>
+        The Drawback (Execution Overhead): Translating code into machine instructions line
+        by line while the program is actively running takes significant time.
+        Historically, interpreted programs ran anywhere from 10 to 50 times slower than
+        natively compiled C++ programs.
+      </p>
+    </li>
+  </ul>
+
+  <p>
+    In 1995, James Gosling and his team at Sun Microsystems engineered a brilliant
+    hybrid approach that combines the speed of compilation with the universal
+    portability of interpretation.
+  </p>
+
+  <p>
+    Instead of compiling directly to a physical chip's machine language, the Java
+    compiler (<c>javac</c>) translates human-readable <c>.java</c> source code into an
+    intermediate format called Java bytecode, which is saved in a <c>.class</c> file:
+  </p>
+
+  <figure xml:id="figure-java-compile-pipeline">
+    <caption>Java bytecode compilation pipeline</caption>
+    <image source="figures/figure_1_3_java_compile.png" width="85%">
+      <shortdescription>Pipeline diagram showing Source Code (.java) translated by the Java Compiler (javac) into Java Bytecode (.class).</shortdescription>
+      <description>
+        <p>
+          A horizontal three-stage pipeline diagram illustrating Java compilation. From left to right, arrows connect <c>Source Code (.java)</c> to the <c>Java Compiler (javac)</c> block, which outputs <c>Java Bytecode (.class)</c>.
+        </p>
+      </description>
+    </image>
+  </figure>
+
+  <p>
+    Bytecode looks very much like machine language—it consists of primitive,
+    binary-encoded instructions—but it is not designed for an Intel, AMD, or ARM
+    processor. Instead, it is the machine language of an idealized, theoretical
+    computer: the Java Virtual Machine (JVM).
+  </p>
+
+  <table xml:id="table-java-bytecode-instructions">
+    <title>Example Java Bytecode Instructions</title>
+    <tabular halign="left" bottom="minor" top="minor" left="minor" right="minor">
+      <col width="28%"/>
+      <col width="18%"/>
+      <col width="16%"/>
+      <col width="38%"/>
+      <row header="yes">
+        <cell halign="center"><strong>Bytecode (Hex and Binary)</strong></cell>
+        <cell halign="center"><strong>Bytecode Mnemonic</strong></cell>
+        <cell halign="center"><strong>Operation</strong></cell>
+        <cell halign="center"><strong>Description</strong></cell>
+      </row>
+      <row>
+        <cell>
+          <p><c>15 01</c></p>
+          <p><c>(00010101 00000001)</c></p>
+        </cell>
+        <cell><c>iload 1</c></cell>
+        <cell>Load</cell>
+        <cell>
+          Push the integer stored in local variable 1 onto the JVM operand stack.
+          (Equivalent to LOAD R1)
+        </cell>
+      </row>
+      <row>
+        <cell>
+          <p><c>15 02</c></p>
+          <p><c>(00010101 00000010)</c></p>
+        </cell>
+        <cell><c>iload 2</c></cell>
+        <cell>Load</cell>
+        <cell>
+          Push the integer stored in local variable 2 onto the JVM operand stack.
+          (Equivalent to LOAD R2)
+        </cell>
+      </row>
+      <row>
+        <cell>
+          <p><c>60</c></p>
+          <p><c>(01100000)</c></p>
+        </cell>
+        <cell><c>iadd</c></cell>
+        <cell>Arithmetic</cell>
+        <cell>
+          Pop the top two integers from the stack, add them together, and push the sum back
+          onto the stack. (Equivalent to ADD)
+        </cell>
+      </row>
+      <row>
+        <cell>
+          <p><c>36 03</c></p>
+          <p><c>(00110110 00000011)</c></p>
+        </cell>
+        <cell><c>istore 3</c></cell>
+        <cell>Store</cell>
+        <cell>
+          Pop the integer from the top of the stack and store it in local variable 3.
+          (Equivalent to STORE R3)
+        </cell>
+      </row>
+      <row>
+        <cell>
+          <p><c>a7 00 14</c></p>
+          <p><c>(10100111 00000000 00010100)</c></p>
+        </cell>
+        <cell><c>goto 20</c></cell>
+        <cell>Branch</cell>
+        <cell>
+          Jump unconditionally to the instruction at bytecode position 20. (Equivalent to
+          JUMP)
+        </cell>
+      </row>
+      <row>
+        <cell>
+          <p><c>99 00 14</c></p>
+          <p><c>(10011001 00000000 00010100)</c></p>
+        </cell>
+        <cell><c>ifeq 20</c></cell>
+        <cell>Conditional</cell>
+        <cell>
+          Pop the top integer from the stack; if it equals zero, jump to bytecode position
+          20. (Equivalent to JUMP_IF_ZERO)
+        </cell>
+      </row>
+    </tabular>
+  </table>
+
+  <p>
+    The Java Virtual Machine is a software program that simulates a computer. It has its
+    own virtual registers, its own memory management system, and its own instruction set.
+  </p>
+
+  <p>
+    While the bytecode in your <c>.class</c> file is always identical regardless of where
+    it was compiled, the JVM itself is platform-specific. There is a Windows JVM for x86
+    processors, a macOS JVM for Apple Silicon processors, a Linux JVM for cloud servers,
+    and an Android JVM for mobile devices:
+  </p>
+
+  <figure xml:id="figure-write-once-run-anywhere">
+    <caption>Write once, run anywhere architecture</caption>
+    <image source="figures/figure_1_3.png" width="85%">
+      <shortdescription>Diagram showing Java bytecode branching to Windows, macOS, and Linux JVMs, which translate instructions for distinct physical CPU architectures.</shortdescription>
+      <description>
+        <p>
+          A three-column architecture diagram titled <q>The &quot;Write Once, Run Anywhere&quot; Java Architecture.</q> On the left under <q>1. Universal Bytecode,</q> a single box labeled <q>Java Bytecode: Compiled (.class), Platform-Independent</q> branches via arrows into three boxes in the middle column under <q>2. Platform-Specific JVM</q>: <q>Windows JVM,</q> <q>macOS JVM,</q> and <q>Linux JVM.</q> From each JVM, an arrow points right to its corresponding target in the third column under <q>3. Physical Hardware</q>: <q>Intel / AMD x86_64 (Windows PC),</q> <q>Apple Silicon (ARM) (Mac Laptop),</q> and <q>Cloud Server CPU (Data Center).</q>
+        </p>
+      </description>
+    </image>
+  </figure>
+
+  <p>
+    When you type <c>java MyProgram</c>, the operating system launches the native JVM. The
+    JVM loads your <c>.class</c> bytecode, translates those virtual instructions into the
+    host computer's native machine language, and coordinates with the physical CPU to
+    execute your program.
+  </p>
+
+  <p>
+    This two-step architecture fulfilled Java’s famous founding motto: <q>Write Once, Run
+    Anywhere</q> (WORA). You can write and compile a Java application on your Windows
+    laptop, email the <c>.class</c> file to a friend running macOS, and upload it to a
+    Linux web server—the exact same bytecode runs everywhere without modification.
+  </p>
+
+  <p>
+    In early versions of Java, the JVM was a straightforward interpreter, executing
+    bytecode instructions one by one. While this made Java portable, early Java programs
+    were noticeably slower than C++.
+  </p>
+
+  <p>
+    Modern JVMs solve this performance gap using a sophisticated technology called a
+    Just-In-Time (JIT) compiler:
+  </p>
+
+  <ol>
+    <li>
+      <p>
+        When your program first starts up, the JVM begins executing by interpreting bytecode
+        quickly so the program launches without delay.
+      </p>
+    </li>
+    <li>
+      <p>
+        While the program runs, the JVM actively monitors its execution to identify <q>hot
+        spots</q>—sections of code, such as loops and frequently called methods, where the
+        program spends most of its time.
+      </p>
+    </li>
+    <li>
+      <p>
+        The JIT compiler takes those hot-spot bytecode sections and compiles them directly
+        into optimized native machine code in memory on the fly.
+      </p>
+    </li>
+    <li>
+      <p>
+        The next time that code is called, the CPU runs the ultra-fast native machine code
+        directly, completely bypassing bytecode translation!
+      </p>
+    </li>
+  </ol>
+
+  <p>
+    Thanks to the JIT compiler, modern Java combines the universal portability of an
+    interpreted language with execution speeds that rival fully compiled languages like C
+    and C++. As a programmer, you get the best of both worlds: write your code once in Java,
+    and let the compiler and JVM deliver fast, consistent performance on any device.
+  </p>
+
+  <reading-questions xml:id="checkpoint-1-3">
+    <title>Checkpoint</title>
+
+    <exercise xml:id="checkpoint-1-3-execution-models" label="checkpoint-1-3-execution-models">
+      <title>Compilers, Interpreters, and the JVM</title>
+      <statement>
+        <p>
+          Match each translation tool to how it processes code.
+        </p>
+      </statement>
+      <cardsort>
+        <match>
+          <premise order="3">Traditional Compiler (e.g., C++)</premise>
+          <response>Translates source code into platform-specific native machine code before the program runs.</response>
+        </match>
+        <match>
+          <premise order="1">Pure Interpreter (e.g., Python)</premise>
+          <response>Translates and executes source code line by line while the program is running.</response>
+        </match>
+        <match>
+          <premise order="4">Java Compiler (<c>javac</c>)</premise>
+          <response>Translates <c>.java</c> source code into platform-independent <c>.class</c> bytecode.</response>
+        </match>
+        <match>
+          <premise order="2">Just-In-Time (JIT) Compiler</premise>
+          <response>Compiles frequently executed <q>hot spot</q> bytecode into native machine code on the fly.</response>
+        </match>
+      </cardsort>
+    </exercise>
+
+    <exercise xml:id="checkpoint-1-3-wora" label="checkpoint-1-3-wora">
+      <title>Write Once, Run Anywhere</title>
+      <statement>
+        <p>
+          Suppose you compile <c>WeatherApp.java</c> on a Windows laptop to produce <c>WeatherApp.class</c>. What is needed to run that <c>WeatherApp.class</c> file on a macOS computer?
+        </p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement>
+            <p>
+              A macOS Java Virtual Machine (JVM) installed on the Mac; the <c>.class</c> file does not need to be recompiled.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Correct! Bytecode in a <c>.class</c> file is identical across platforms, while the JVM itself is platform-specific and translates that bytecode for the host macOS hardware.
+            </p>
+          </feedback>
+        </choice>
+        <choice correct="no">
+          <statement>
+            <p>
+              You must copy <c>WeatherApp.java</c> to the Mac and recompile it with <c>javac</c> before it can run.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Not quite. Recompiling for every operating system is what Java avoids; the compiled <c>.class</c> bytecode is already portable.
+            </p>
+          </feedback>
+        </choice>
+        <choice correct="no">
+          <statement>
+            <p>
+              You must install the Windows JVM on the Mac because the <c>.class</c> file was compiled on Windows.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Not quite. The JVM is specific to the host operating system and CPU—so a Mac runs the macOS JVM, which reads the same universal <c>.class</c> bytecode.
+            </p>
+          </feedback>
+        </choice>
+        <choice correct="no">
+          <statement>
+            <p>
+              Nothing at all—<c>.class</c> files contain native machine code that executes directly on any CPU.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Not quite. A <c>.class</c> file contains Java bytecode for the virtual machine, so a native JVM is still required to translate and run it on the physical CPU.
+            </p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="checkpoint-1-3-bytecode-parsons" label="checkpoint-1-3-bytecode-parsons" adaptive="yes">
+      <title>Challenge: JVM Bytecode</title>
+      <statement>
+        <p>
+          Using the JVM bytecode mnemonics in <xref ref="table-java-bytecode-instructions" />, arrange the blocks below to push the integer in local variable <c>1</c> onto the operand stack, push the integer in local variable <c>2</c> onto the stack, add them together, and store the sum in local variable <c>3</c>. (You might not need all of the blocks.)
+        </p>
+      </statement>
+      <blocks>
+        <block order="3">
+          <cline>iload 1</cline>
+        </block>
+        <block order="1">
+          <cline>iload 2</cline>
+        </block>
+        <block order="5">
+          <cline>iadd</cline>
+        </block>
+        <block order="2">
+          <cline>istore 3</cline>
+        </block>
+        <block order="4" correct="no">
+          <cline>iload 3</cline>
+        </block>
+      </blocks>
+    </exercise>
+  </reading-questions>
+</section>

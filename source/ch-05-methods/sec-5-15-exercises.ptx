@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<exercises xml:id="sec-5-15-exercises" xmlns:xi="http://www.w3.org/2001/XInclude">
+<exercises xml:id="sec-5-15-exercises" label="sec-5-15-exercises" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>Programming Projects</title>
 
   <introduction>
@@ -11,7 +11,7 @@
   <!-- ============================================================ -->
   <!-- Project 1: Dough Scaler with Recipe & Hydration Helpers     -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-dough-scaler5">
+  <exercise xml:id="project-dough-scaler5" label="project-dough-scaler5">
     <title>Dough Scaler with Recipe &amp; Hydration Helpers</title>
     <statement>
       <p>
@@ -60,7 +60,7 @@
   <!-- ============================================================ -->
   <!-- Project 2: Tabletop RPG Modifier & Feat Qualifier            -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-rpg-modifier5">
+  <exercise xml:id="project-rpg-modifier5" label="project-rpg-modifier5">
     <title>Tabletop RPG Modifier &amp; Feat Qualifier</title>
     <statement>
       <p>
@@ -108,7 +108,7 @@
   <!-- ============================================================ -->
   <!-- Project 3: DIY Home Renovation Estimator                    -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-renovation-estimator5">
+  <exercise xml:id="project-renovation-estimator5" label="project-renovation-estimator5">
     <title>DIY Home Renovation Estimator</title>
     <statement>
       <p>
@@ -152,7 +152,7 @@
   <!-- ============================================================ -->
   <!-- Project 4: Solar Shadow & Setback Safety Validator           -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-solar-shadow5">
+  <exercise xml:id="project-solar-shadow5" label="project-solar-shadow5">
     <title>Solar Shadow &amp; Setback Safety Validator</title>
     <statement>
       <p>
@@ -198,7 +198,7 @@
   <!-- ============================================================ -->
   <!-- Project 5: Maritime Horizon Distance & Range Classifier     -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-maritime-horizon5">
+  <exercise xml:id="project-maritime-horizon5" label="project-maritime-horizon5">
     <title>Maritime Horizon Distance &amp; Range Classifier</title>
     <statement>
       <p>
@@ -246,7 +246,7 @@
   <!-- ============================================================ -->
   <!-- Project 6: Exoplanet Orbital Period & Habitable Zone        -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-exoplanet-habitable5">
+  <exercise xml:id="project-exoplanet-habitable5" label="project-exoplanet-habitable5">
     <title>Exoplanet Orbital Period &amp; Habitable Zone Classifier</title>
     <statement>
       <p>
@@ -291,7 +291,7 @@
   <!-- ============================================================ -->
   <!-- Project 7: Aviation Cloud Base & Flight Category Advisor    -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-aviation-cloud-base5">
+  <exercise xml:id="project-aviation-cloud-base5" label="project-aviation-cloud-base5">
     <title>Aviation Cloud Base &amp; Flight Category Advisor</title>
     <statement>
       <p>
@@ -340,7 +340,7 @@
   <!-- ============================================================ -->
   <!-- Project 8: Thunderstorm Distance & 30/30 Safety Evaluator    -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-thunderstorm-safety5">
+  <exercise xml:id="project-thunderstorm-safety5" label="project-thunderstorm-safety5">
     <title>Thunderstorm Distance &amp; 30/30 Safety Evaluator</title>
     <statement>
       <p>

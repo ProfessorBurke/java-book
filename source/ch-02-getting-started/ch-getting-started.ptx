@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<chapter xml:id="ch-02-getting-started" xmlns:xi="http://www.w3.org/2001/XInclude">
+<chapter xml:id="ch-02-getting-started" label="ch-02-getting-started" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>Getting Started with Java</title>
 
   <xi:include href="sec-2-1-overview.ptx" />

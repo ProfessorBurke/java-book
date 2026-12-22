@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<section xml:id="sec-6-8-tostring-equals">
+<section xml:id="sec-6-8-tostring-equals" label="sec-6-8-tostring-equals">
   <title>Printing and Comparing Objects: toString and equals</title>
 
   

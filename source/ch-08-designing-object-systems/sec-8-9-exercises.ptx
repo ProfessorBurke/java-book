@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<exercises xml:id="sec-8-9-exercises" xmlns:xi="http://www.w3.org/2001/XInclude">
+<exercises xml:id="sec-8-9-exercises" label="sec-8-9-exercises" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>Programming Projects</title>
 
   <introduction>
@@ -11,7 +11,7 @@
   <!-- ============================================================ -->
   <!-- Project 1: Smart Thermostat and Temperature Sensor           -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-8-1-thermostat">
+  <exercise xml:id="project-8-1-thermostat" label="project-8-1-thermostat">
     <title>Smart Thermostat and Temperature Sensor</title>
     <statement>
       <p>
@@ -57,7 +57,7 @@
   <!-- ============================================================ -->
   <!-- Project 2: Ride-Share Driver and Vehicle                     -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-8-2-dispatch">
+  <exercise xml:id="project-8-2-dispatch" label="project-8-2-dispatch">
     <title>Ride-Share Driver and Vehicle</title>
     <statement>
       <p>
@@ -92,7 +92,7 @@
   <!-- ============================================================ -->
   <!-- Project 3: Store Receipt and Line Items                      -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-8-3-receipt">
+  <exercise xml:id="project-8-3-receipt" label="project-8-3-receipt">
     <title>Store Receipt and Line Items</title>
     <statement>
       <p>
@@ -133,7 +133,7 @@
   <!-- ============================================================ -->
   <!-- Project 4: Silent Auction Bidding                            -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-8-4-auction">
+  <exercise xml:id="project-8-4-auction" label="project-8-4-auction">
     <title>Silent Auction Bidding</title>
     <statement>
       <p>
@@ -178,7 +178,7 @@
   <!-- ============================================================ -->
   <!-- Project 5: Fitness Class Reservation                         -->
   <!-- ============================================================ -->
-  <exercise xml:id="project-8-5-fitness">
+  <exercise xml:id="project-8-5-fitness" label="project-8-5-fitness">
     <title>Fitness Class Reservation</title>
     <statement>
       <p>
