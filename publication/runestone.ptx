@@ -315,7 +315,11 @@
     <!-- Legacy stylesheets remain available through @style, but without  -->
     <!-- the full range of configuration.  See                            -->
     <!-- https://pretextbook.org/doc/guide/html/publication-file-online.html#online-style-options -->
-      <!--<css theme="default-modern"/>-->
+    <!-- <css theme="default-modern"/> -->
+	 <css theme="default-modern"
+     primary-color="#677878"
+     secondary-color="#BC573B"
+     primary-color-dark="#97A5A5"/>
 
     <!-- Search.  @variant is "textbook" (the default; the value          -->
     <!-- "default" is a synonym), "reference", or "none".  @google-cx is  -->
@@ -365,6 +369,8 @@
     <!-- @source (required) locates the image in your external assets    -->
     <!-- directory; the optional @url makes the image a link.            -->
       <!--<brandlogo source="logo.png" url="https://mywebsite.org/"/>-->
+	  
+	  <brandlogo source="cover.jpg" url="https://professorburke.github.io/java-book/"/>
 
     <!-- Whether the subtitle and author byline appear in the banner. -->
     <!-- Each is "yes" (the default) or "no".                         -->

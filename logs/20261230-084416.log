@@ -5,7 +5,7 @@ INFO    :   personal computer.)
 INFO    : 
 INFO    : starting server ...
 INFO    : setting up PreTeXt web server ...
-INFO    : Added pretext web server entry 0505038d6f 16108 8128 localhost
+INFO    : Added pretext web server entry 0505038d6f 28736 8128 localhost
 
 INFO    : Server will soon be available at http://localhost:8128
 INFO    : Opening browser for target `runestone` at http://localhost:8128/published/msbjavacore

@@ -560,7 +560,7 @@ getRecommendation(aqi);]]>
           </choice>
         </choices>
       </exercise>
-	  
+	  <!-- Codelens isn't accessible yet 
 	  <exercise xml:id="ex-codelens-score-demo" label="ex-codelens-score-demo" component="runestone-only">
   <title>CodeLens Demo: Tracing a Method and Loop</title>
   <statement>
@@ -583,7 +583,7 @@ public class ScoreDemo {
     }
 }
     </code>
-    <checkpoint line="8" answer="3">
+    <checkpoint line="9" answer="3">
       <prompt>What value is assigned to <c>score</c> before the loop starts?</prompt>
       <feedback>Check the literal on the right-hand side of the assignment.</feedback>
     </checkpoint>
@@ -596,7 +596,7 @@ public class ScoreDemo {
       <feedback>The loop stops as soon as <c>score &lt; 12</c> is false.</feedback>
     </checkpoint>
   </program>
-</exercise>
+</exercise> -->
     </reading-questions>
   </subsection>
 

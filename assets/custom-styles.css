@@ -1,0 +1,11 @@
+/* Light mode: 6.54:1 on #FFFFFF, 5.87:1 on #F5F2F0 */
+code[class*="language-"] .token:is(.comment, .prolog, .doctype, .cdata),
+pre[class*="language-"] .token:is(.comment, .prolog, .doctype, .cdata) {
+  color: #525F6C;
+}
+
+/* Dark mode: 6.98:1 on #2B2B2B, 8.22:1 on #1E1E1E */
+html.dark-mode code[class*="language-"] .token:is(.comment, .prolog, .doctype, .cdata),
+html.dark-mode pre[class*="language-"] .token:is(.comment, .prolog, .doctype, .cdata) {
+  color: #A9B8C6;
+}
